@@ -82,11 +82,12 @@ final class ScriptRules
         $inputInclude = false;
         $executors = [];
         $decoders = [];
+        $declared = self::declared($tokens);
 
         foreach ($tokens as $i => [$id, $text]) {
             $next = $tokens[$i + 1] ?? [null, ''];
             $before = $tokens[$i - 1][0] ?? null;
-            $called = $next[1] === '(' && ! in_array($before, [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON, T_FUNCTION], true);
+            $called = $next[1] === '(' && ! isset($declared[$i]) && ! in_array($before, [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON, T_FUNCTION], true);
             $name = strtolower($text);
 
             if ($id === T_EVAL) {
@@ -207,6 +208,38 @@ final class ScriptRules
         }
 
         return true;
+    }
+
+    /**
+     * The names that are written before a `(` and call no function: the class of a `new`, a method that returns by reference
+     * (`function &exec()`) and the classes of an attribute (`#[A, System(1)]`).
+     *
+     * @param  list<array{int|null, string}>  $tokens
+     * @return array<int, true> by the index of the name
+     */
+    private static function declared(array $tokens): array
+    {
+        $declared = [];
+        $depth = null;
+
+        foreach ($tokens as $i => [$id, $text]) {
+            $before = $tokens[$i - 1] ?? [null, ''];
+
+            if ($before[0] === T_NEW || ($before[1] === '&' && ($tokens[$i - 2][0] ?? null) === T_FUNCTION) || ($depth === 0 && ($before[0] === T_ATTRIBUTE || $before[1] === ','))) {
+                $declared[$i] = true;
+            }
+
+            // Where this token leaves the list of an attribute: null outside of one
+            if ($id === T_ATTRIBUTE) {
+                $depth = 0;
+            } elseif ($depth !== null && ($text === '(' || $text === '[')) {
+                $depth++;
+            } elseif ($depth !== null && ($text === ')' || $text === ']')) {
+                $depth = $depth === 0 ? null : $depth - 1;
+            }
+        }
+
+        return $declared;
     }
 
     /**

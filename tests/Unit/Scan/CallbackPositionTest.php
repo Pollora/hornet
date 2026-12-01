@@ -84,3 +84,25 @@ it('does not take a command named as data for a callback', function (string $sou
     'the first argument of array_filter' => 'array_filter("system");',
     'an argument of the callback' => 'call_user_func("function_exists", "system");',
 ]);
+
+it('does not take a declaration or a class for a call of the function it is named like', function (string $source): void {
+    expect(ScriptRules::score('<?php '.$source.' echo $_GET["a"];')->reasons)->toBe([]);
+})->with([
+    'a class' => 'new System($x);',
+    'a class from the root' => 'new \Exec($x);',
+    'a class named like a caller' => 'new Usort($a, $_GET["f"]);',
+    'a method that returns by reference' => 'class A { public function &exec() {} }',
+    'an attribute' => '#[System($x)] class A {}',
+    'a later attribute of the list' => '#[A([1, 2], b: 3), Exec(4)] function f() {}',
+    'an attribute after another' => '#[A] #[Passthru] function f() {}',
+]);
+
+it('still sees a command next to what only looks like one', function (string $source): void {
+    expect(ScriptRules::score('<?php '.$source)->reasons)->toContain('runs a command (system)');
+})->with([
+    'a reference to what a command returns' => '$a = &system($x);',
+    'a bitwise and' => '$a = $flags & system($x);',
+    'after an attribute' => '#[A] function f() { system($x); }',
+    'after a list in a statement' => '#[A] function f() { return [1, system($x)]; }',
+    'in a function that returns by reference' => 'function &run() { system($x); }',
+]);
