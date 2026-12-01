@@ -12,6 +12,8 @@ use Pollora\Hornet\Domain\Audit\Check;
 use Pollora\Hornet\Domain\Audit\Environment;
 use Pollora\Hornet\Domain\Audit\Finding;
 use Pollora\Hornet\Domain\Audit\SetAside;
+use Pollora\Hornet\Domain\Exceptions\InvalidSettingsException;
+use Pollora\Hornet\Domain\Exceptions\JournalException;
 use Pollora\Hornet\Domain\Exceptions\SetAsideException;
 use Pollora\Hornet\Domain\I18n\Message;
 use Pollora\Hornet\Domain\Journal\Event;
@@ -22,10 +24,13 @@ use Pollora\Hornet\Domain\Scan\ScanSnapshot;
 use Pollora\Hornet\Domain\Scan\ScanState;
 use Pollora\Hornet\Infrastructure\Clock\SystemClock;
 use Pollora\Hornet\Infrastructure\Config\ChannelSpec;
+use Pollora\Hornet\Infrastructure\Config\JournalSettings;
 use Pollora\Hornet\Infrastructure\Config\Settings;
+use Pollora\Hornet\Infrastructure\Config\SettingsLoader;
 use Pollora\Hornet\Infrastructure\Notification\NotificationFactory;
 use Pollora\Hornet\Infrastructure\WordPress\AuditorFactory;
 use Pollora\Hornet\Infrastructure\WordPress\I18n\WpTranslator;
+use Pollora\Hornet\Infrastructure\WordPress\Journal\NetworkJournal;
 use Pollora\Hornet\Infrastructure\WordPress\Journal\TableJournal;
 use Pollora\Hornet\Infrastructure\WordPress\OptionScanStore;
 use Pollora\Hornet\Infrastructure\WordPress\OptionSetAsideStore;
@@ -106,6 +111,36 @@ final readonly class AdminBackend
             'pages' => max(1, (int) ceil($total / $perPage)),
             'types' => EventTypes::groups(),
             'retention_days' => $this->settings->journal->retentionDays,
+        ];
+    }
+
+    /**
+     * One page of the journals of the sites of a network, read together, the newest first. Whether a site keeps a journal is
+     * its own setting: the one of the site that serves this request says nothing of the others.
+     *
+     * @param  array{type?: string, source?: string, user?: int, site?: int, page?: int, per_page?: int}  $params
+     * @return array<string, mixed>
+     *
+     * @throws JournalException
+     * @throws InvalidSettingsException
+     */
+    public function networkJournal(array $params): array
+    {
+        $type = isset($params['type']) && $params['type'] !== '' ? $params['type'] : null;
+        $source = isset($params['source']) && $params['source'] !== '' ? Source::tryFrom($params['source']) : null;
+        $user = isset($params['user']) && (int) $params['user'] > 0 ? (int) $params['user'] : null;
+
+        $view = (new NetworkJournal(new SystemClock, static fn (int $site): JournalSettings => SettingsLoader::load($site)->journal))
+            ->read(new JournalQuery($type, $source, $user), max(0, (int) ($params['site'] ?? 0)), (int) ($params['page'] ?? 1), (int) ($params['per_page'] ?? 25));
+
+        return [
+            ...$view,
+            // Off everywhere is said as such: it is not a journal that holds nothing
+            'enabled' => $this->settings->journal->enabled || $view['sites'] !== [] || $view['unreadable'] !== [],
+            'events' => array_map(static fn (array $of): array => [...$of[1]->toArray(), 'site' => $of[0]], $view['events']),
+            'sites' => array_map(static fn (int $id, string $name): array => ['id' => $id, 'name' => $name], array_keys($view['sites']), $view['sites']),
+            'unreadable' => array_map(static fn (int $id): string => $view['sites'][$id] ?? '#'.$id, $view['unreadable']),
+            'types' => EventTypes::groups(),
         ];
     }
 

@@ -60,7 +60,7 @@ NONCE=
 configure "array('journal' => array('enabled' => true), 'abilities' => array('enabled' => true, 'writes' => true), 'notifications' => array('schedule' => 'off', 'channels' => array('ops' => array('type' => 'mail', 'to' => array('ops@a.test')))))"
 
 echo "1. who may see and change what ($HMS_MODE network)"
-ROUTES="GET:status GET:scan POST:scan GET:journal POST:notify/test POST:findings/xml-rpc/ignore DELETE:findings/xml-rpc/ignore"
+ROUTES="GET:status GET:scan POST:scan GET:journal GET:journal/network POST:notify/test POST:findings/xml-rpc/ignore DELETE:findings/xml-rpc/ignore"
 # refused <user or anon> <wanted status>: every route, written both ways
 refused() {
   who=$1; want=$2
@@ -172,6 +172,19 @@ check "a role given from the network administration too" has "$(journal "$THREE"
 check "and not in the main one" lacks "$(journal "$ONE")" '""added"":""author""'
 check "its removal is written there" has "$(journal "$TWO")" '""removed"":""administrator""'
 check "and not as a deletion" lacks "$(journal "$TWO")" 'user.deleted'
+# The journals of the sites, read together by who administers the network
+login admin "$ONE"
+network() { curl -s -b /tmp/hms-jar-admin -H "X-WP-Nonce: $NONCE" --max-time 30 "$ONE/wp-json/hornet/v1/journal/network?per_page=100$1"; }
+# The sites of the events that hold a text, as "2 3"
+sites_of() { network "$2" | php -r '$d = json_decode(stream_get_contents(STDIN), true); $s = []; foreach ($d["events"] as $e) { if (str_contains(json_encode($e["details"]), $argv[1])) { $s[$e["site"]] = true; } } ksort($s); echo implode(" ", array_keys($s));' "$1"; }
+check "the network view has what happened on the second site, as its own" test "$(sites_of administrator '')" = '2'
+check "and on the third" test "$(sites_of author '')" = '3'
+check "one site can be chosen" test "$(sites_of author '&site=2')" = ''
+check "it names the sites that keep a journal" has "$(network '')" '"read":3'
+configure "array('journal' => array('enabled' => true), 'sites' => array(3 => array('journal' => array('enabled' => false))))"
+check "a site that turned its journal off is left out" test "$(sites_of author '')" = ''
+check "and not listed" has "$(network '')" '"read":2'
+configure "array('journal' => array('enabled' => true))"
 wp eval "require_once ABSPATH.'wp-admin/includes/ms.php'; wpmu_delete_user($JOINER);" --user=admin
 check "an account deleted from the network is in the main journal" has "$(journal "$ONE")" "user.deleted,cli,admin,user:$JOINER"
 wp site create --slug=four --quiet >/dev/null 2>&1

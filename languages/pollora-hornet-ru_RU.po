@@ -2172,3 +2172,18 @@ msgstr "дважды в день"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php
 msgid "once a day"
 msgstr "раз в день"
+
+msgid "Site"
+msgstr "Сайт"
+
+msgid "All sites"
+msgstr "Все сайты"
+
+msgid "Not read: %s."
+msgstr "Не прочитаны: %s."
+
+msgid "Only %1$d of the %2$d sites with a journal are read together. Choose a site to see another."
+msgstr "Вместе читаются только %1$d из %2$d сайтов с журналом. Выберите сайт, чтобы увидеть другой."
+
+msgid "Older events are not shown here. Choose a site, or narrow what is shown."
+msgstr "Более старые события здесь не показаны. Выберите сайт или сузьте выборку."

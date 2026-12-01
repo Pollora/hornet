@@ -116,7 +116,7 @@ export default function App() {
 					case 'settings':
 						return <Settings settings={ status.settings } />;
 					case 'journal':
-						return <Journal enabled={ status.journal.enabled } />;
+						return <Journal enabled={ status.journal.enabled } network={ status.network } />;
 					case 'notifications':
 						return <Notifications channels={ status.channels } />;
 					default:

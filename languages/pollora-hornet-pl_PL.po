@@ -1926,3 +1926,18 @@ msgstr "dwa razy dziennie"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php
 msgid "once a day"
 msgstr "raz dziennie"
+
+msgid "Site"
+msgstr "Witryna"
+
+msgid "All sites"
+msgstr "Wszystkie witryny"
+
+msgid "Not read: %s."
+msgstr "Nie odczytano: %s."
+
+msgid "Only %1$d of the %2$d sites with a journal are read together. Choose a site to see another."
+msgstr "Razem odczytywanych jest tylko %1$d z %2$d witryn z dziennikiem. Wybierz witrynę, aby zobaczyć inną."
+
+msgid "Older events are not shown here. Choose a site, or narrow what is shown."
+msgstr "Starsze zdarzenia nie są tu pokazywane. Wybierz witrynę lub zawęź zakres."

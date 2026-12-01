@@ -2092,3 +2092,18 @@ msgstr "每天两次"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php
 msgid "once a day"
 msgstr "每天一次"
+
+msgid "Site"
+msgstr "站点"
+
+msgid "All sites"
+msgstr "所有站点"
+
+msgid "Not read: %s."
+msgstr "未读取:%s。"
+
+msgid "Only %1$d of the %2$d sites with a journal are read together. Choose a site to see another."
+msgstr "有日志的 %2$d 个站点中,仅一起读取 %1$d 个。请选择站点以查看其他站点。"
+
+msgid "Older events are not shown here. Choose a site, or narrow what is shown."
+msgstr "此处不显示更早的事件。请选择站点或缩小显示范围。"
