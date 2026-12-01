@@ -39,6 +39,9 @@ final class ScriptRules
         'usort' => ['callback' => 1],
         'uasort' => ['callback' => 1],
         'uksort' => ['callback' => 1],
+        'array_reduce' => ['callback' => 1],
+        'preg_replace_callback' => ['callback' => 1],
+        'iterator_apply' => ['callback' => 1],
         'create_function' => ['args' => 0, 'code' => 1],
     ];
 

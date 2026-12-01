@@ -4,6 +4,14 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 ## Unreleased
 
+## 0.10.5 - 2026-12-01
+
+**Upgrade, then run a scan (`wp hornet scan`):** the file scan could report as clean some files it should report.
+
+### Fixed
+
+- The file scan reads the callback of `array_reduce`, `preg_replace_callback` and `iterator_apply`: request input given there, or handed to a callback that runs it, is now reported, and a command named there by a string is counted.
+
 ## 0.10.4 - 2026-12-01
 
 **Upgrade, then run a scan (`wp hornet scan`):** the file scan reported honest plugin code as high, and missed a callback taken from the request.
