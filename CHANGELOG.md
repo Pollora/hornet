@@ -4,6 +4,8 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 ## Unreleased
 
+## 0.11.0 - 2026-12-02
+
 ### Added
 
 - On a multisite network, the **Journal** tab of the screen shows the journals of all the sites together, newest first, with the site of each line and a site filter. Super administrators only. Each site's `journal` settings and retention apply, and the view says what it did not reach (more than 100 sites, more than 1,000 events deep, a table it cannot read). New REST route `GET hornet/v1/journal/network`, on a network only.
