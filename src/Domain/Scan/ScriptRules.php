@@ -22,11 +22,28 @@ final class ScriptRules
 
     private const array DECODERS = ['base64_decode', 'gzinflate', 'gzuncompress', 'gzdecode', 'str_rot13', 'convert_uudecode', 'hex2bin'];
 
-    /** Functions that call what they are given: handed request input as the callee, they run it. */
-    private const array CALLERS = ['call_user_func', 'call_user_func_array', 'array_map', 'array_filter', 'array_walk', 'usort', 'uasort', 'uksort', 'create_function', 'forward_static_call', 'forward_static_call_array', 'register_shutdown_function'];
+    /**
+     * Functions that call what they are given, each with where it takes it: by the name of the parameter, and its position
+     * counted from 0. What stands anywhere else is the data they work on. `create_function` runs both of its arguments.
+     */
+    private const array CALLERS = [
+        'assert' => ['assertion' => 0],
+        'call_user_func' => ['callback' => 0],
+        'call_user_func_array' => ['callback' => 0],
+        'forward_static_call' => ['callback' => 0],
+        'forward_static_call_array' => ['callback' => 0],
+        'register_shutdown_function' => ['callback' => 0],
+        'array_map' => ['callback' => 0],
+        'array_filter' => ['callback' => 1],
+        'array_walk' => ['callback' => 1],
+        'usort' => ['callback' => 1],
+        'uasort' => ['callback' => 1],
+        'uksort' => ['callback' => 1],
+        'create_function' => ['args' => 0, 'code' => 1],
+    ];
 
-    /** Callers whose first argument is the callee. */
-    private const array CALLEE_FIRST = ['call_user_func', 'call_user_func_array', 'array_map', 'forward_static_call', 'forward_static_call_array', 'register_shutdown_function'];
+    /** What is given to these is read as code, not as the name of a function to call. */
+    private const array CODE_CALLERS = ['assert', 'create_function'];
 
     /** What hands over the headers of the request. */
     private const array HEADER_READERS = ['getallheaders', 'apache_request_headers'];
@@ -82,13 +99,17 @@ final class ScriptRules
                 $decoders[$name] = true;
             } elseif ($id === T_STRING && $called && $name === 'preg_replace' && self::hasEvalModifier($tokens[$i + 2] ?? [null, ''])) {
                 $regex = true;
-            } elseif ($id === T_STRING && $called && ($name === 'assert' || in_array($name, self::CALLERS, true))) {
-                $inputCallback = $inputCallback || self::handsInputToCallback($tokens, $i + 1);
-                $callee = in_array($name, self::CALLEE_FIRST, true) && in_array($tokens[$i + 3][1] ?? '', [',', ')'], true) ? self::callbackName($tokens[$i + 2] ?? [null, '']) : null;
+            } elseif ($id === T_STRING && $called && isset(self::CALLERS[$name])) {
+                $callbacks = self::callbacks($tokens, $i + 1, self::CALLERS[$name]);
+                $inputCallback = $inputCallback || self::handsInputToCallback($tokens, $i + 1, $callbacks);
 
-                // `call_user_func('system', …)` runs a command as `system(…)` does
-                if (in_array($callee, self::EXECUTORS, true)) {
-                    $executors[$callee] = true;
+                // `call_user_func('system', …)` and `array_filter($list, 'system')` run a command as `system(…)` does
+                foreach (in_array($name, self::CODE_CALLERS, true) ? [] : $callbacks as $callback) {
+                    $callee = count($callback) === 1 ? self::callbackName($callback[0]) : null;
+
+                    if (in_array($callee, self::EXECUTORS, true)) {
+                        $executors[$callee] = true;
+                    }
                 }
             } elseif (in_array($id, [T_INCLUDE, T_INCLUDE_ONCE, T_REQUIRE, T_REQUIRE_ONCE], true)) {
                 $end = self::endOfStatement($tokens, $i + 1);
@@ -198,6 +219,11 @@ final class ScriptRules
         $depth = 0;
 
         for ($i = $from; $i < count($stream); $i++) {
+            // The text of a string that interpolates is not punctuation, whatever it holds
+            if ($stream[$i][0] === T_ENCAPSED_AND_WHITESPACE) {
+                continue;
+            }
+
             if ($open !== null && $stream[$i][1] === $open) {
                 $depth++;
             } elseif ($stream[$i][1] === $close) {
@@ -278,27 +304,79 @@ final class ScriptRules
     }
 
     /**
-     * `call_user_func($_GET['f'])`, `assert($_POST['x'])`, `array_map('assert', $_POST)`: the callee, or the string `assert` runs, is what the visitor sent,
-     * or the callback is one that runs code. `array_map('trim', $_POST)` and `assert(is_int($_GET['id']))` are not that: the input is an argument to something that does not run it.
+     * `call_user_func($_GET['f'])`, `usort($list, $_POST['f'])`, `array_map('assert', $_POST)`: the callee, or the string `assert` runs, is what the visitor
+     * sent, or the callback is one that runs code. `array_map('trim', $_POST)`, `array_filter($_POST['ids'])` and `assert(is_int($_GET['id']))` are not
+     * that: the input is an argument to something that does not run it.
      *
      * @param  list<array{int|null, string}>  $tokens
      * @param  int  $open  the index of the `(` that opens the arguments
+     * @param  list<list<array{int|null, string}>>  $callbacks  the arguments given as callbacks
      */
-    private static function handsInputToCallback(array $tokens, int $open): bool
+    private static function handsInputToCallback(array $tokens, int $open, array $callbacks): bool
     {
-        $close = self::end($tokens, $open + 1, ')', '(');
-
-        if (! self::hasInput($tokens, $open + 1, $close)) {
+        if (! self::hasInput($tokens, $open + 1, self::end($tokens, $open + 1, ')', '('))) {
             return false;
         }
 
-        $first = $tokens[$open + 1] ?? [null, ''];
+        foreach ($callbacks as $callback) {
+            $first = $callback[0] ?? [null, ''];
 
-        if ($first[0] === T_VARIABLE && in_array($first[1], PlainSource::INPUT, true)) {
-            return true;
+            if (($first[0] === T_VARIABLE && in_array($first[1], PlainSource::INPUT, true)) || in_array(self::callbackName($first), self::DANGEROUS_CALLBACKS, true)) {
+                return true;
+            }
         }
 
-        return in_array(self::callbackName($first), self::DANGEROUS_CALLBACKS, true);
+        return false;
+    }
+
+    /**
+     * The arguments of a call that stand where the function takes a callback, named (`callback: $f`) or not.
+     *
+     * @param  list<array{int|null, string}>  $tokens
+     * @param  int  $open  the index of the `(` that opens the arguments
+     * @param  array<string, int>  $places  the position of each parameter that takes a callback, by its name
+     * @return list<list<array{int|null, string}>>
+     */
+    private static function callbacks(array $tokens, int $open, array $places): array
+    {
+        $arguments = [[]];
+        $depth = 0;
+
+        for ($i = $open + 1; $i < count($tokens); $i++) {
+            // The text of a string that interpolates is not punctuation, whatever it holds
+            $text = $tokens[$i][0] === T_ENCAPSED_AND_WHITESPACE ? '' : $tokens[$i][1];
+
+            if ($depth === 0 && $text === ')') {
+                break;
+            }
+
+            if ($depth === 0 && $text === ',') {
+                $arguments[] = [];
+
+                continue;
+            }
+
+            $depth += match ($text) {
+                '(', '[', '{', '${', '#[' => 1,
+                ')', ']', '}' => -1,
+                default => 0,
+            };
+            $arguments[array_key_last($arguments)][] = $tokens[$i];
+        }
+
+        $callbacks = [];
+
+        foreach ($arguments as $position => $argument) {
+            if (($argument[1][1] ?? '') === ':') {
+                if (isset($places[$argument[0][1]])) {
+                    $callbacks[] = array_slice($argument, 2);
+                }
+            } elseif (in_array($position, $places, true)) {
+                $callbacks[] = $argument;
+            }
+        }
+
+        return $callbacks;
     }
 
     /**
