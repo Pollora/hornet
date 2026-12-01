@@ -92,8 +92,7 @@ final class ScriptRules
                 }
             } elseif (in_array($id, [T_INCLUDE, T_INCLUDE_ONCE, T_REQUIRE, T_REQUIRE_ONCE], true)) {
                 $end = self::endOfStatement($tokens, $i + 1);
-                $inputInclude = $inputInclude || self::hasInput($tokens, $i + 1, $end) || self::readsRequest($tokens, $i + 1, $end)
-                    || PlainSource::literal($next) === 'php://input';
+                $inputInclude = $inputInclude || self::hasInput($tokens, $i + 1, $end) || self::readsRequest($tokens, $i + 1, $end);
             } elseif ($id === T_VARIABLE) {
                 $isInput = in_array($text, PlainSource::INPUT, true);
                 $input = $input || $isInput;
@@ -230,21 +229,20 @@ final class ScriptRules
     }
 
     /**
-     * Whether what is between two tokens reads the body or the headers of the request itself. Webhooks and APIs read them too:
-     * this is only asked of what is handed straight to `eval`, a command or an `include`.
+     * Whether what is between two tokens names the body of the request (`php://input`, in any case, alone or behind a filter) or reads
+     * its headers. Webhooks and APIs read them too: this is only asked of what is handed straight to `eval`, a command or an `include`.
      *
      * @param  list<array{int|null, string}>  $tokens
      */
     private static function readsRequest(array $tokens, int $from, int $to): bool
     {
         for ($i = $from; $i < $to && $i < count($tokens); $i++) {
-            if ($tokens[$i][0] !== T_STRING || ($tokens[$i + 1][1] ?? '') !== '(' || in_array($tokens[$i - 1][0] ?? null, [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON], true)) {
-                continue;
+            if (stripos(PlainSource::literal($tokens[$i]) ?? '', 'php://input') !== false) {
+                return true;
             }
 
-            $name = strtolower($tokens[$i][1]);
-
-            if (in_array($name, self::HEADER_READERS, true) || ($name === 'file_get_contents' && PlainSource::literal($tokens[$i + 2] ?? [null, '']) === 'php://input')) {
+            if ($tokens[$i][0] === T_STRING && ($tokens[$i + 1][1] ?? '') === '(' && in_array(strtolower($tokens[$i][1]), self::HEADER_READERS, true)
+                && ! in_array($tokens[$i - 1][0] ?? null, [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON], true)) {
                 return true;
             }
         }

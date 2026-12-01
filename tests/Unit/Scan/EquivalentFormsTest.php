@@ -37,6 +37,12 @@ it('scores another spelling like the usual one', function (string $source, strin
     'the headers, evaluated' => ["eval(getallheaders()['X']);", 'eval($_POST["x"]);'],
     'a header, run as a command' => ['system(apache_request_headers()["X"]);', 'system($_GET["c"]);'],
     'the body of the request, included' => ["include 'php://input';", 'include $_GET["f"];'],
+    'the body of the request, included with parentheses' => ['include("php://input");', 'include $_GET["f"];'],
+    'the body of the request, required with parentheses' => ['require_once("php://input");', 'include $_GET["f"];'],
+    'the body of the request, in capitals' => ['include "PHP://INPUT";', 'include $_GET["f"];'],
+    'the body of the request, through a filter' => ['include "php://filter/read=string.rot13/resource=php://input";', 'include $_GET["f"];'],
+    'the body of the request, read as a stream' => ['eval(stream_get_contents(fopen("php://input", "r")));', 'eval($_POST["x"]);'],
+    'the body of the request, read as lines' => ['eval(implode("", file("PHP://input")));', 'eval($_POST["x"]);'],
 ]);
 
 it('counts a command named as a callback by a string', function (string $source): void {

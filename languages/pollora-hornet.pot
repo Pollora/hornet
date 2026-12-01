@@ -1817,51 +1817,51 @@ msgstr ""
 msgid "a hidden PHP file"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:120
+#: src/Domain/Scan/ScriptRules.php:119
 msgid "calls a function whose name is request input"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:124
+#: src/Domain/Scan/ScriptRules.php:123
 msgid "hands request input to a callback that runs it"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:128
+#: src/Domain/Scan/ScriptRules.php:127
 msgid "includes a file named by request input"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:132
+#: src/Domain/Scan/ScriptRules.php:131
 msgid "eval()"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:136 src/Domain/Scan/Suspicion.php:83
+#: src/Domain/Scan/ScriptRules.php:135 src/Domain/Scan/Suspicion.php:83
 msgid "runs a command (%s)"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:140
+#: src/Domain/Scan/ScriptRules.php:139
 msgid "runs a command (backticks)"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:144
+#: src/Domain/Scan/ScriptRules.php:143
 msgid "preg_replace with the /e modifier"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:148 src/Domain/Scan/Suspicion.php:87
+#: src/Domain/Scan/ScriptRules.php:147 src/Domain/Scan/Suspicion.php:87
 msgid "decodes hidden data (%s)"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:152
+#: src/Domain/Scan/ScriptRules.php:151
 msgid "a very long string with no space in it"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:156
+#: src/Domain/Scan/ScriptRules.php:155
 msgid "variable variables"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:160
+#: src/Domain/Scan/ScriptRules.php:159
 msgid "calls a function named by a variable"
 msgstr ""
 
-#: src/Domain/Scan/ScriptRules.php:165
+#: src/Domain/Scan/ScriptRules.php:164
 msgid "passes request input to it"
 msgstr ""
 
