@@ -14,11 +14,12 @@ permissions: {}
 
 jobs:
   harness:
-    uses: Pollora/harness/.github/workflows/php-package.yml@v0.1.40
+    uses: Pollora/harness/.github/workflows/php-package.yml@v0.1.41
     with:
       wordpress-integration: tests/Integration
       wordpress-plugins: two-factor
-      # A whole mutation run (on main, once ratchet.msi is recorded) takes longer than the default half hour allows for
-      quality-timeout-minutes: 60
+      # The whole mutation run (some 11,000 mutants, on main and every night, with the msi floor of .harness.json) lasts hours:
+      # 80 minutes on 12 threads, longer on a runner. 360 is the most GitHub allows; lower it once a run on main is measured
+      quality-timeout-minutes: 360
     permissions:
       contents: read
