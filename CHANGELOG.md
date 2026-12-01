@@ -4,6 +4,17 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 ## Unreleased
 
+## 0.10.4 - 2026-12-01
+
+**Upgrade, then run a scan (`wp hornet scan`):** the file scan reported honest plugin code as high, and missed a callback taken from the request.
+
+### Fixed
+
+- The file scan knows where each function takes its callback. `array_filter($_POST['ids'])`, `usort($_POST['items'], 'cmp')` and `array_walk($_GET, 'trim')` are no longer reported: the request input is the data there.
+- The file scan now reports request input given as the callback of `array_filter`, `array_walk`, `usort`, `uasort` and `uksort` (`array_filter($list, $_GET['f'])`), a named `callback:` argument included, and counts a command named there by a string.
+- The file scan no longer takes `new System(…)`, `new Exec(…)`, `function &exec()` or an attribute such as `#[System]` for a call of the function of that name.
+- A parenthesis written inside a string that interpolates no longer ends the arguments of a call for the file scan.
+
 ## 0.10.3 - 2026-12-01
 
 **Upgrade, then run a scan (`wp hornet scan`):** the file scan could report as clean some files it should report. Fixes in what it reads and in what it keeps between two runs.
