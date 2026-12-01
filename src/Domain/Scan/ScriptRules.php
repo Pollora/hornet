@@ -22,10 +22,14 @@ final class ScriptRules
 
     private const array DECODERS = ['base64_decode', 'gzinflate', 'gzuncompress', 'gzdecode', 'str_rot13', 'convert_uudecode', 'hex2bin'];
 
-    private const array INPUT = ['$_GET', '$_POST', '$_REQUEST', '$_COOKIE', '$_FILES'];
-
     /** Functions that call what they are given: handed request input as the callee, they run it. */
     private const array CALLERS = ['call_user_func', 'call_user_func_array', 'array_map', 'array_filter', 'array_walk', 'usort', 'uasort', 'uksort', 'create_function', 'forward_static_call', 'forward_static_call_array', 'register_shutdown_function'];
+
+    /** Callers whose first argument is the callee. */
+    private const array CALLEE_FIRST = ['call_user_func', 'call_user_func_array', 'array_map', 'forward_static_call', 'forward_static_call_array', 'register_shutdown_function'];
+
+    /** What hands over the headers of the request. */
+    private const array HEADER_READERS = ['getallheaders', 'apache_request_headers'];
 
     /** What a callback named by a string runs as a command or as code. */
     private const array DANGEROUS_CALLBACKS = ['assert', 'system', 'exec', 'shell_exec', 'passthru', 'popen', 'proc_open', 'pcntl_exec', 'eval', 'create_function'];
@@ -47,7 +51,7 @@ final class ScriptRules
             $tokens[] = is_array($token) ? [$token[0], $token[1]] : [null, $token];
         }
 
-        [$tokens, $braced] = self::plainNames($tokens);
+        [$tokens, $braced] = PlainSource::of($tokens);
 
         $eval = false;
         $backtick = false;
@@ -65,29 +69,33 @@ final class ScriptRules
         foreach ($tokens as $i => [$id, $text]) {
             $next = $tokens[$i + 1] ?? [null, ''];
             $before = $tokens[$i - 1][0] ?? null;
-            $called = $next[1] === '(' && $before !== T_OBJECT_OPERATOR && $before !== T_DOUBLE_COLON && $before !== T_FUNCTION;
+            $called = $next[1] === '(' && ! in_array($before, [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON, T_FUNCTION], true);
             $name = strtolower($text);
-
-            // `\system` is `system`: a name written from the root is the same function
-            if ($id === T_NAME_FULLY_QUALIFIED && strrpos($text, '\\') === 0) {
-                $id = T_STRING;
-                $name = substr($name, 1);
-            }
 
             if ($id === T_EVAL) {
                 $eval = true;
+                $input = $input || self::readsRequest($tokens, $i + 2, self::end($tokens, $i + 2, ')', '('));
             } elseif ($id === T_STRING && $called && in_array($name, self::EXECUTORS, true)) {
                 $executors[$name] = true;
+                $input = $input || self::readsRequest($tokens, $i + 2, self::end($tokens, $i + 2, ')', '('));
             } elseif ($id === T_STRING && $called && in_array($name, self::DECODERS, true)) {
                 $decoders[$name] = true;
             } elseif ($id === T_STRING && $called && $name === 'preg_replace' && self::hasEvalModifier($tokens[$i + 2] ?? [null, ''])) {
                 $regex = true;
             } elseif ($id === T_STRING && $called && ($name === 'assert' || in_array($name, self::CALLERS, true))) {
                 $inputCallback = $inputCallback || self::handsInputToCallback($tokens, $i + 1);
+                $callee = in_array($name, self::CALLEE_FIRST, true) && in_array($tokens[$i + 3][1] ?? '', [',', ')'], true) ? self::callbackName($tokens[$i + 2] ?? [null, '']) : null;
+
+                // `call_user_func('system', …)` runs a command as `system(…)` does
+                if (in_array($callee, self::EXECUTORS, true)) {
+                    $executors[$callee] = true;
+                }
             } elseif (in_array($id, [T_INCLUDE, T_INCLUDE_ONCE, T_REQUIRE, T_REQUIRE_ONCE], true)) {
-                $inputInclude = $inputInclude || self::hasInput($tokens, $i + 1, self::end($tokens, $i + 1, ';'));
+                $end = self::endOfStatement($tokens, $i + 1);
+                $inputInclude = $inputInclude || self::hasInput($tokens, $i + 1, $end) || self::readsRequest($tokens, $i + 1, $end)
+                    || PlainSource::literal($next) === 'php://input';
             } elseif ($id === T_VARIABLE) {
-                $isInput = in_array($text, self::INPUT, true);
+                $isInput = in_array($text, PlainSource::INPUT, true);
                 $input = $input || $isInput;
                 $varCall = $varCall || $next[1] === '(';
                 // $_POST['a']($_POST['b']): the name of the function is what the visitor sent
@@ -161,34 +169,6 @@ final class ScriptRules
     }
 
     /**
-     * `${"_POST"}` is `$_POST`: request input written that way is read as the input it is.
-     *
-     * @param  list<array{int|null, string}>  $tokens
-     * @return array{list<array{int|null, string}>, bool} the tokens, and whether a name was written between braces
-     */
-    private static function plainNames(array $tokens): array
-    {
-        $plain = [];
-        $braced = false;
-
-        for ($i = 0; $i < count($tokens); $i++) {
-            $name = $tokens[$i + 2] ?? [null, ''];
-
-            if ($tokens[$i][1] === '$' && ($tokens[$i + 1][1] ?? '') === '{' && $name[0] === T_CONSTANT_ENCAPSED_STRING && ($tokens[$i + 3][1] ?? '') === '}' && in_array('$'.trim($name[1], '\'"'), self::INPUT, true)) {
-                $plain[] = [T_VARIABLE, '$'.trim($name[1], '\'"')];
-                $braced = true;
-                $i += 3;
-
-                continue;
-            }
-
-            $plain[] = $tokens[$i];
-        }
-
-        return [$plain, $braced];
-    }
-
-    /**
      * Whether a source holds nothing that runs: PHP tags, comments and blank space. The question is put to the tokens of PHP, not to a pattern:
      * `<?php // x ?><?php include $_GET['f'];` is a comment and then code, whatever a regular expression thinks of the comment.
      */
@@ -234,6 +214,56 @@ final class ScriptRules
     }
 
     /**
+     * The index of the `;` or of the `?>` that ends a statement written without parentheses, the end of the list when there is none.
+     *
+     * @param  list<array{int|null, string}>  $tokens
+     */
+    private static function endOfStatement(array $tokens, int $from): int
+    {
+        for ($i = $from; $i < count($tokens); $i++) {
+            if ($tokens[$i][1] === ';' || $tokens[$i][0] === T_CLOSE_TAG) {
+                return $i;
+            }
+        }
+
+        return count($tokens);
+    }
+
+    /**
+     * Whether what is between two tokens reads the body or the headers of the request itself. Webhooks and APIs read them too:
+     * this is only asked of what is handed straight to `eval`, a command or an `include`.
+     *
+     * @param  list<array{int|null, string}>  $tokens
+     */
+    private static function readsRequest(array $tokens, int $from, int $to): bool
+    {
+        for ($i = $from; $i < $to && $i < count($tokens); $i++) {
+            if ($tokens[$i][0] !== T_STRING || ($tokens[$i + 1][1] ?? '') !== '(' || in_array($tokens[$i - 1][0] ?? null, [T_OBJECT_OPERATOR, T_NULLSAFE_OBJECT_OPERATOR, T_DOUBLE_COLON], true)) {
+                continue;
+            }
+
+            $name = strtolower($tokens[$i][1]);
+
+            if (in_array($name, self::HEADER_READERS, true) || ($name === 'file_get_contents' && PlainSource::literal($tokens[$i + 2] ?? [null, '']) === 'php://input')) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param  array{int|null, string}  $token
+     * @return string|null the function a string names, in lower case and without the root
+     */
+    private static function callbackName(array $token): ?string
+    {
+        $value = PlainSource::literal($token);
+
+        return $value === null ? null : strtolower(ltrim($value, '\\'));
+    }
+
+    /**
      * Whether request input appears between two tokens.
      *
      * @param  list<array{int|null, string}>  $tokens
@@ -241,7 +271,7 @@ final class ScriptRules
     private static function hasInput(array $tokens, int $from, int $to): bool
     {
         for ($i = $from; $i < $to && $i < count($tokens); $i++) {
-            if ($tokens[$i][0] === T_VARIABLE && in_array($tokens[$i][1], self::INPUT, true)) {
+            if ($tokens[$i][0] === T_VARIABLE && in_array($tokens[$i][1], PlainSource::INPUT, true)) {
                 return true;
             }
         }
@@ -266,11 +296,11 @@ final class ScriptRules
 
         $first = $tokens[$open + 1] ?? [null, ''];
 
-        if ($first[0] === T_VARIABLE && in_array($first[1], self::INPUT, true)) {
+        if ($first[0] === T_VARIABLE && in_array($first[1], PlainSource::INPUT, true)) {
             return true;
         }
 
-        return $first[0] === T_CONSTANT_ENCAPSED_STRING && in_array(strtolower(trim($first[1], '\'"\\')), self::DANGEROUS_CALLBACKS, true);
+        return in_array(self::callbackName($first), self::DANGEROUS_CALLBACKS, true);
     }
 
     /**

@@ -4,13 +4,15 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 ## Unreleased
 
-## 0.10.3 - 2026-11-27
+## 0.10.3 - 2026-12-01
 
 **Upgrade, then run a scan (`wp hornet scan`):** the file scan could report as clean some files it should report. Fixes in what it reads and in what it keeps between two runs.
 
 ### Fixed
 
-- The PHP rules of the file scan read the different ways of writing a function or a variable name consistently, request input included.
+- The PHP rules of the file scan read the different ways of writing a function or a variable name consistently, request input included: more of them than in 0.10.2, not all (a name that is computed is still not followed).
+- The file scan no longer takes a method called with `?->` for a function of PHP.
+- The file scan ends an `include` written without a `;` at the closing `?>` tag, instead of reading the request input of the statements that follow as its file name.
 - Development only: `antecedent/patchwork` is required at commit `d588654` of its `master` branch (antecedent/patchwork#235), aliased as 2.2.6, so that a mutation run no longer counts crashing tests as caught mutants. Temporary, until the next Patchwork release.
 - An ntfy topic address written with a trailing slash now posts to the server, not to the topic's own address.
 - A file name that is not valid UTF-8 is now kept between two runs of a scan, and shown in notifications and in the JSON output of the commands.
