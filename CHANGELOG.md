@@ -4,6 +4,8 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 ## Unreleased
 
+## 0.10.4 - 2026-12-01
+
 **Upgrade, then run a scan (`wp hornet scan`):** the file scan reported honest plugin code as high, and missed a callback taken from the request.
 
 ### Fixed
