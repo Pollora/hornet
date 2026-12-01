@@ -25,6 +25,10 @@ it('does not take the data of a function for its callback', function (string $so
     'filter_input_array' => 'array_filter(filter_input_array(INPUT_POST));',
     'data after another argument of the callback' => 'call_user_func("trim", $_GET["a"]);',
     'data of array_map' => 'array_map("trim", $_POST);',
+    'array_reduce' => 'array_reduce($_POST["items"], "sum", 0);',
+    'the initial value of array_reduce' => 'array_reduce($a, "sum", $_GET["start"]);',
+    'the subject of preg_replace_callback' => 'preg_replace_callback("/x/", [$this, "replace"], $_POST["content"]);',
+    'iterator_apply' => 'iterator_apply($it, "step", [$_GET["x"]]);',
     'a named array' => 'array_filter(callback: "intval", array: $_POST["ids"]);',
     'a nested call before the callback' => 'array_filter(array_merge($a, $b), "intval", $_GET["mode"]);',
     'an array with commas before the callback' => 'usort([$a, $_POST["x"]], "cmp");',
@@ -45,6 +49,9 @@ it('sees request input given as the callback, at the place each function takes i
     'usort' => 'usort($a, $_POST["f"]);',
     'uasort' => 'uasort($a, $_POST["f"]);',
     'uksort' => 'uksort($a, $_POST["f"]);',
+    'array_reduce' => 'array_reduce($a, $_GET["f"]);',
+    'preg_replace_callback' => 'preg_replace_callback("/.*/", $_GET["f"], $s);',
+    'iterator_apply' => 'iterator_apply($it, $_GET["f"]);',
     'the arguments of create_function' => 'create_function($_GET["a"], "");',
     'the code of create_function' => 'create_function("", $_GET["c"]);',
     'after a nested call' => 'array_filter(array_merge($a, $b), $_GET["f"]);',
@@ -62,6 +69,9 @@ it('sees request input handed to a callback that runs it, wherever the function 
     'array_filter' => 'array_filter($_GET["c"], "system");',
     'array_walk' => 'array_walk($_POST, "assert");',
     'usort' => 'usort($_POST["c"], "system");',
+    'preg_replace_callback' => 'preg_replace_callback("/.*/", "system", $_GET["c"]);',
+    'array_reduce' => 'array_reduce($_POST["c"], "system");',
+    'iterator_apply' => 'iterator_apply($it, "assert", [$_GET["c"]]);',
     'data that is not first' => 'array_walk($a, "system", $_GET["c"]);',
     'array_map' => 'array_map("assert", $_POST);',
 ]);
@@ -75,6 +85,9 @@ it('counts a command named as the callback, at the place each function takes it'
 })->with([
     'array_filter' => 'array_filter($commands, "system");',
     'usort' => 'usort($commands, "\\\\system");',
+    'preg_replace_callback' => 'preg_replace_callback("/.*/", "system", $s);',
+    'array_reduce' => 'array_reduce($commands, "system");',
+    'iterator_apply' => 'iterator_apply($it, "system");',
     'a named callback' => 'array_walk(callback: "system", array: $commands);',
 ]);
 
