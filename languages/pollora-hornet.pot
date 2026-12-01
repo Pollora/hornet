@@ -78,16 +78,16 @@ msgstr ""
 msgid "What was found"
 msgstr ""
 
-#: admin/src/Findings.js:132 admin/src/Journal.js:175
+#: admin/src/Findings.js:132 admin/src/Journal.js:177
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page, 2: number of pages
-#: admin/src/Findings.js:136 admin/src/Journal.js:179
+#: admin/src/Findings.js:136 admin/src/Journal.js:181
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: admin/src/Findings.js:143 admin/src/Journal.js:186
+#: admin/src/Findings.js:143 admin/src/Journal.js:188
 msgid "Next"
 msgstr ""
 
@@ -157,7 +157,7 @@ msgstr ""
 msgid "The journal is off. It records who logged in, which accounts and roles changed, what was installed or updated, and which settings were touched. It writes personal data (a shortened network address, an account name), so it is turned on in the settings file: \"journal\" => [ \"enabled\" => true ]."
 msgstr ""
 
-#: admin/src/Journal.js:67 admin/src/Journal.js:138
+#: admin/src/Journal.js:67 admin/src/Journal.js:139
 msgid "Site"
 msgstr ""
 
@@ -165,11 +165,11 @@ msgstr ""
 msgid "All sites"
 msgstr ""
 
-#: admin/src/Journal.js:79 admin/src/Journal.js:139
+#: admin/src/Journal.js:79 admin/src/Journal.js:140
 msgid "What"
 msgstr ""
 
-#: admin/src/Journal.js:90 admin/src/Journal.js:142
+#: admin/src/Journal.js:90 admin/src/Journal.js:143
 msgid "From"
 msgstr ""
 
@@ -195,20 +195,20 @@ msgstr ""
 msgid "Nothing recorded yet."
 msgstr ""
 
-#: admin/src/Journal.js:137
+#: admin/src/Journal.js:138
 msgid "When"
 msgstr ""
 
-#: admin/src/Journal.js:140
+#: admin/src/Journal.js:141
 msgid "Who"
 msgstr ""
 
-#: admin/src/Journal.js:141
+#: admin/src/Journal.js:142
 msgid "About"
 msgstr ""
 
 #. translators: %d: number of days
-#: admin/src/Journal.js:193
+#: admin/src/Journal.js:195
 msgid "Kept %d day."
 msgid_plural "Kept %d days."
 msgstr[0] ""

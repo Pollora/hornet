@@ -131,42 +131,44 @@ export default function Journal( { enabled, groups, network = false } ) {
 				<p className="hornet-empty">{ __( 'Nothing recorded yet.', 'pollora-hornet' ) }</p>
 			) }
 			{ data && data.events.length > 0 && (
-				<table className="widefat striped hornet-table">
-					<thead>
-						<tr>
-							<th>{ __( 'When', 'pollora-hornet' ) }</th>
-							{ network && <th>{ __( 'Site', 'pollora-hornet' ) }</th> }
-							<th>{ __( 'What', 'pollora-hornet' ) }</th>
-							<th>{ __( 'Who', 'pollora-hornet' ) }</th>
-							<th>{ __( 'About', 'pollora-hornet' ) }</th>
-							<th>{ __( 'From', 'pollora-hornet' ) }</th>
-						</tr>
-					</thead>
-					<tbody>
-						{ data.events.map( ( event, index ) => (
-							<tr key={ `${ event.at }-${ index }` }>
-								<td>{ whenLabel( event.at ) }</td>
-								{ network && <td>{ data.sites.find( ( one ) => one.id === event.site )?.name ?? event.site }</td> }
-								<td>
-									<code>{ event.type }</code>
-									{ Object.keys( event.details ?? {} ).length > 0 && (
-										<div className="hornet-details-inline">
-											{ Object.entries( event.details )
-												.map( ( [ key, value ] ) => `${ key }: ${ String( value ) }` )
-												.join( ', ' ) }
-										</div>
-									) }
-								</td>
-								<td>{ event.actor || '—' }</td>
-								<td>{ event.subject || '—' }</td>
-								<td>
-									{ sourceLabel( event.source ) }
-									{ event.ip ? ` · ${ event.ip }` : '' }
-								</td>
+				<div className="hornet-scroll">
+					<table className="widefat striped hornet-table">
+						<thead>
+							<tr>
+								<th>{ __( 'When', 'pollora-hornet' ) }</th>
+								{ network && <th>{ __( 'Site', 'pollora-hornet' ) }</th> }
+								<th>{ __( 'What', 'pollora-hornet' ) }</th>
+								<th>{ __( 'Who', 'pollora-hornet' ) }</th>
+								<th>{ __( 'About', 'pollora-hornet' ) }</th>
+								<th>{ __( 'From', 'pollora-hornet' ) }</th>
 							</tr>
-						) ) }
-					</tbody>
-				</table>
+						</thead>
+						<tbody>
+							{ data.events.map( ( event, index ) => (
+								<tr key={ `${ event.at }-${ index }` }>
+									<td>{ whenLabel( event.at ) }</td>
+									{ network && <td>{ data.sites.find( ( one ) => one.id === event.site )?.name ?? event.site }</td> }
+									<td>
+										<code>{ event.type }</code>
+										{ Object.keys( event.details ?? {} ).length > 0 && (
+											<div className="hornet-details-inline">
+												{ Object.entries( event.details )
+													.map( ( [ key, value ] ) => `${ key }: ${ String( value ) }` )
+													.join( ', ' ) }
+											</div>
+										) }
+									</td>
+									<td>{ event.actor || '—' }</td>
+									<td>{ event.subject || '—' }</td>
+									<td>
+										{ sourceLabel( event.source ) }
+										{ event.ip ? ` · ${ event.ip }` : '' }
+									</td>
+								</tr>
+							) ) }
+						</tbody>
+					</table>
+				</div>
 			) }
 
 			{ data && data.pages > 1 && (
