@@ -33,6 +33,7 @@ final class ScriptRules
         'forward_static_call' => ['callback' => 0],
         'forward_static_call_array' => ['callback' => 0],
         'register_shutdown_function' => ['callback' => 0],
+        'ob_start' => ['callback' => 0],
         'array_map' => ['callback' => 0],
         'array_filter' => ['callback' => 1],
         'array_walk' => ['callback' => 1],
@@ -108,13 +109,16 @@ final class ScriptRules
                 $inputCallback = $inputCallback || self::handsInputToCallback($tokens, $i + 1, $callbacks);
 
                 // `call_user_func('system', …)` and `array_filter($list, 'system')` run a command as `system(…)` does
-                foreach (in_array($name, self::CODE_CALLERS, true) ? [] : $callbacks as $callback) {
-                    $callee = count($callback) === 1 ? self::callbackName($callback[0]) : null;
-
-                    if (in_array($callee, self::EXECUTORS, true)) {
-                        $executors[$callee] = true;
-                    }
-                }
+                $executors += in_array($name, self::CODE_CALLERS, true) ? [] : self::commands($callbacks);
+            } elseif ($id === T_STRING && $next[1] === '(' && $name === 'fromcallable' && $before === T_DOUBLE_COLON && strtolower($tokens[$i - 2][1] ?? '') === 'closure') {
+                $callbacks = self::callbacks($tokens, $i + 1, ['callback' => 0]);
+                $inputCallback = $inputCallback || self::handsInputToCallback($tokens, $i + 1, $callbacks);
+                $executors += self::commands($callbacks);
+            } elseif ($id === T_STRING && $next[1] === '(' && $name === 'reflectionfunction' && $before === T_NEW) {
+                // Reflecting a function runs nothing: the request has to choose it and the same expression has to invoke it
+                $callbacks = self::callbacks($tokens, $i + 1, ['function' => 0]);
+                $inputCallback = $inputCallback || (self::isInvoked($tokens, $i + 1) && self::handsInputToCallback($tokens, $i + 1, $callbacks));
+                $executors += self::commands($callbacks);
             } elseif (in_array($id, [T_INCLUDE, T_INCLUDE_ONCE, T_REQUIRE, T_REQUIRE_ONCE], true)) {
                 $end = self::endOfStatement($tokens, $i + 1);
                 $inputInclude = $inputInclude || self::hasInput($tokens, $i + 1, $end) || self::readsRequest($tokens, $i + 1, $end);
@@ -211,6 +215,41 @@ final class ScriptRules
         }
 
         return true;
+    }
+
+    /**
+     * The commands that are named by a string where a function is taken.
+     *
+     * @param  list<list<array{int|null, string}>>  $callbacks
+     * @return array<string, true> by the name of each command
+     */
+    private static function commands(array $callbacks): array
+    {
+        $commands = [];
+
+        foreach ($callbacks as $callback) {
+            $callee = count($callback) === 1 ? self::callbackName($callback[0]) : null;
+
+            if (in_array($callee, self::EXECUTORS, true)) {
+                $commands[$callee] = true;
+            }
+        }
+
+        return $commands;
+    }
+
+    /**
+     * Whether what is built by `new X(…)` is invoked at once: `new X(…)->invoke(…)` or `(new X(…))->invokeArgs(…)`.
+     *
+     * @param  list<array{int|null, string}>  $tokens
+     * @param  int  $open  the index of the `(` that opens the arguments of the constructor
+     */
+    private static function isInvoked(array $tokens, int $open): bool
+    {
+        $after = self::end($tokens, $open + 1, ')', '(') + 1;
+        $after += ($tokens[$after][1] ?? '') === ')' ? 1 : 0;
+
+        return ($tokens[$after][0] ?? null) === T_OBJECT_OPERATOR && in_array(strtolower($tokens[$after + 1][1] ?? ''), ['invoke', 'invokeargs'], true);
     }
 
     /**

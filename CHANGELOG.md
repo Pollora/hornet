@@ -4,6 +4,14 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 ## Unreleased
 
+## 0.11.1 - 2026-12-02
+
+**Upgrade, then run a scan (`wp hornet scan`):** the file scan could report as clean some files it should report.
+
+### Fixed
+
+- The file scan reads the handler of `ob_start`, `Closure::fromCallable` and `new ReflectionFunction`: a command named there by a string is counted (`ob_start('system')`), and request input made callable there is reported (`ob_start($_GET['f'])`, `Closure::fromCallable($_POST['f'])`, a `ReflectionFunction` of it that is invoked at once).
+
 ## 0.11.0 - 2026-12-02
 
 ### Added
