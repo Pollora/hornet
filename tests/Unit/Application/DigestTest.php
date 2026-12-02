@@ -97,7 +97,7 @@ describe('digester', function (): void {
         $outcomes = sum($kit, [open('a'), open('b', Severity::High), Finding::pass('c', 'fine'), open('d')->ignoredFor('Known.'), Finding::unknown('e', 'cannot tell')]);
         $sent = $kit->channel->sent[0];
 
-        expect($outcomes)->toHaveCount(1)->and($outcomes[0]->status)->toBe(ChannelStatus::Sent)->and($outcomes[0]->digest)->toBeTrue()->and($outcomes[0]->alerts)->toBe(2)
+        expect($outcomes)->toHaveCount(1)->and($outcomes[0]->status)->toBe(ChannelStatus::Sent)->and($outcomes[0]->digest)->toBeTrue()->and($outcomes[0]->alerts)->toBe(2)->and($outcomes[0]->reason)->toBe('')
             ->and(titles($sent))->toBe(['Problem b.', 'Problem a.'])
             ->and($sent->alerts[0]->key)->toBe('finding:b:high')->and($sent->alerts[0]->details)->toBe([])->and($sent->alerts[0]->fix)->toBeNull()
             ->and($sent->siteName)->toBe('My site')->and($sent->siteUrl)->toBe('https://example.com')->and($sent->id)->toBe('abcdef0123456789')
@@ -133,6 +133,19 @@ describe('digester', function (): void {
         'daily' => [DigestFrequency::Daily, 'PT13H', 'PT1H'],
         'weekly: from a Wednesday to Monday' => [DigestFrequency::Weekly, 'P4D', 'P1D'],
     ]);
+
+    it('sends the summary of a channel that is due after one that is not', function (): void {
+        $daily = new FakeChannel('daily');
+        $weekly = new FakeChannel('weekly');
+        $clock = new FakeClock('2026-11-25 10:00:00');
+        $ids = static fn (): string => 'abcdef0123456789';
+        $notifier = new Notifier([$weekly, $daily], new InMemoryNotificationState, new InMemoryRetryQueue, $clock, new Backoff, 86400, 20, $ids);
+        $digester = new Digester(['weekly' => DigestFrequency::Weekly, 'daily' => DigestFrequency::Daily], $notifier, new InMemoryDigestState, $clock, $ids);
+        $digester->dispatch(new Report([open('a')]), 's', 'u');
+        $clock->advance('P1D');
+
+        expect($digester->dispatch(new Report([open('a')]), 's', 'u'))->toHaveCount(1)->and($daily->sent)->toHaveCount(2)->and($weekly->sent)->toHaveCount(1);
+    });
 
     it('claims nothing about a check that could not run, and keeps it in mind', function (): void {
         $kit = summaries(DigestFrequency::Daily);
@@ -204,6 +217,10 @@ describe('message', function (): void {
         expect($lines)->toBe(['Changes since 2026-11-18.', '[HIGH] New: high', '[LOW] low', 'Now passing: now fine', 'Checks that could not be verified: 2.']);
     });
 
+    it('says that one check was not verified', function (): void {
+        expect(Text::lines(digestOf([], unverified: 1)))->toContain('Checks that could not be verified: 1.');
+    });
+
     it('stays short however much there is to say', function (): void {
         $long = str_repeat('x', 400);
         $lines = Text::lines(digestOf(array_fill(0, 27, new Alert('k', Severity::Low, $long)), array_fill(0, 8, $long)), 500);
@@ -227,8 +244,8 @@ describe('message', function (): void {
 
         expect($http->lastJson())->toMatchArray(['event' => 'hornet.digest', 'alerts' => [], 'digest' => ['frequency' => 'weekly', 'since' => '2026-11-18T10:00:00+00:00', 'new' => 1, 'resolved' => ['fine'], 'unverified' => 3]]);
 
-        $channel->send(digestOf([], since: null));
-        expect($http->lastJson()['digest']['since'])->toBeNull();
+        $channel->send(digestOf([new Alert('finding:a:low', Severity::Low, 't')], since: null));
+        expect($http->lastJson()['digest']['since'])->toBeNull()->and($http->lastJson()['alerts'])->toBe([['key' => 'finding:a:low', 'severity' => 'low', 'title' => 't', 'details' => [], 'fix' => null]]);
 
         $channel->send(new Notification('i', 's', 'u', [new Alert('k', Severity::Low, 't')], new DateTimeImmutable));
         expect($http->lastJson())->toMatchArray(['event' => 'hornet.alert'])->not->toHaveKey('digest');

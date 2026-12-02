@@ -26,11 +26,11 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: admin/src/App.js:97 src/Infrastructure/WordPress/Admin/SettingsView.php:62 src/Infrastructure/WordPress/Admin/SettingsView.php:64
+#: admin/src/App.js:97 src/Infrastructure/WordPress/Admin/SettingsView.php:63 src/Infrastructure/WordPress/Admin/SettingsView.php:65
 msgid "Notifications"
 msgstr ""
 
-#: admin/src/App.js:98 src/Infrastructure/WordPress/Admin/SettingsView.php:59
+#: admin/src/App.js:98 src/Infrastructure/WordPress/Admin/SettingsView.php:60
 msgid "Journal"
 msgstr ""
 
@@ -1915,179 +1915,179 @@ msgstr ""
 msgid "There is no such channel."
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:35 src/Infrastructure/WordPress/Admin/SettingsView.php:36 src/Infrastructure/WordPress/Admin/SettingsView.php:37 src/Infrastructure/WordPress/Admin/SettingsView.php:38 src/Infrastructure/WordPress/Admin/SettingsView.php:39
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:36 src/Infrastructure/WordPress/Admin/SettingsView.php:37 src/Infrastructure/WordPress/Admin/SettingsView.php:38 src/Infrastructure/WordPress/Admin/SettingsView.php:39 src/Infrastructure/WordPress/Admin/SettingsView.php:40
 msgid "Hardening"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:35
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:36
 msgid "Close XML-RPC"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:36
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:37
 msgid "Hide the list of users from visitors"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:37
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:38
 msgid "Hide the WordPress version"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:38
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:39
 msgid "Refuse the file editor"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:39
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:40
 msgid "Close the REST API to visitors"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:42 src/Infrastructure/WordPress/Admin/SettingsView.php:43 src/Infrastructure/WordPress/Admin/SettingsView.php:44 src/Infrastructure/WordPress/Admin/SettingsView.php:45 src/Infrastructure/WordPress/Admin/SettingsView.php:46
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:43 src/Infrastructure/WordPress/Admin/SettingsView.php:44 src/Infrastructure/WordPress/Admin/SettingsView.php:45 src/Infrastructure/WordPress/Admin/SettingsView.php:46 src/Infrastructure/WordPress/Admin/SettingsView.php:47
 msgid "Headers"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:46
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:47
 msgid "enforced"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:46
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:47
 msgid "report only"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:48 src/Infrastructure/WordPress/Admin/SettingsView.php:49 src/Infrastructure/WordPress/Admin/SettingsView.php:50 src/Infrastructure/WordPress/Admin/SettingsView.php:51
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:49 src/Infrastructure/WordPress/Admin/SettingsView.php:50 src/Infrastructure/WordPress/Admin/SettingsView.php:51 src/Infrastructure/WordPress/Admin/SettingsView.php:52
 msgid "Accounts"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:48
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:49
 msgid "Login throttle"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:48
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:49
 msgid "%1$d failures in %2$d seconds"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:49
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:50
 msgid "Refuse a password found in a breach"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:50
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:51
 msgid "Shorter login sessions"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:51
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:52
 msgid "Two-factor required"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:53 src/Infrastructure/WordPress/Admin/SettingsView.php:54 src/Infrastructure/WordPress/Admin/SettingsView.php:55 src/Infrastructure/WordPress/Admin/SettingsView.php:56 src/Infrastructure/WordPress/Admin/SettingsView.php:57
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:54 src/Infrastructure/WordPress/Admin/SettingsView.php:55 src/Infrastructure/WordPress/Admin/SettingsView.php:56 src/Infrastructure/WordPress/Admin/SettingsView.php:57 src/Infrastructure/WordPress/Admin/SettingsView.php:58
 msgid "Scanner"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:53
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:54
 msgid "Scheduled scan"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:54
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:55
 msgid "Ask the site what it gives away"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:55
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:56
 msgid "Try to run PHP in the uploads"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:56
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:57
 msgid "Look up known vulnerabilities"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:56
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:57
 msgid "name and version of each plugin and theme go to www.wpvulnerability.net"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:57
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:58
 msgid "Look up Composer packages"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:57
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:58
 msgid "name and version of each Packagist package of the project go to api.osv.dev"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:59
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:60
 msgid "Security journal"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:59
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:60
 msgid "kept %d day"
 msgid_plural "kept %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:60 src/Infrastructure/WordPress/Admin/SettingsView.php:61
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:61 src/Infrastructure/WordPress/Admin/SettingsView.php:62
 msgid "Agents"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:60
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:61
 msgid "Abilities for AI agents (read)"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:61
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:62
 msgid "Abilities for AI agents (start a scan, set aside)"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:61
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:62
 msgid "at most 20 changes an hour per person"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:62
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:63
 msgid "Notification channels"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:64
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:65
 msgid "Periodic summary"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:64 src/Infrastructure/WordPress/Admin/SettingsView.php:96
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:65 src/Infrastructure/WordPress/Admin/SettingsView.php:97
 msgid "%d channel"
 msgid_plural "%d channels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:65 src/Infrastructure/WordPress/Admin/SettingsView.php:66 src/Infrastructure/WordPress/Admin/SettingsView.php:67
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:66 src/Infrastructure/WordPress/Admin/SettingsView.php:67 src/Infrastructure/WordPress/Admin/SettingsView.php:68
 msgid "Audit"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:65
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:66
 msgid "Site Health tests"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:66
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:67
 msgid "Checks turned off"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:67
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:68
 msgid "Findings set aside"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:78
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:79
 msgid "every hour"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:79
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:80
 msgid "twice a day"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:80
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:81
 msgid "once a day"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:98
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:99
 msgid "audit every hour"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:99
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:100
 msgid "audit twice a day"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:100
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:101
 msgid "audit once a day"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:101
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:102
 msgid "no scheduled audit"
 msgstr ""
 

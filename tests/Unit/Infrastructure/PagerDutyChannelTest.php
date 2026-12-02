@@ -149,6 +149,13 @@ it('cleans and cuts what comes from the site', function (): void {
         ->and($event['links'][0])->toBe(['href' => 'https://example.com/', 'text' => 'n m']);
 });
 
+it('writes the event as readable JSON, and survives a byte that is not UTF-8 in a key', function (): void {
+    $http = new FakeHttpClient;
+    pagerDuty($http)->send(incident([new Alert("finding:x\xB1:high", Severity::High, 'Une clé manque.')], 'https://example.com/a'));
+
+    expect($http->posts[0]['body'])->toContain('https://example.com/a')->toContain('Une clé manque.')->toContain("finding:x\u{FFFD}");
+});
+
 describe('answers', function (): void {
     function two(): Notification
     {
