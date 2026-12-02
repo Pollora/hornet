@@ -6,6 +6,7 @@ namespace Pollora\Hornet\Infrastructure\Notification\Channels;
 
 use Pollora\Hornet\Domain\Audit\Severity;
 use Pollora\Hornet\Domain\Clock;
+use Pollora\Hornet\Domain\Notification\Alert;
 use Pollora\Hornet\Domain\Notification\DigestSummary;
 use Pollora\Hornet\Domain\Notification\HttpClient;
 use Pollora\Hornet\Domain\Notification\Notification;
@@ -55,7 +56,7 @@ final class WebhookChannel extends HttpChannel
             'sent_at' => $this->clock->now()->format(DATE_ATOM),
             'site' => ['name' => $notification->siteName, 'url' => $notification->siteUrl],
             'severity' => $notification->severity()->value,
-            'alerts' => array_map(static fn ($alert): array => $alert->toArray(), $notification->alerts),
+            'alerts' => array_map(static fn (Alert $alert): array => $alert->toArray(), $notification->alerts),
         ];
 
         if ($notification->digest instanceof DigestSummary) {
