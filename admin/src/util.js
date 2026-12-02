@@ -122,3 +122,6 @@ export const codeSegments = ( sentence ) => {
 	}
 	return parts.map( ( text, index ) => ( { text, code: index % 2 === 1 } ) ).filter( ( part ) => part.text !== '' );
 };
+
+/** The tab of the policy reports: only for a site that collects them, or that still keeps some. */
+export const showsCspReports = ( csp ) => Boolean( csp?.collect || csp?.entries?.length || csp?.discarded );

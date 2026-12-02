@@ -69,7 +69,7 @@ final readonly class CspCommand
             }
 
             if ($tally->discarded > 0) {
-                $this->output->warning(sprintf('The list is full: %d reports of other kinds were left out of it.', $tally->discarded));
+                $this->output->warning(sprintf('The list is full. Reports of other kinds left out of it: %d.', $tally->discarded));
             }
         }
 

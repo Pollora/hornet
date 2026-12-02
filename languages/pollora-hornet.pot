@@ -6,35 +6,35 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: pollora-hornet\n"
 
-#: admin/src/App.js:31
+#: admin/src/App.js:32
 msgid "The status could not be read."
 msgstr ""
 
-#: admin/src/App.js:76
+#: admin/src/App.js:77
 msgid "The scan could not be started."
 msgstr ""
 
-#: admin/src/App.js:92
+#: admin/src/App.js:93
 msgid "Overview"
 msgstr ""
 
-#: admin/src/App.js:95
+#: admin/src/App.js:96
 msgid "Findings"
 msgstr ""
 
-#: admin/src/App.js:97
+#: admin/src/App.js:98
 msgid "Settings"
 msgstr ""
 
-#: admin/src/App.js:98 src/Infrastructure/WordPress/Admin/SettingsView.php:67 src/Infrastructure/WordPress/Admin/SettingsView.php:69
+#: admin/src/App.js:99 src/Infrastructure/WordPress/Admin/SettingsView.php:67 src/Infrastructure/WordPress/Admin/SettingsView.php:69
 msgid "Notifications"
 msgstr ""
 
-#: admin/src/App.js:99 src/Infrastructure/WordPress/Admin/SettingsView.php:64
+#: admin/src/App.js:100 src/Infrastructure/WordPress/Admin/SettingsView.php:64
 msgid "Journal"
 msgstr ""
 
-#: admin/src/App.js:102
+#: admin/src/App.js:103
 msgid "CSP reports"
 msgstr ""
 

@@ -23,6 +23,9 @@ final readonly class OptionCspReportStore implements CspReportStore
 {
     public const string OPTION = 'hornet_csp_reports';
 
+    /** The lock of a site: a database server holds the locks of every database, so its name and that of the options table make it. */
+    private const string LOCK = "CONCAT('hornet_csp_', MD5(CONCAT(DATABASE(), '.', %s)))";
+
     /** How long a change waits for the others, in seconds. */
     private const int WAIT = 2;
 
@@ -44,9 +47,7 @@ final readonly class OptionCspReportStore implements CspReportStore
     public function update(Closure $change): CspTally
     {
         $database = Database::connection();
-        // One lock per site: the options table names it
-        $lock = 'hornet_csp_'.md5($database->options);
-        $held = (string) $database->get_var((string) $database->prepare('SELECT GET_LOCK(%s, %d)', $lock, self::WAIT)) === '1';
+        $held = (string) $database->get_var((string) $database->prepare('SELECT GET_LOCK('.self::LOCK.', %d)', $database->options, self::WAIT)) === '1';
 
         try {
             // What this request read before the lock may be older than what another wrote since
@@ -59,7 +60,7 @@ final readonly class OptionCspReportStore implements CspReportStore
             return $tally;
         } finally {
             if ($held) {
-                $database->query((string) $database->prepare('SELECT RELEASE_LOCK(%s)', $lock));
+                $database->query((string) $database->prepare('SELECT RELEASE_LOCK('.self::LOCK.')', $database->options));
             }
         }
     }

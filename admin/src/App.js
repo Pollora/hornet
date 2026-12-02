@@ -9,6 +9,7 @@ import Notifications from './Notifications';
 import Journal from './Journal';
 import CspReports from './CspReports';
 import Mark from './Mark';
+import { showsCspReports } from './util';
 
 /** How often a scan that is running is asked about, in milliseconds. */
 const POLL = 3000;
@@ -98,7 +99,7 @@ export default function App() {
 		{ name: 'notifications', title: __( 'Notifications', 'pollora-hornet' ) },
 		{ name: 'journal', title: __( 'Journal', 'pollora-hornet' ) },
 		// Only for a site that collects the reports, or still keeps some
-		...( status.csp?.collect || status.csp?.entries.length
+		...( showsCspReports( status.csp )
 			? [ { name: 'csp', title: __( 'CSP reports', 'pollora-hornet' ) } ]
 			: [] ),
 	];

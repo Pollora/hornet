@@ -168,9 +168,9 @@ it('does not write when reading changes nothing', function (): void {
 it('changes the counts under a lock of the site, on what the database holds', function (): void {
     $this->db->answers = ['1'];
     ($this->take)();
-    $lock = 'hornet_csp_'.md5('wp_options');
+    $lock = "CONCAT('hornet_csp_', MD5(CONCAT(DATABASE(), '.', 'wp_options')))";
 
-    expect($this->db->ran)->toBe(["SELECT GET_LOCK('{$lock}', 2)", "SELECT RELEASE_LOCK('{$lock}')"])
+    expect($this->db->ran)->toBe(["SELECT GET_LOCK({$lock}, 2)", "SELECT RELEASE_LOCK({$lock})"])
         ->and($this->dropped)->toBe(['options:hornet_csp_reports', 'options:notoptions']);
 });
 
@@ -403,6 +403,7 @@ describe('the command', function (): void {
         ($this->command)()->list();
 
         expect($this->output->rows)->toBe([['directive' => 'script-src', 'blocked' => 'https://cdn.example.net', 'count' => '1', 'first seen (UTC)' => '2026-11-25 10:00', 'last seen (UTC)' => '2026-11-25 10:00']])
+            ->and($this->output->fields)->toBe(['directive', 'blocked', 'count', 'first seen (UTC)', 'last seen (UTC)'])
             ->and($this->output->format)->toBe('table')
             ->and($this->output->warnings)->toBe([]);
     });
@@ -420,12 +421,16 @@ describe('the command', function (): void {
         expect($this->output->format)->toBe('json')->and($this->output->rows)->toBe([])->and($this->output->lines)->toBe([])->and($this->output->warnings)->toBe([]);
     });
 
-    it('says how many reports the full list left out', function (): void {
-        $this->reports->record(array_map(static fn (int $n): CspViolation => CspViolation::fromReport('img-src', "https://h{$n}.example.com"), range(1, 102)));
+    it('says how many reports the full list left out', function (int $kinds, array $warnings): void {
+        $this->reports->record(array_map(static fn (int $n): CspViolation => CspViolation::fromReport('img-src', "https://h{$n}.example.com"), range(1, $kinds)));
         ($this->command)()->list();
 
-        expect($this->output->warnings)->toBe(['The list is full: 2 reports of other kinds were left out of it.'])->and($this->output->rows)->toHaveCount(100);
-    });
+        expect($this->output->warnings)->toBe($warnings)->and($this->output->rows)->toHaveCount(100);
+    })->with([
+        'none' => [100, []],
+        'one' => [101, ['The list is full. Reports of other kinds left out of it: 1.']],
+        'two' => [102, ['The list is full. Reports of other kinds left out of it: 2.']],
+    ]);
 
     it('refuses an unknown format', function (): void {
         ($this->command)()->list([], ['format' => 'xml']);

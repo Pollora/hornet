@@ -170,6 +170,20 @@ it('counts the same violation in one place, and keeps when it was first and last
     ]);
 });
 
+it('tells apart two sources of one directive', function (): void {
+    expect(pairs(CspTally::empty()->with(violation('eval'), 2)->with(violation('inline'), 1)))->toBe([['eval', 1], ['inline', 1]]);
+});
+
+it('says that a single report was left out, as long as the retention', function (): void {
+    $tally = fullTally()->with(violation('https://a.example.com'), 200);
+    $stored = CspTally::fromArray(['discarded' => 1, 'discarded_since' => 5]);
+
+    expect($tally->discarded)->toBe(1)
+        ->and($tally->at(299, 100)->discarded)->toBe(1)
+        ->and($stored->discarded)->toBe(1)
+        ->and(CspTally::fromArray(['discarded' => 0, 'discarded_since' => 5])->toArray()['discarded_since'])->toBe(0);
+});
+
 it('lists the most reported first, then the latest', function (): void {
     $tally = CspTally::empty()->with(violation('eval'), 1)->with(violation('data'), 2)->with(violation('inline'), 3)->with(violation('inline'), 4);
 
