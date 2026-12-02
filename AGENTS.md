@@ -3,7 +3,7 @@
 <!-- pollora-harness:start -->
 ## Pollora harness
 
-This repository follows the Pollora harness (profile `core`, observe mode). The same gates run on your machine, in agent hooks and in CI; a pull request merges only when they pass.
+This repository follows the Pollora harness (profile `core`, enforce mode). The same gates run on your machine, in agent hooks and in CI; a pull request merges only when they pass.
 
 ### Before you hand back
 
