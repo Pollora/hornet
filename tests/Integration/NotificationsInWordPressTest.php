@@ -331,7 +331,7 @@ describe('end to end', function (): void {
         $summary = array_values(array_filter($events, static fn (array $event): bool => $event['event'] === 'hornet.digest'));
 
         expect($summary)->toHaveCount(1)->and($summary[0]['alerts'])->not->toBe([])->and($summary[0]['digest']['frequency'])->toBe('weekly')->and($summary[0]['digest']['since'])->toBeNull()
-            ->and(end($run->outcomes)->digest)->toBeTrue()
+            ->and($run->outcomes[count($run->outcomes) - 1]->digest)->toBeTrue()
             ->and(array_key_exists('hornet_digest_state', wp_load_alloptions()))->toBeFalse();
 
         wp_cache_flush();
