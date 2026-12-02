@@ -110,7 +110,7 @@ final class ScriptRules
 
                 // `call_user_func('system', …)` and `array_filter($list, 'system')` run a command as `system(…)` does
                 $executors += in_array($name, self::CODE_CALLERS, true) ? [] : self::commands($callbacks);
-            } elseif ($id === T_STRING && $next[1] === '(' && $name === 'fromcallable' && self::isStaticCallOf($tokens, $i, 'closure')) {
+            } elseif ($id === T_STRING && $next[1] === '(' && $name === 'fromcallable' && $before === T_DOUBLE_COLON && strtolower($tokens[$i - 2][1] ?? '') === 'closure') {
                 $callbacks = self::callbacks($tokens, $i + 1, ['callback' => 0]);
                 $inputCallback = $inputCallback || self::handsInputToCallback($tokens, $i + 1, $callbacks);
                 $executors += self::commands($callbacks);
@@ -236,15 +236,6 @@ final class ScriptRules
         }
 
         return $commands;
-    }
-
-    /**
-     * @param  list<array{int|null, string}>  $tokens
-     * @param  int  $at  the index of the name of a method
-     */
-    private static function isStaticCallOf(array $tokens, int $at, string $class): bool
-    {
-        return ($tokens[$at - 1][0] ?? null) === T_DOUBLE_COLON && strtolower($tokens[$at - 2][1] ?? '') === $class;
     }
 
     /**
