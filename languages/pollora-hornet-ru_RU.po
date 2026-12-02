@@ -186,8 +186,8 @@ msgstr[1] "Хранится %d дня."
 msgstr[2] "Хранится %d дней."
 
 #: admin/src/Notifications.js:14
-msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy or a signed webhook)."
-msgstr "Канал уведомлений не настроен. Добавьте его в файле настроек, чтобы получать сообщения, когда аудит находит что-то новое (почта, Slack, Teams, Discord, Telegram, ntfy или подписанный webhook)."
+msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy, PagerDuty or a signed webhook)."
+msgstr "Канал уведомлений не настроен. Добавьте его в файле настроек, чтобы получать сообщения, когда аудит находит что-то новое (почта, Slack, Teams, Discord, Telegram, ntfy, PagerDuty или подписанный webhook)."
 
 #. translators: %s: a severity
 #: admin/src/Notifications.js:47
@@ -2187,3 +2187,6 @@ msgstr "Вместе читаются только %1$d из %2$d сайтов �
 
 msgid "Older events are not shown here. Choose a site, or narrow what is shown."
 msgstr "Более старые события здесь не показаны. Выберите сайт или сузьте выборку."
+
+msgid "Periodic summary"
+msgstr "Периодическая сводка"

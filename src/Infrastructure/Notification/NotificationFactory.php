@@ -6,12 +6,14 @@ namespace Pollora\Hornet\Infrastructure\Notification;
 
 use Pollora\Hornet\Application\Auditor;
 use Pollora\Hornet\Application\Notification\ChannelInfo;
+use Pollora\Hornet\Application\Notification\Digester;
 use Pollora\Hornet\Application\Notification\NotificationService;
 use Pollora\Hornet\Application\Notification\Notifier;
 use Pollora\Hornet\Application\Notification\RunLock;
 use Pollora\Hornet\Domain\Audit\Environment;
 use Pollora\Hornet\Domain\Clock;
 use Pollora\Hornet\Domain\Notification\Backoff;
+use Pollora\Hornet\Domain\Notification\DigestState;
 use Pollora\Hornet\Domain\Notification\HttpClient;
 use Pollora\Hornet\Domain\Notification\Mailer;
 use Pollora\Hornet\Domain\Notification\NotificationState;
@@ -21,6 +23,7 @@ use Pollora\Hornet\Infrastructure\Config\ChannelSpec;
 use Pollora\Hornet\Infrastructure\Config\Settings;
 use Pollora\Hornet\Infrastructure\WordPress\AuditorFactory;
 use Pollora\Hornet\Infrastructure\WordPress\I18n\WpTranslator;
+use Pollora\Hornet\Infrastructure\WordPress\OptionDigestState;
 use Pollora\Hornet\Infrastructure\WordPress\OptionNotificationState;
 use Pollora\Hornet\Infrastructure\WordPress\OptionRetryQueue;
 use Pollora\Hornet\Infrastructure\WordPress\OptionRunLock;
@@ -41,6 +44,7 @@ final readonly class NotificationFactory
         private NotificationState $state,
         private RetryQueue $queue,
         private RunLock $lock,
+        private DigestState $digests = new OptionDigestState,
     ) {}
 
     /**
@@ -61,6 +65,16 @@ final readonly class NotificationFactory
     {
         $channels = (new ChannelFactory($this->http, $this->mailer, $this->clock))->build($settings->notifications->channels);
 
+        $ids = static fn (): string => bin2hex(random_bytes(8));
+        $translator = WpTranslator::forPackage();
+        $summaries = [];
+
+        foreach ($settings->notifications->channels as $spec) {
+            if ($spec->digest !== null) {
+                $summaries[$spec->name] = $spec->digest;
+            }
+        }
+
         $notifier = new Notifier(
             $channels,
             $this->state,
@@ -69,7 +83,7 @@ final readonly class NotificationFactory
             new Backoff,
             $settings->notifications->cooldown,
             $settings->notifications->rateLimit,
-            static fn (): string => bin2hex(random_bytes(8)),
+            $ids,
         );
 
         return new NotificationService(
@@ -80,8 +94,9 @@ final readonly class NotificationFactory
             $this->queue,
             Text::truncate(Text::clean($siteName), 100) ?: 'WordPress',
             Text::clean($siteUrl),
-            array_map(static fn (ChannelSpec $spec): ChannelInfo => new ChannelInfo($spec->name, $spec->type->value, $spec->minSeverity), $settings->notifications->channels),
-            WpTranslator::forPackage(),
+            array_map(static fn (ChannelSpec $spec): ChannelInfo => new ChannelInfo($spec->name, $spec->type->value, $spec->minSeverity, $spec->digest?->value), $settings->notifications->channels),
+            $translator,
+            $summaries === [] ? null : new Digester($summaries, $notifier, $this->digests, $this->clock, $ids, $translator),
         );
     }
 }

@@ -10,13 +10,14 @@ use Pollora\Hornet\Domain\Audit\Severity;
 
 /**
  * One message to one channel: a few alerts grouped, so that a night of findings is one message and not twelve.
+ * With a `$digest`, it is a periodic summary instead: its alerts are every open finding, and there may be none.
  *
  * @internal
  */
 final readonly class Notification
 {
     /**
-     * @param  non-empty-list<Alert>  $alerts
+     * @param  list<Alert>  $alerts  not empty, unless the message is a summary
      */
     public function __construct(
         public string $id,
@@ -24,6 +25,7 @@ final readonly class Notification
         public string $siteUrl,
         public array $alerts,
         public DateTimeImmutable $createdAt,
+        public ?DigestSummary $digest = null,
     ) {}
 
     /** The most serious alert decides how loud the message is. */
@@ -43,6 +45,10 @@ final readonly class Notification
     public function subject(): string
     {
         $count = count($this->alerts);
+
+        if ($this->digest instanceof DigestSummary) {
+            return sprintf('[Hornet] %s: %s security summary, %d open finding%s (%d new, %d now passing)', $this->siteName, $this->digest->frequency->value, $count, $count === 1 ? '' : 's', $this->digest->new, count($this->digest->resolved));
+        }
 
         return sprintf('[Hornet] %s: %d security finding%s (%s)', $this->siteName, $count, $count === 1 ? '' : 's', $this->severity()->value);
     }

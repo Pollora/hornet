@@ -184,8 +184,8 @@ msgid_plural "Kept %d days."
 msgstr[0] "%d일간 보관됩니다."
 
 #: admin/src/Notifications.js:14
-msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy or a signed webhook)."
-msgstr "설정된 채널이 없습니다. 점검에서 새로운 문제가 발견되었을 때 알림을 받으려면 설정 파일에 채널(메일, Slack, Teams, Discord, Telegram, ntfy 또는 서명된 웹훅)을 추가하세요."
+msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy, PagerDuty or a signed webhook)."
+msgstr "설정된 채널이 없습니다. 점검에서 새로운 문제가 발견되었을 때 알림을 받으려면 설정 파일에 채널(메일, Slack, Teams, Discord, Telegram, ntfy, PagerDuty 또는 서명된 웹훅)을 추가하세요."
 
 #. translators: %s: a severity
 #: admin/src/Notifications.js:47
@@ -2107,3 +2107,6 @@ msgstr "기록이 있는 사이트 %2$d개 중 %1$d개만 함께 읽습니다. �
 
 msgid "Older events are not shown here. Choose a site, or narrow what is shown."
 msgstr "더 오래된 이벤트는 여기에 표시되지 않습니다. 사이트를 선택하거나 표시 범위를 좁히세요."
+
+msgid "Periodic summary"
+msgstr "정기 요약"

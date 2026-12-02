@@ -185,8 +185,8 @@ msgstr[0] "Conservato per %d giorno."
 msgstr[1] "Conservato per %d giorni."
 
 #: admin/src/Notifications.js:14
-msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy or a signed webhook)."
-msgstr "Nessun canale configurato. Aggiungine uno nel file delle impostazioni per essere avvisato quando l'audit trova qualcosa di nuovo (e-mail, Slack, Teams, Discord, Telegram, ntfy o un webhook firmato)."
+msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy, PagerDuty or a signed webhook)."
+msgstr "Nessun canale configurato. Aggiungine uno nel file delle impostazioni per essere avvisato quando l'audit trova qualcosa di nuovo (e-mail, Slack, Teams, Discord, Telegram, ntfy, PagerDuty o un webhook firmato)."
 
 #. translators: %s: a severity
 #: admin/src/Notifications.js:47
@@ -2147,3 +2147,6 @@ msgstr "Vengono letti insieme solo %1$d dei %2$d siti con un registro. Scegli un
 
 msgid "Older events are not shown here. Choose a site, or narrow what is shown."
 msgstr "Gli eventi più vecchi non sono mostrati qui. Scegli un sito o restringi ciò che viene mostrato."
+
+msgid "Periodic summary"
+msgstr "Riepilogo periodico"

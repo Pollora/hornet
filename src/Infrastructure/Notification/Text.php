@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Pollora\Hornet\Infrastructure\Notification;
 
+use DateTimeImmutable;
 use Pollora\Hornet\Domain\Notification\Alert;
+use Pollora\Hornet\Domain\Notification\DigestSummary;
 use Pollora\Hornet\Domain\Notification\Notification;
 
 /**
@@ -23,6 +25,15 @@ final class Text
 
     /** The most detail lines under one alert. */
     public const int MAX_DETAILS = 5;
+
+    /** The most findings a summary lists, one line each; the rest is counted. */
+    public const int MAX_SUMMARY_ALERTS = 25;
+
+    /** The most checks that pass again a summary names. */
+    public const int MAX_RESOLVED = 5;
+
+    /** The longest line of a summary: it holds many. */
+    private const int SUMMARY_LINE = 150;
 
     private const string ELLIPSIS = '…';
 
@@ -74,6 +85,11 @@ final class Text
     {
         $alerts = $notification->alerts;
         usort($alerts, static fn (Alert $a, Alert $b): int => $b->severity->rank() <=> $a->severity->rank());
+
+        if ($notification->digest instanceof DigestSummary) {
+            return self::summary($notification->digest, $alerts, min($lineLength, self::SUMMARY_LINE));
+        }
+
         $lines = [];
 
         foreach (array_slice($alerts, 0, self::MAX_ALERTS) as $alert) {
@@ -90,6 +106,41 @@ final class Text
 
         if (count($alerts) > self::MAX_ALERTS) {
             $lines[] = sprintf('… and %d more.', count($alerts) - self::MAX_ALERTS);
+        }
+
+        return $lines;
+    }
+
+    /**
+     * @param  list<Alert>  $alerts  the most serious first
+     * @return list<string>
+     */
+    private static function summary(DigestSummary $digest, array $alerts, int $lineLength): array
+    {
+        $lines = [$digest->since instanceof DateTimeImmutable ? 'Changes since '.$digest->since->format('Y-m-d').'.' : 'First summary.'];
+
+        if ($alerts === []) {
+            $lines[] = 'No open finding.';
+        }
+
+        foreach (array_slice($alerts, 0, self::MAX_SUMMARY_ALERTS) as $alert) {
+            $lines[] = sprintf('[%s] %s', strtoupper($alert->severity->value), self::truncate(self::clean($alert->title), $lineLength));
+        }
+
+        if (count($alerts) > self::MAX_SUMMARY_ALERTS) {
+            $lines[] = sprintf('… and %d more.', count($alerts) - self::MAX_SUMMARY_ALERTS);
+        }
+
+        foreach (array_slice($digest->resolved, 0, self::MAX_RESOLVED) as $resolved) {
+            $lines[] = 'Now passing: '.self::truncate(self::clean($resolved), $lineLength);
+        }
+
+        if (count($digest->resolved) > self::MAX_RESOLVED) {
+            $lines[] = sprintf('… and %d more now passing.', count($digest->resolved) - self::MAX_RESOLVED);
+        }
+
+        if ($digest->unverified > 0) {
+            $lines[] = sprintf('Checks that could not be verified: %d.', $digest->unverified);
         }
 
         return $lines;

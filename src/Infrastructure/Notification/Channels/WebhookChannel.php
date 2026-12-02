@@ -6,6 +6,8 @@ namespace Pollora\Hornet\Infrastructure\Notification\Channels;
 
 use Pollora\Hornet\Domain\Audit\Severity;
 use Pollora\Hornet\Domain\Clock;
+use Pollora\Hornet\Domain\Notification\Alert;
+use Pollora\Hornet\Domain\Notification\DigestSummary;
 use Pollora\Hornet\Domain\Notification\HttpClient;
 use Pollora\Hornet\Domain\Notification\Notification;
 use Pollora\Hornet\Domain\Notification\Secret;
@@ -23,6 +25,9 @@ use Pollora\Hornet\Domain\Notification\Secret;
  *
  *     {"version":1,"event":"hornet.alert","id":"…","sent_at":"…","site":{"name":"…","url":"…"},"severity":"high",
  *      "alerts":[{"key":"…","severity":"…","title":"…","details":["…"],"fix":null}]}
+ *
+ * A periodic summary (a channel with `digest`) has `"event":"hornet.digest"`, a possibly empty `alerts` with one line per open
+ * finding, and `"digest":{"frequency":"weekly","since":"…","new":1,"resolved":["…"],"unverified":0}`.
  *
  * The receiver must compare the signature in constant time, and refuse a timestamp more than five minutes old.
  *
@@ -44,15 +49,21 @@ final class WebhookChannel extends HttpChannel
 
     protected function request(Notification $notification): array
     {
-        $body = $this->json([
+        $payload = [
             'version' => 1,
-            'event' => 'hornet.alert',
+            'event' => $notification->digest instanceof DigestSummary ? 'hornet.digest' : 'hornet.alert',
             'id' => $notification->id,
             'sent_at' => $this->clock->now()->format(DATE_ATOM),
             'site' => ['name' => $notification->siteName, 'url' => $notification->siteUrl],
             'severity' => $notification->severity()->value,
-            'alerts' => array_map(static fn ($alert): array => $alert->toArray(), $notification->alerts),
-        ]);
+            'alerts' => array_map(static fn (Alert $alert): array => $alert->toArray(), $notification->alerts),
+        ];
+
+        if ($notification->digest instanceof DigestSummary) {
+            $payload['digest'] = $notification->digest->toArray();
+        }
+
+        $body = $this->json($payload);
 
         $timestamp = (string) $this->clock->now()->getTimestamp();
 

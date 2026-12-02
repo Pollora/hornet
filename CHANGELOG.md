@@ -4,6 +4,13 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 ## Unreleased
 
+### Added
+
+- `pagerduty` notification channel (PagerDuty Events API v2, `routing_key`, `eu` for the EU region): one incident per finding and site, `high` and `critical` only unless `min_severity` says otherwise. Incidents are not resolved by Hornet; a test message resolves itself.
+- Periodic summary: a channel with `'digest' => 'daily'` or `'weekly'` gets, with the first scheduled audit of the day or week, every open finding, what is new, what now passes and how many checks could not be verified. Off by default. Not for `pagerduty`.
+- Webhook: a summary is sent as `"event":"hornet.digest"` with a `digest` object (only to channels that ask for it).
+- The settings view has a **Periodic summary** line, and `wp hornet notify status` a `digest` column when a channel has one.
+
 ## 0.11.1 - 2026-12-02
 
 **Upgrade, then run a scan (`wp hornet scan`):** the file scan could report as clean some files it should report.

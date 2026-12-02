@@ -17,5 +17,6 @@ final readonly class ChannelInfo
         public string $name,
         public string $type,
         public Severity $minSeverity,
+        public ?string $digest = null,
     ) {}
 }

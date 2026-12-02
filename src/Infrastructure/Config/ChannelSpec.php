@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Pollora\Hornet\Infrastructure\Config;
 
 use Pollora\Hornet\Domain\Audit\Severity;
+use Pollora\Hornet\Domain\Notification\DigestFrequency;
 
 /**
  * One channel as the settings describe it, checked: the secrets are already resolved and wrapped.
@@ -21,5 +22,6 @@ final readonly class ChannelSpec
         public ChannelType $type,
         public Severity $minSeverity,
         public array $options,
+        public ?DigestFrequency $digest = null,
     ) {}
 }

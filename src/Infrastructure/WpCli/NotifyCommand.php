@@ -28,7 +28,7 @@ final readonly class NotifyCommand
     ) {}
 
     /**
-     * Audit the site now and tell every channel what is new, as the schedule does.
+     * Audit the site now and tell every channel what is new, as the schedule does: the summaries that are due go out too.
      *
      * Use it from the system cron when WP-Cron is off: `wp hornet notify run`.
      *
@@ -120,9 +120,12 @@ final readonly class NotifyCommand
             return;
         }
 
+        // The column of summaries shows only where one is asked for
+        $summaries = array_filter($service->channels(), static fn (ChannelInfo $channel): bool => $channel->digest !== null) !== [];
+
         $this->output->items(
-            array_map(static fn (ChannelInfo $channel): array => ['channel' => $channel->name, 'type' => $channel->type, 'min_severity' => $channel->minSeverity->value], $service->channels()),
-            ['channel', 'type', 'min_severity'],
+            array_map(static fn (ChannelInfo $channel): array => ['channel' => $channel->name, 'type' => $channel->type, 'min_severity' => $channel->minSeverity->value, ...$summaries ? ['digest' => $channel->digest ?? 'off'] : []], $service->channels()),
+            ['channel', 'type', 'min_severity', ...$summaries ? ['digest'] : []],
             'table',
         );
         $this->output->line(sprintf('%d message(s) waiting for another attempt.', $service->queued()));
@@ -185,7 +188,8 @@ final readonly class NotifyCommand
     private function report(array $outcomes): void
     {
         foreach ($outcomes as $outcome) {
-            $this->output->line(sprintf('%-20s %s%s%s', $outcome->channel, $outcome->status->value, $outcome->alerts > 0 ? sprintf(' (%d alert%s)', $outcome->alerts, $outcome->alerts === 1 ? '' : 's') : '', $outcome->reason !== '' ? ': '.$outcome->reason : ''));
+            $what = $outcome->digest ? ' summary' : '';
+            $this->output->line(sprintf('%-20s %s%s%s%s', $outcome->channel, $outcome->status->value, $what, $outcome->alerts > 0 ? sprintf(' (%d alert%s)', $outcome->alerts, $outcome->alerts === 1 ? '' : 's') : '', $outcome->reason !== '' ? ': '.$outcome->reason : ''));
         }
 
         foreach ($outcomes as $outcome) {

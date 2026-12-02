@@ -325,6 +325,45 @@ describe('end to end', function (): void {
         expect($run->report)->toBeNull()->and(receiver()->requests())->toBe([]);
     });
 
+    it('sends a weekly summary once, kept apart from the alerts, in an option no page loads', function (): void {
+        $run = serviceWith([...webhook(), 'min_severity' => 'critical', 'digest' => 'weekly'])->run();
+        $events = array_map(static fn (array $request): array => json_decode($request['body'], true), receiver()->requests());
+        $summary = array_values(array_filter($events, static fn (array $event): bool => $event['event'] === 'hornet.digest'));
+
+        expect($summary)->toHaveCount(1)->and($summary[0]['alerts'])->not->toBe([])->and($summary[0]['digest']['frequency'])->toBe('weekly')->and($summary[0]['digest']['since'])->toBeNull()
+            ->and($run->outcomes[count($run->outcomes) - 1]->digest)->toBeTrue()
+            ->and(array_key_exists('hornet_digest_state', wp_load_alloptions()))->toBeFalse();
+
+        wp_cache_flush();
+        receiver()->reset();
+        serviceWith([...webhook(), 'min_severity' => 'critical', 'digest' => 'weekly'])->run();
+
+        expect(array_filter(receiver()->requests(), static fn (array $request): bool => str_contains($request['body'], 'hornet.digest')))->toBe([]);
+    });
+
+    it('gives PagerDuty one event per finding through the WordPress HTTP API, and nothing leaves the machine', function (): void {
+        $posted = [];
+        add_filter('pre_http_request', static function ($short, array $args, string $url) use (&$posted): array {
+            $posted[] = ['url' => $url, 'body' => json_decode((string) $args['body'], true)];
+
+            return ['headers' => [], 'body' => '{"status":"success"}', 'response' => ['code' => 202, 'message' => 'Accepted'], 'cookies' => [], 'filename' => null];
+        }, 10, 3);
+
+        $service = serviceWith(['type' => 'pagerduty', 'routing_key' => str_repeat('r', 32), 'min_severity' => 'low']);
+        $run = $service->run();
+        $test = $service->test('siem');
+        remove_all_filters('pre_http_request');
+
+        $keys = array_column(array_column($posted, 'body'), 'dedup_key');
+
+        expect($run->outcomes[0]->status)->toBe(ChannelStatus::Sent)
+            ->and(count($posted))->toBe($run->outcomes[0]->alerts + 2)
+            ->and(array_unique(array_column($posted, 'url')))->toBe(['https://events.pagerduty.com/v2/enqueue'])
+            ->and(count(array_unique($keys)))->toBe($run->outcomes[0]->alerts + 1)
+            ->and($test->status)->toBe(ChannelStatus::Sent)
+            ->and(array_column(array_slice(array_column($posted, 'body'), -2), 'event_action'))->toBe(['trigger', 'resolve']);
+    });
+
     it('sends mail through wp_mail', function (): void {
         $sent = [];
         add_filter('pre_wp_mail', static function ($short, array $args) use (&$sent): bool {

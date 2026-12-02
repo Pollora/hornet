@@ -185,8 +185,8 @@ msgstr[0] "%d dag bewaard."
 msgstr[1] "%d dagen bewaard."
 
 #: admin/src/Notifications.js:14
-msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy or a signed webhook)."
-msgstr "Er is geen kanaal ingesteld. Voeg er een toe in het instellingenbestand om een melding te krijgen wanneer de audit iets nieuws vindt (e-mail, Slack, Teams, Discord, Telegram, ntfy of een ondertekende webhook)."
+msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy, PagerDuty or a signed webhook)."
+msgstr "Er is geen kanaal ingesteld. Voeg er een toe in het instellingenbestand om een melding te krijgen wanneer de audit iets nieuws vindt (e-mail, Slack, Teams, Discord, Telegram, ntfy, PagerDuty of een ondertekende webhook)."
 
 #. translators: %s: a severity
 #: admin/src/Notifications.js:47
@@ -2147,3 +2147,6 @@ msgstr "Slechts %1$d van de %2$d sites met een logboek worden samen gelezen. Kie
 
 msgid "Older events are not shown here. Choose a site, or narrow what is shown."
 msgstr "Oudere gebeurtenissen worden hier niet getoond. Kies een site of beperk wat wordt getoond."
+
+msgid "Periodic summary"
+msgstr "Periodiek overzicht"

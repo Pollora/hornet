@@ -12,7 +12,7 @@ export default function Notifications( { channels } ) {
 		return (
 			<Notice status="info" isDismissible={ false }>
 				{ __(
-					'No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy or a signed webhook).',
+					'No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy, PagerDuty or a signed webhook).',
 					'pollora-hornet'
 				) }
 			</Notice>

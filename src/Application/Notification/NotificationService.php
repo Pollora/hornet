@@ -30,6 +30,7 @@ final readonly class NotificationService
         private string $siteUrl,
         private array $channels,
         private ?Translator $translator = null,
+        private ?Digester $digester = null,
     ) {}
 
     /**
@@ -46,7 +47,8 @@ final readonly class NotificationService
     }
 
     /**
-     * Audits the site, tells every channel what it has not heard yet, then tries the waiting messages again.
+     * Audits the site, tells every channel what it has not heard yet, tries the waiting messages again, then sends the summaries
+     * that are due.
      */
     public function run(): AuditRun
     {
@@ -56,7 +58,11 @@ final readonly class NotificationService
 
         try {
             $report = $this->auditor->run($this->environment);
-            $outcomes = [...$this->notifier->dispatch(AlertFactory::fromReport($report, $this->translator), $this->siteName, $this->siteUrl), ...$this->notifier->retryDue()];
+            $outcomes = [
+                ...$this->notifier->dispatch(AlertFactory::fromReport($report, $this->translator), $this->siteName, $this->siteUrl),
+                ...$this->notifier->retryDue(),
+                ...$this->digester?->dispatch($report, $this->siteName, $this->siteUrl) ?? [],
+            ];
         } finally {
             $this->lock->release();
         }

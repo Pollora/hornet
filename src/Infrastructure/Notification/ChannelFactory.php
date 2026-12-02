@@ -15,6 +15,7 @@ use Pollora\Hornet\Infrastructure\Config\ChannelType;
 use Pollora\Hornet\Infrastructure\Notification\Channels\DiscordChannel;
 use Pollora\Hornet\Infrastructure\Notification\Channels\MailChannel;
 use Pollora\Hornet\Infrastructure\Notification\Channels\NtfyChannel;
+use Pollora\Hornet\Infrastructure\Notification\Channels\PagerDutyChannel;
 use Pollora\Hornet\Infrastructure\Notification\Channels\SlackChannel;
 use Pollora\Hornet\Infrastructure\Notification\Channels\TeamsChannel;
 use Pollora\Hornet\Infrastructure\Notification\Channels\TelegramChannel;
@@ -54,6 +55,7 @@ final readonly class ChannelFactory
             ChannelType::Discord => new DiscordChannel($spec->name, $spec->minSeverity, $this->http, self::secret($options['url'] ?? null)),
             ChannelType::Telegram => new TelegramChannel($spec->name, $spec->minSeverity, $this->http, self::secret($options['token'] ?? null), Scalar::string($options['chat_id'] ?? null)),
             ChannelType::Ntfy => new NtfyChannel($spec->name, $spec->minSeverity, $this->http, self::secret($options['url'] ?? null), ($options['token'] ?? null) instanceof Secret ? $options['token'] : null, $private),
+            ChannelType::PagerDuty => new PagerDutyChannel($spec->name, $spec->minSeverity, $this->http, self::secret($options['routing_key'] ?? null), ($options['eu'] ?? false) === true),
             ChannelType::Webhook => new WebhookChannel($spec->name, $spec->minSeverity, $this->http, self::secret($options['url'] ?? null), self::secret($options['secret'] ?? null), $this->clock, $private),
         };
     }

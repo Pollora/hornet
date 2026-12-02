@@ -184,8 +184,8 @@ msgid_plural "Kept %d days."
 msgstr[0] "保留 %d 天。"
 
 #: admin/src/Notifications.js:14
-msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy or a signed webhook)."
-msgstr "尚未设置通知渠道。请在设置文件中添加渠道,以便在审计发现新问题时收到通知(邮件、Slack、Teams、Discord、Telegram、ntfy 或签名 webhook)。"
+msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy, PagerDuty or a signed webhook)."
+msgstr "尚未设置通知渠道。请在设置文件中添加渠道,以便在审计发现新问题时收到通知(邮件、Slack、Teams、Discord、Telegram、ntfy、PagerDuty 或签名 webhook)。"
 
 #. translators: %s: a severity
 #: admin/src/Notifications.js:47
@@ -2107,3 +2107,6 @@ msgstr "有日志的 %2$d 个站点中,仅一起读取 %1$d 个。请选择站�
 
 msgid "Older events are not shown here. Choose a site, or narrow what is shown."
 msgstr "此处不显示更早的事件。请选择站点或缩小显示范围。"
+
+msgid "Periodic summary"
+msgstr "定期摘要"
