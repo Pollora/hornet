@@ -238,6 +238,20 @@ check "each site that asks for a summary sends its own, from its scheduled audit
 for site in "$ONE" "$TWO"; do wp hornet notify run --url="$site" >/dev/null 2>&1; done
 check "once a week, and no alert is told again for it" count_is "$(cat /tmp/hms-mail.log)" 'Hornet' 2
 
+echo "10b. policy reports, site by site"
+wp transient delete --all --network >/dev/null 2>&1
+configure "array('headers' => array('csp' => array('policy' => \"default-src 'self'\", 'collect_reports' => true)))"
+case "$HMS_MODE" in subdirectory) AT=/two/ ;; *) AT=/ ;; esac
+check "a site names its own address" has "$(headers "$TWO/")" "report-uri $AT?hornet-csp-report=1"
+check "and takes a report there" status_is 204 -H 'Content-Type: application/csp-report' --data '{"csp-report":{"effective-directive":"font-src","blocked-uri":"https://fonts.two.example/a.woff"}}' "$TWO/?hornet-csp-report=1"
+check "a body over the cap is refused under Apache too, without an announced length" status_is 413 -H 'Content-Type: application/csp-report' -H 'Transfer-Encoding: chunked' --data "$(head -c 70000 /dev/zero | tr '\0' '[')" "$TWO/?hornet-csp-report=1"
+check "it counts it" has "$(wp hornet csp list --format=csv --url="$TWO")" 'font-src,https://fonts.two.example,1,'
+wp hornet csp clear --yes --url="$TWO" >/dev/null
+for i in $(seq 1 20); do status -H 'Content-Type: application/csp-report' --data '{"csp-report":{"effective-directive":"font-src","blocked-uri":"https://fonts.two.example/a.woff"}}' "$TWO/?hornet-csp-report=1" >/dev/null & done
+wait
+check "twenty reports that arrive together are all counted" has "$(wp hornet csp list --format=csv --url="$TWO")" 'font-src,https://fonts.two.example,20,'
+check "the other sites do not" lacks "$(wp hornet csp list --format=csv --url="$ONE") $(wp hornet csp list --format=csv --url="$THREE")" 'fonts.two.example'
+
 echo "11. deleting a site"
 configure "array('sites' => array(2 => array('journal' => array('enabled' => true))))"
 body "$TWO/" >/dev/null

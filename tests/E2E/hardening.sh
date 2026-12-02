@@ -167,6 +167,56 @@ check "the dashboard gets it when asked"                     sh -c "curl -s -o /
 check "WordPress's own frame-ancestors policy is still sent next to it" sh -c "curl -s -o /dev/null -D - -b '$JAR' '$BASE/wp-admin/' | grep -qi \"^content-security-policy: frame-ancestors 'self'\""
 
 # --- 4. the way back ---------------------------------------------------------------------------------------
+echo "3b. policy reports"
+cli_csp() { php -d memory_limit=1G /usr/local/bin/wp --allow-root --path="$WP_DIR" hornet csp "$@" 2>&1; }
+stored() { php -d memory_limit=1G /usr/local/bin/wp --allow-root --path="$WP_DIR" eval 'global $wpdb; foreach ($wpdb->get_results("SELECT option_name, option_value, autoload FROM {$wpdb->options} WHERE option_name LIKE \"hornet_csp%\" OR option_name LIKE \"%hornet_jr%\"") as $row) { echo $row->option_name, " ", $row->autoload, " ", $row->option_value, "\n"; }'; }
+REPORT='{"csp-report":{"document-uri":"http://127.0.0.1/account?reset=SECRETQUERY","referrer":"http://referrer.example/","effective-directive":"script-src-elem","blocked-uri":"https://jane:pw@cdn.e2e.example/lib/SECRETPATH.js?token=SECRETTOKEN","script-sample":"SECRETSAMPLE","original-policy":"SECRETPOLICY"}}'
+LIST='[{"type":"csp-violation","user_agent":"SECRETAGENT","url":"http://127.0.0.1/?SECRETQUERY","body":{"effectiveDirective":"img-src","blockedURL":"http://198.51.100.23/p.png","sample":"SECRETSAMPLE"}}]'
+report() { type=$1; data=$2; shift 2; status -H "Content-Type: $type" -H 'User-Agent: SECRETAGENT' --data-binary "$data" "$@"; }
+at() { echo "$BASE/?hornet-csp-report=1"; }
+wp transient delete --all >/dev/null 2>&1
+configure "array('headers' => array('csp' => array('policy' => \"default-src 'self'\")))"
+check "collection off: the policy names no address"                  sh -c "! curl -s -o /dev/null -D - '$BASE/' | grep -qiE 'report-uri|report-to|reporting-endpoints'"
+check "collection off: the address answers as the home page"         test "$(report application/csp-report "$REPORT" "$(at)")" = 200
+check "and nothing is kept"                                          sh -c "! php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' option get hornet_csp_reports >/dev/null 2>&1"
+configure "array('headers' => array('csp' => array('policy' => \"default-src 'self'\", 'collect_reports' => true)), 'hardening' => array('restrict_rest_api' => true))"
+check "collection on: report-uri over http"                          header_is Content-Security-Policy-Report-Only "report-uri /?hornet-csp-report=1" "$BASE/"
+check "and no Reporting API over http"                               sh -c "! curl -s -o /dev/null -D - '$BASE/' | grep -qiE 'report-to|reporting-endpoints'"
+check "over https, report-to too"                                    header_is Content-Security-Policy-Report-Only "report-to hornet-csp" "$SECURE/"
+check "with its endpoint"                                            header_is Reporting-Endpoints 'hornet-csp="/?hornet-csp-report=1"' "$SECURE/"
+check "a visitor's report-uri report is taken"                       test "$(report application/csp-report "$REPORT" "$(at)")" = 204
+check "and a Reporting API list"                                     test "$(report 'application/reports+json; charset=utf-8' "$LIST" "$(at)")" = 204
+check "the answer has no body"                                       test -z "$(body -H 'Content-Type: application/csp-report' --data-binary "$REPORT" "$(at)")"
+check "a logged-out GET is refused"                                  status_is 405 "$(at)"
+check "plain JSON is refused"                                        test "$(report application/json "$REPORT" "$(at)")" = 415
+check "a broken body is a 400"                                       test "$(report application/csp-report '{' "$(at)")" = 400
+big=/tmp/hornet-e2e-big.json
+head -c 70000 /dev/zero | tr '\0' '[' > "$big"
+check "a body over 64 KiB is refused before it is parsed"            test "$(report 'application/reports+json' "@$big" "$(at)")" = 413
+check "and the same without an announced length"                     test "$(report 'application/reports+json' "@$big" -H 'Transfer-Encoding: chunked' "$(at)")" = 413
+check "the REST index says nothing of Hornet"                        body_lacks 'hornet' "$BASE/wp-json/"
+check "wp hornet csp list has the origin, counted twice"             sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet csp list --format=csv | grep -q '^script-src-elem,https://cdn.e2e.example,2,'"
+check "and the IP address as such"                                   sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet csp list --format=csv | grep -qF 'img-src,http://[ip],1,'"
+stored > /tmp/hornet-e2e-options.txt
+check "the option holds the counts"                                  grep -q '^hornet_csp_reports .*cdn.e2e.example' /tmp/hornet-e2e-options.txt
+check "and the flood counters are there"                             grep -q 'hornet_jr_' /tmp/hornet-e2e-options.txt
+check "and nothing else of the reports, nor an address"              sh -c "! grep -qE 'SECRET|198\.51\.100|127\.0\.0|referrer\.example|jane' /tmp/hornet-e2e-options.txt"
+check "the option is not loaded with every page"                     grep -qE '^hornet_csp_reports (no|off) ' /tmp/hornet-e2e-options.txt
+login
+check "the screen is given the counts"                               sh -c "N=\$(curl -s -b '$JAR' '$BASE/wp-admin/admin-ajax.php?action=rest-nonce'); curl -s -b '$JAR' -H \"X-WP-Nonce: \$N\" '$BASE/wp-json/hornet/v1/status' | grep -q '\"blocked\":\"https:\\\\/\\\\/cdn.e2e.example\"'"
+php -d memory_limit=1G /usr/local/bin/wp --allow-root --path="$WP_DIR" eval '$d = json_decode(get_option("hornet_csp_reports"), true); foreach ($d["entries"] as &$e) { $e["first_seen"] -= 31 * 86400; } update_option("hornet_csp_reports", json_encode($d)); do_action("wp_scheduled_delete");'
+check "the daily clean-up forgets old counts"                        sh -c "! php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' option get hornet_csp_reports >/dev/null 2>&1"
+wp transient delete --all >/dev/null 2>&1
+taken=0; i=0
+while [ "$i" -lt 60 ]; do [ "$(report application/csp-report "$REPORT" "$(at)")" = 204 ] && taken=$((taken + 1)); i=$((i + 1)); done
+check "60 requests of one network are taken (got $taken)"            test "$taken" = 60
+check "the 61st is refused"                                          test "$(report application/csp-report "$REPORT" "$(at)")" = 429
+check "wp hornet csp clear asks to be sure"                          sh -c "! php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet csp clear >/dev/null 2>&1"
+cli_csp clear --yes >/dev/null
+check "and forgets"                                                  sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet csp list | grep -q 'No report is counted'"
+wp transient delete --all >/dev/null 2>&1
+reset
+
 echo "4. HORNET_DISABLED: nothing is attached, whatever the settings say"
 configure "array('hardening' => array('xmlrpc' => true, 'user_enumeration' => true), 'headers' => array('content_type_options' => true))"
 wp config set HORNET_DISABLED true --raw >/dev/null

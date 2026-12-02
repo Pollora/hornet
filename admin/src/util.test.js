@@ -1,5 +1,5 @@
 import { getSettings, setSettings } from '@wordpress/date';
-import { ago, headline, severityLabel, severityRank, statusLabel, sourceLabel, whenLabel, fixFirst, gradeLabel, codeSegments, isStuck, PATIENCE } from './util';
+import { ago, headline, severityLabel, severityRank, statusLabel, sourceLabel, whenLabel, fixFirst, gradeLabel, codeSegments, isStuck, PATIENCE, showsCspReports } from './util';
 
 describe( 'severityRank', () => {
 	it( 'puts the worst first when sorted from the highest', () => {
@@ -136,5 +136,17 @@ describe( 'isStuck', () => {
 		expect( isStuck( { status: 'idle' }, PATIENCE ) ).toBe( false );
 		expect( isStuck( { status: 'idle', overdue: true }, 0 ) ).toBe( true );
 		expect( isStuck( { status: 'running', overdue: true }, PATIENCE ) ).toBe( false );
+	} );
+} );
+
+describe( 'the tab of the policy reports', () => {
+	it.each( [
+		[ undefined, false ],
+		[ { collect: false, entries: [], discarded: 0 }, false ],
+		[ { collect: true, entries: [], discarded: 0 }, true ],
+		[ { collect: false, entries: [ {} ], discarded: 0 }, true ],
+		[ { collect: false, entries: [], discarded: 3 }, true ],
+	] )( 'is shown when there is something to show: %j', ( csp, shown ) => {
+		expect( showsCspReports( csp ) ).toBe( shown );
 	} );
 } );

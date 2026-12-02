@@ -16,5 +16,5 @@ it('declares the commands without a single WordPress function, as when wp-config
 
     exec(sprintf('cd %s && %s -r %s 2>&1', escapeshellarg(dirname(__DIR__, 3)), escapeshellarg(PHP_BINARY), escapeshellarg($script)), $output, $code);
 
-    expect($code)->toBe(0)->and(implode("\n", $output))->toBe('hornet,hornet notify,hornet scan,hornet journal,hornet server-config,hornet unlock');
+    expect($code)->toBe(0)->and(implode("\n", $output))->toBe('hornet,hornet notify,hornet scan,hornet journal,hornet csp,hornet server-config,hornet unlock');
 });

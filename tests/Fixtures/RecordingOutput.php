@@ -26,6 +26,9 @@ final class RecordingOutput implements Output
 
     public string $format = '';
 
+    /** @var list<string> the columns the last list asked for */
+    public array $fields = [];
+
     public function line(string $message): void
     {
         $this->lines[] = $message;
@@ -49,6 +52,7 @@ final class RecordingOutput implements Output
     public function items(array $rows, array $fields, string $format): void
     {
         $this->rows = $rows;
+        $this->fields = $fields;
         $this->format = $format;
     }
 }

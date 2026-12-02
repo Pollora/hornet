@@ -1904,3 +1904,59 @@ msgstr "Daha eski olaylar burada gösterilmez. Bir site seçin veya gösterilenl
 
 msgid "Periodic summary"
 msgstr "Düzenli özet"
+
+#: admin/src/App.js:102
+msgid "CSP reports"
+msgstr "CSP raporları"
+
+#: admin/src/CspReports.js:13
+msgid "What browsers reported of the Content-Security-Policy, counted. Anybody can send a report: read these as hints, not as proof."
+msgstr "Tarayıcıların Content-Security-Policy hakkında bildirdikleri, sayılmış olarak. Herkes rapor gönderebilir: bunlar kanıt değil, ipucudur."
+
+#: admin/src/CspReports.js:18
+msgid "A count is forgotten %d day after its first report."
+msgid_plural "A count is forgotten %d days after its first report."
+msgstr[0] "Bir sayım, ilk raporundan %d gün sonra unutulur."
+msgstr[1] "Bir sayım, ilk raporundan %d gün sonra unutulur."
+
+#: admin/src/CspReports.js:30
+msgid "On a network, these are the reports of the main site. For another site, run: wp hornet csp list --url=<site address>"
+msgstr "Bir ağda bunlar ana sitenin raporlarıdır. Başka bir site için şunu çalıştırın: wp hornet csp list --url=<site adresi>"
+
+#: admin/src/CspReports.js:38
+msgid "Reports are no longer collected. These counts are what was kept before."
+msgstr "Raporlar artık toplanmıyor. Bu sayımlar daha önce saklananlardır."
+
+#: admin/src/CspReports.js:44
+msgid "The list is full: %d report was left out of it."
+msgid_plural "The list is full: %d reports were left out of it."
+msgstr[0] "Liste dolu: %d rapor dışarıda bırakıldı."
+msgstr[1] "Liste dolu: %d rapor dışarıda bırakıldı."
+
+#: admin/src/CspReports.js:56
+msgid "No report is counted yet."
+msgstr "Henüz sayılan bir rapor yok."
+
+#: admin/src/CspReports.js:62
+msgid "Directive"
+msgstr "Yönerge"
+
+#: admin/src/CspReports.js:63
+msgid "Blocked source"
+msgstr "Engellenen kaynak"
+
+#: admin/src/CspReports.js:64
+msgid "Reports"
+msgstr "Raporlar"
+
+#: admin/src/CspReports.js:65
+msgid "First seen"
+msgstr "İlk görülme"
+
+#: admin/src/CspReports.js:66
+msgid "Last seen"
+msgstr "Son görülme"
+
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:51
+msgid "Collect Content-Security-Policy reports"
+msgstr "Content-Security-Policy raporlarını topla"

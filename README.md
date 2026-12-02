@@ -130,6 +130,7 @@ Tried on a sub-directory and on a sub-domain network (`tests/E2E/run-multisite.s
 | Login throttle: failures, locks, `wp hornet unlock` | the network, since the accounts are. The settings that apply are those of the site where the login is tried |
 | The audit (`wp hornet status`, Site Health), notifications and their summaries | one site |
 | The journal | written site by site; the screen shows the whole network |
+| Policy reports | each site receives and counts its own; the screen shows the main site's, `wp hornet csp list --url=<site>` any other |
 | Findings set aside from the screen | the main site only |
 
 - **The audit is that of one site.** The screen shows the main site's: run `wp hornet status --url=<site>` for another. What the scan found is on every site's audit, so with notification channels shared by all the sites, each site tells them about the same file. Put the channels under `sites[<main site id>]` to be told once, if the other sites' own findings do not matter to you.
@@ -237,9 +238,48 @@ define('HORNET_CONFIG', [
 ```
 
 - **HSTS** is sent over HTTPS only, needs `max_age` of at least 300 seconds, and refuses `preload` unless `include_subdomains` is on and `max_age` is a year or more: a browser keeps the rule for `max_age` seconds, so a site that cannot serve HTTPS for a year is out for a year.
-- **Content-Security-Policy** starts in `report-only` (the browser reports what it would block and blocks nothing; set `report_uri` to read the reports). `enforce` is yours to turn on once the reports are quiet. The dashboard is left out unless `admin` is true: the block editor and TinyMCE need inline code that a strict policy refuses. A policy is **added** to the `frame-ancestors 'self'` that WordPress already sends, never put in its place.
+- **Content-Security-Policy** starts in `report-only` (the browser reports what it would block and blocks nothing; [collect the reports](#collecting-the-policy-reports) on the site, or set `report_uri` to read them elsewhere). `enforce` is yours to turn on once the reports are quiet. The dashboard is left out unless `admin` is true: the block editor and TinyMCE need inline code that a strict policy refuses. A policy is **added** to the `frame-ancestors 'self'` that WordPress already sends, never put in its place.
 - A value with a line break or a control character is refused: it would be how a second header is injected.
 - WordPress has one hook per place: `wp_headers` for the public site, `admin_init` and `login_init` for the dashboard and the login screen. On Pollora the public site is a Laravel response, so a middleware sends the headers there, and skips what PHP has already sent. **That middleware is unit-tested against Symfony responses and has never run inside a Pollora application.**
+
+### Collecting the policy reports
+
+```php
+'headers' => [
+    'csp' => ['policy' => "default-src 'self'", 'collect_reports' => true, 'report_retention_days' => 30],
+],
+```
+
+**Off until you turn it on**, because it opens an address that **anybody can write to**, without logging in. With it, the policy tells browsers to send their reports to `/?hornet-csp-report=1` on the site: with `report-uri`, and over HTTPS with the Reporting API too (`report-to` and a `Reporting-Endpoints` header). It cannot be combined with `report_uri`, or with a `report-uri` or `report-to` written in the policy: a browser obeys one destination, and the collection would stay empty without a word.
+
+```bash
+wp hornet csp list                    # directive, refused source, count, first and last report
+wp hornet csp list --format=json
+wp hornet csp clear --yes             # forget every count
+```
+
+The screen has a **CSP reports** tab when collection is on, or while counts are left.
+
+**What is kept**: for each pair of directive and refused source, a count and the moments of the first and last report. The source is a keyword (`inline`, `eval`…), a scheme (`data:`, `chrome-extension:`…) or the origin of an address (`https://cdn.example.com`, with its port if unusual). **Never** a path or a query string, the page the visitor was on, a user agent, an IP address (a refused IP address is written `[ip]`), a script sample, a referrer or the policy. The directive must be one of a fixed list and every character of the source is checked: the rest of a report is dropped. A host name is still whatever the sender wrote: **read the counts as hints, not as proof**, and think before you add a source to the policy because it is in the list.
+
+**Limits**, since anyone can send:
+
+| Limit | Value | Past it |
+| --- | --- | --- |
+| Method, media type | `POST`; `application/csp-report` or `application/reports+json` | `405`, `415` |
+| Body | 64 KiB (65,536 bytes), by the announced length and again by what is read, before it is parsed | `413` |
+| Reports read in one request | the first 50 | the rest is left |
+| Requests from one network (a shortened address) | 60 in 10 minutes | `429` |
+| Requests from everybody | 600 an hour | `429` |
+| Kinds of violation kept | 100 | a new one takes the place of the least reported (the oldest among equals), and how many reports left that way is said |
+| Age of a count | `report_retention_days` after its first report: 30 by default, 1 to 90 | forgotten; it starts again from nothing |
+
+- **The limits are shared.** One network cannot be counted more than 60 times in 10 minutes, but its refused requests still use up the 600 of the hour: somebody who insists can keep other reports out until the hour ends. The limit on the body is Hornet's own; the web server has already received the request, so keep its own limits.
+- **The counters of the limits** live in the object cache when the site has a persistent one, in transients otherwise: without one, each request that passes the first checks writes to the database, refused ones too. The counter of a network is named by a hash of its shortened address and goes after 10 minutes.
+- **The counts are approximate**: the flood limits drop reports on a busy site with a broken policy. A browser sends the reports of a page all at once, so they are counted one at a time under a lock of the database (`GET_LOCK`); one that waits for it more than 2 seconds is counted without it, and may then overwrite another.
+- Old counts are forgotten when they are read or written, and while a `csp` policy is set, by WordPress's daily clean-up (`wp_scheduled_delete`, which WordPress plans once the dashboard of the site has been opened). If you remove the whole `csp` setting, `wp hornet csp clear --yes` forgets them at once.
+- With collection on, the header of every page names Hornet (`?hornet-csp-report=1`, `report-to hornet-csp`): unlike the rest of the package, it says that Hornet is there.
+- The address answers before the REST API and the theme, so `restrict_rest_api` does not close it, and nothing is added to `/wp-json/`. A firewall or a security plugin that refuses such a `POST` stops the reports. Behind a proxy that is not in `network.trusted_proxies`, every visitor shares the limit of one network. **Not tried inside a Pollora application.**
 
 ## Notifications
 
@@ -422,6 +462,7 @@ One entry in the **Tools** menu (never a menu of its own), for the administrator
 - **Settings**: what is on and what is off, and why (`hardening.xmlrpc`…). **Read only**: the settings are written in the file, and a protection that a screen could switch off is one that a stolen session could switch off. Never a secret, never an address: a channel is named by its name and its kind.
 - **Notifications**: the channels, with a button to send a test message.
 - **Journal**: the events of [the journal](#the-journal), the newest first, by page, filtered by kind and by where the request came from. When the journal is off, the tab says how to turn it on.
+- **CSP reports**: the [counts of the policy reports](#collecting-the-policy-reports). Only when collection is on, or while counts are left.
 
 **Scan now** does not wait for the scan: it asks for it, and WP-Cron runs it in the background (the screen shows which task it is at, and says when it is done). With `DISABLE_WP_CRON` (Pollora sets it), the server must run the scheduled tasks (`* * * * * curl -s https://example.com/wp-cron.php`, or `wp cron event run --due-now`). When the scan still has not started after 75 seconds, the screen says why and gives that line. Two scans never run at once.
 
@@ -511,7 +552,6 @@ What it records, each with the **source of the request** (`web`, `admin`, `rest`
 - **WP-CLI**: `wp hornet journal list [--type=login.|user.|plugin.|theme.|core.|option.|hornet.|<a type>] [--source=] [--user=] [--days=] [--limit=] [--format=]`, `wp hornet journal purge`, and `wp hornet journal drop --yes` to remove the table and its option (what an uninstall should do).
 - **Multisite**: the journal is per site, and the table goes with the site when it is deleted. What is done to another site from the network administration (an account added, removed, given a role) is written in **that** site's journal, if the journal is on for the site it is done from. An account deleted from the network is written where it is deleted from. Accounts belong to the network, but the **eraser works on the table of the site it is run from**: erase a person on each site where they were active. 
 - **The view of the whole network**: on the screen (network administration, **Settings**, **Journal**), super administrators see the journals of the sites together, newest first, each line with its site, and can choose one site. Each site's own settings apply: a site whose journal is off is left out (its table is not purged any more), and no site is read further back than its retention. It reads the tables one after the other, without switching sites, and stops at limits it says: **100 sites** together (choose a site to read one past them), **1,000 events** deep. A site that cannot be read is named. Only the sites of the current network, and only the tables of the database WordPress is connected to (a database split between servers was not tried).
-- **Not done yet**: the reports of a Content-Security-Policy (a public endpoint that anyone can write to is a risk of its own).
 
 ## Known vulnerabilities
 

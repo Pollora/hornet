@@ -77,6 +77,9 @@ return [
         // 'hsts' => ['max_age' => 31536000, 'include_subdomains' => false, 'preload' => false],
         // Content-Security-Policy: start in 'report-only' (the browser reports and blocks nothing). The dashboard is left out unless 'admin' => true.
         // 'csp' => ['mode' => 'report-only', 'policy' => "default-src 'self'; img-src 'self' data: https:", 'report_uri' => 'https://example.report-uri.com/r/d/csp/reportOnly', 'admin' => false],
+        // Or collect the reports on this site, instead of sending them to `report_uri`. Off until you turn it on: it opens an address that
+        // anybody can write to. Only counts are kept, by directive and refused source (`wp hornet csp list`), for 1 to 90 days.
+        // 'csp' => ['policy' => "default-src 'self'", 'collect_reports' => true, 'report_retention_days' => 30],
     ],
 
     // The proxies in front of the site (a load balancer, a CDN). A forwarding header is believed only from these addresses.

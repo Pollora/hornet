@@ -95,7 +95,7 @@ final class HeaderSettings
         }
 
         foreach (array_keys($value) as $key) {
-            if (! in_array($key, ['mode', 'policy', 'report_uri', 'admin'], true)) {
+            if (! in_array($key, ['mode', 'policy', 'report_uri', 'admin', 'collect_reports', 'report_retention_days'], true)) {
                 throw InvalidSettingsException::unknownKey((string) $key, 'headers.csp');
             }
         }
@@ -108,6 +108,13 @@ final class HeaderSettings
             throw InvalidSettingsException::invalid('headers.csp', "a 'mode' of report-only or enforce, 'admin' as true or false, and a 'report_uri' string");
         }
 
-        return new ContentSecurityPolicy($mode === 'enforce', $value['policy'], $reportUri, $admin);
+        $collect = $value['collect_reports'] ?? false;
+        $retention = $value['report_retention_days'] ?? 30;
+
+        if (! is_bool($collect) || ! is_int($retention)) {
+            throw InvalidSettingsException::invalid('headers.csp', "'collect_reports' as true or false, and 'report_retention_days' as a number of days");
+        }
+
+        return new ContentSecurityPolicy($mode === 'enforce', $value['policy'], $reportUri, $admin, $collect, $retention);
     }
 }

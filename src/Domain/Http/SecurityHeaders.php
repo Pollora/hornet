@@ -46,10 +46,19 @@ final readonly class SecurityHeaders
     }
 
     /**
+     * Whether the reports of the Content-Security-Policy are asked to come to this site.
+     */
+    public function collectsReports(): bool
+    {
+        return $this->csp instanceof ContentSecurityPolicy && $this->csp->collectReports;
+    }
+
+    /**
      * @param  bool  $secure  whether the request came over HTTPS: HSTS is never sent over plain http, where browsers ignore it
+     * @param  string|null  $reportAt  the address that collects the reports of the policy, when they are collected
      * @return array<string, string>
      */
-    public function for(Context $context, bool $secure): array
+    public function for(Context $context, bool $secure, ?string $reportAt = null): array
     {
         $headers = [];
 
@@ -70,7 +79,7 @@ final readonly class SecurityHeaders
         }
 
         if ($this->csp instanceof ContentSecurityPolicy && ($context === Context::Front || $this->csp->admin)) {
-            $headers[$this->csp->header()] = $this->csp->policy;
+            $headers = [...$headers, ...$this->csp->headers($secure, $reportAt)];
         }
 
         return $headers;

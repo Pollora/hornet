@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Pollora\Hornet\Application\Csp\CspReports;
 use Pollora\Hornet\Application\Login\Unlocker;
 use Pollora\Hornet\Application\Notification\NotificationService;
 use Pollora\Hornet\Application\Scan\Scanner;
@@ -15,8 +16,10 @@ use Pollora\Hornet\Infrastructure\WordPress\AuditorFactory;
 use Pollora\Hornet\Infrastructure\WordPress\Journal\JournalSchema;
 use Pollora\Hornet\Infrastructure\WordPress\Journal\TableJournal;
 use Pollora\Hornet\Infrastructure\WordPress\NetworkScan;
+use Pollora\Hornet\Infrastructure\WordPress\OptionCspReportStore;
 use Pollora\Hornet\Infrastructure\WordPress\ScannerFactory;
 use Pollora\Hornet\Infrastructure\WordPress\WordPressEnvironment;
+use Pollora\Hornet\Infrastructure\WpCli\CspCommand;
 use Pollora\Hornet\Infrastructure\WpCli\HornetCommand;
 use Pollora\Hornet\Infrastructure\WpCli\JournalCommand;
 use Pollora\Hornet\Infrastructure\WpCli\NotifyCommand;
@@ -71,6 +74,12 @@ if (defined('WP_CLI') && WP_CLI && class_exists('WP_CLI')) {
         JournalSchema::drop(...),
         static fn (): int => SettingsLoader::load(get_current_blog_id())->journal->retentionDays,
         new SystemClock,
+        new WpCliOutput,
+    ));
+
+    WP_CLI::add_command('hornet csp', new CspCommand(
+        static fn (): CspReports => new CspReports(new OptionCspReportStore, new SystemClock, SettingsLoader::load(get_current_blog_id())->headers->csp->reportRetentionDays ?? 30),
+        static fn (): bool => SettingsLoader::load(get_current_blog_id())->headers->collectsReports(),
         new WpCliOutput,
     ));
 

@@ -2110,3 +2110,57 @@ msgstr "此处不显示更早的事件。请选择站点或缩小显示范围。
 
 msgid "Periodic summary"
 msgstr "定期摘要"
+
+#: admin/src/App.js:102
+msgid "CSP reports"
+msgstr "CSP 报告"
+
+#: admin/src/CspReports.js:13
+msgid "What browsers reported of the Content-Security-Policy, counted. Anybody can send a report: read these as hints, not as proof."
+msgstr "浏览器就 Content-Security-Policy 上报内容的计数。任何人都可以发送报告：请将其视为线索，而非证据。"
+
+#: admin/src/CspReports.js:18
+msgid "A count is forgotten %d day after its first report."
+msgid_plural "A count is forgotten %d days after its first report."
+msgstr[0] "计数在首次报告 %d 天后清除。"
+
+#: admin/src/CspReports.js:30
+msgid "On a network, these are the reports of the main site. For another site, run: wp hornet csp list --url=<site address>"
+msgstr "在多站点网络中，这些是主站点的报告。查看其他站点请运行：wp hornet csp list --url=<站点地址>"
+
+#: admin/src/CspReports.js:38
+msgid "Reports are no longer collected. These counts are what was kept before."
+msgstr "已不再收集报告。这些是之前保留的计数。"
+
+#: admin/src/CspReports.js:44
+msgid "The list is full: %d report was left out of it."
+msgid_plural "The list is full: %d reports were left out of it."
+msgstr[0] "列表已满：有 %d 条报告未收入。"
+
+#: admin/src/CspReports.js:56
+msgid "No report is counted yet."
+msgstr "尚未统计到任何报告。"
+
+#: admin/src/CspReports.js:62
+msgid "Directive"
+msgstr "指令"
+
+#: admin/src/CspReports.js:63
+msgid "Blocked source"
+msgstr "被拦截的来源"
+
+#: admin/src/CspReports.js:64
+msgid "Reports"
+msgstr "报告数"
+
+#: admin/src/CspReports.js:65
+msgid "First seen"
+msgstr "首次出现"
+
+#: admin/src/CspReports.js:66
+msgid "Last seen"
+msgstr "最近出现"
+
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:51
+msgid "Collect Content-Security-Policy reports"
+msgstr "收集 Content-Security-Policy 报告"
