@@ -2,6 +2,13 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
+## Unreleased
+
+### Added
+
+- Collection of Content-Security-Policy reports on the site, **off by default** (`headers.csp.collect_reports`, `headers.csp.report_retention_days`, 30 by default, 1 to 90): the policy then sends browsers to `/?hornet-csp-report=1` (`report-uri`, and over HTTPS `report-to` with `Reporting-Endpoints`). Only counts are kept, by directive and refused source (keyword, scheme or origin): never a path, a query string, an IP address, a user agent or a script sample. The address anybody can write to is bounded: 64 KiB a request, 50 reports read, 60 requests in 10 minutes per network and 600 an hour in all, 100 kinds of violation.
+- `wp hornet csp list` and `wp hornet csp clear --yes`; a **CSP reports** tab on the screen; a settings row.
+
 ## 0.12.0 - 2026-12-02
 
 ### Added

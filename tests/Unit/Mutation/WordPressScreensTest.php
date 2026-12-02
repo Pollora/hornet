@@ -18,7 +18,7 @@ use Pollora\Hornet\Tests\Fixtures\FakeEnvironment;
 
 const MUT_WP_EVERY_SETTING = [
     'hardening' => ['xmlrpc' => true, 'user_enumeration' => true, 'hide_version' => true, 'file_editor' => true, 'restrict_rest_api' => true, 'rest_api_allow' => ['wp/v2/posts', 'wp/v2/pages']],
-    'headers' => ['content_type_options' => true, 'referrer_policy' => 'no-referrer', 'permissions_policy' => 'camera=()', 'hsts' => ['max_age' => 31536000], 'csp' => ['policy' => "default-src 'self'", 'mode' => 'enforce']],
+    'headers' => ['content_type_options' => true, 'referrer_policy' => 'no-referrer', 'permissions_policy' => 'camera=()', 'hsts' => ['max_age' => 31536000], 'csp' => ['policy' => "default-src 'self'", 'mode' => 'enforce', 'collect_reports' => true]],
     'login' => ['throttle' => true, 'max_attempts' => 4, 'window' => 700],
     'passwords' => ['check_breached' => true],
     'session' => ['remember_lifetime' => 7200],
@@ -50,6 +50,7 @@ it('lists every setting that is on, with its group, its name and its detail', fu
         ['Headers', 'headers.permissions_policy', 'Permissions-Policy', true, ''],
         ['Headers', 'headers.hsts', 'Strict-Transport-Security', true, ''],
         ['Headers', 'headers.csp', 'Content-Security-Policy', true, 'enforced'],
+        ['Headers', 'headers.csp.collect_reports', 'Collect Content-Security-Policy reports', true, 'kept 30 days'],
         ['Accounts', 'login.throttle', 'Login throttle', true, '4 failures in 700 seconds'],
         ['Accounts', 'passwords.check_breached', 'Refuse a password found in a breach', true, ''],
         ['Accounts', 'session', 'Shorter login sessions', true, ''],
@@ -73,7 +74,7 @@ it('lists every setting that is on, with its group, its name and its detail', fu
 it('says nothing more of a setting that is off', function (): void {
     $rows = mutWpRows(['site_health' => false, 'scanner' => ['probes' => false]]);
 
-    expect($rows)->toHaveCount(27)
+    expect($rows)->toHaveCount(28)
         ->and(array_filter(array_column($rows, 3)))->toBe([])
         ->and(array_filter(array_column($rows, 4)))->toBe([]);
 });

@@ -7,6 +7,8 @@ namespace Pollora\Hornet\Infrastructure\WordPress;
 use Closure;
 use InvalidArgumentException;
 use Pollora\Hornet\Application\Auditor;
+use Pollora\Hornet\Application\Csp\CspReportCollector;
+use Pollora\Hornet\Application\Csp\CspReports;
 use Pollora\Hornet\Application\Journal\FloodGuard;
 use Pollora\Hornet\Application\Journal\JournalRecorder;
 use Pollora\Hornet\Application\Notification\NotificationService;
@@ -16,6 +18,8 @@ use Pollora\Hornet\Application\Scan\Scanner;
 use Pollora\Hornet\Domain\Audit\Component;
 use Pollora\Hornet\Domain\Audit\Environment;
 use Pollora\Hornet\Domain\Audit\LaravelApplication;
+use Pollora\Hornet\Domain\Http\ContentSecurityPolicy;
+use Pollora\Hornet\Domain\Journal\IpAnonymizer;
 use Pollora\Hornet\Domain\Network\ClientIp;
 use Pollora\Hornet\Infrastructure\Clock\SystemClock;
 use Pollora\Hornet\Infrastructure\Config\Settings;
@@ -133,6 +137,11 @@ final class Bootstrap
                 $modules[] = new HeadersModule($settings->headers);
             }
 
+            // On every site of a network: each sends its own reports to itself and keeps its own counts
+            if ($settings->headers->csp instanceof ContentSecurityPolicy) {
+                $modules[] = self::cspReports($settings->headers->csp, $client ?? static fn (): ?ClientIp => ClientAddress::fromServer($_SERVER, $settings->network));
+            }
+
             if ($settings->login->throttle) {
                 $note = new ThrottleProblemNote;
                 $modules[] = new LoginThrottleModule(
@@ -224,6 +233,32 @@ final class Bootstrap
         }
 
         return $modules;
+    }
+
+    /**
+     * The collection of the Content-Security-Policy reports, and the clean-up of what was kept.
+     *
+     * @param  Closure(): ?ClientIp  $client
+     */
+    private static function cspReports(ContentSecurityPolicy $policy, Closure $client): CspReportModule
+    {
+        $reports = new CspReports(new OptionCspReportStore, new SystemClock, $policy->reportRetentionDays);
+        $guard = new FloodGuard(new CacheWindowCounter, CspReportCollector::PER_NETWORK, CspReportCollector::WINDOW, CspReportCollector::PER_HOUR, 'csp-report');
+
+        return new CspReportModule(
+            $reports,
+            $policy->collectReports ? new CspReportCollector($reports, $guard) : null,
+            static fn (): string => IpAnonymizer::truncate($client()->address ?? ''),
+            // @codeCoverageIgnoreStart
+            // It ends the process: the end-to-end suite goes through it over HTTP
+            static function (int $status): never {
+                nocache_headers();
+                status_header($status);
+                exit;
+            },
+            // @codeCoverageIgnoreEnd
+            static fn (int $length): string => (string) file_get_contents('php://input', false, null, 0, max(0, $length)),
+        );
     }
 
     /**

@@ -6,12 +6,14 @@ namespace Pollora\Hornet\Infrastructure\WordPress\Admin;
 
 use Pollora\Hornet\Application\Admin\StatusView;
 use Pollora\Hornet\Application\Audit\SetAsideService;
+use Pollora\Hornet\Application\Csp\CspReports;
 use Pollora\Hornet\Application\Journal\JournalRecorder;
 use Pollora\Hornet\Application\Scan\ScanJob;
 use Pollora\Hornet\Domain\Audit\Check;
 use Pollora\Hornet\Domain\Audit\Environment;
 use Pollora\Hornet\Domain\Audit\Finding;
 use Pollora\Hornet\Domain\Audit\SetAside;
+use Pollora\Hornet\Domain\Csp\CspCount;
 use Pollora\Hornet\Domain\Exceptions\InvalidSettingsException;
 use Pollora\Hornet\Domain\Exceptions\JournalException;
 use Pollora\Hornet\Domain\Exceptions\SetAsideException;
@@ -32,6 +34,7 @@ use Pollora\Hornet\Infrastructure\WordPress\AuditorFactory;
 use Pollora\Hornet\Infrastructure\WordPress\I18n\WpTranslator;
 use Pollora\Hornet\Infrastructure\WordPress\Journal\NetworkJournal;
 use Pollora\Hornet\Infrastructure\WordPress\Journal\TableJournal;
+use Pollora\Hornet\Infrastructure\WordPress\OptionCspReportStore;
 use Pollora\Hornet\Infrastructure\WordPress\OptionScanStore;
 use Pollora\Hornet\Infrastructure\WordPress\OptionSetAsideStore;
 use Pollora\Hornet\Infrastructure\WordPress\ScanModule;
@@ -58,7 +61,7 @@ final readonly class AdminBackend
     /**
      * The audit, the last scan, the settings, the channels. It runs the audit, which is not instant.
      *
-     * @return array{counts: array<string, int>, score: array<string, mixed>, worst: ?string, findings: list<FindingRow>, scan: array<string, mixed>, settings: mixed, channels: list<array{name: string, type: string, min_severity: string}>, network: bool, journal: array{enabled: bool, retention_days: int}}
+     * @return array{counts: array<string, int>, score: array<string, mixed>, worst: ?string, findings: list<FindingRow>, scan: array<string, mixed>, settings: mixed, channels: list<array{name: string, type: string, min_severity: string}>, network: bool, journal: array{enabled: bool, retention_days: int}, csp: array{collect: bool, retention_days: int, discarded: int, entries: list<array{directive: string, blocked: string, count: int, first_seen: int, last_seen: int}>}}
      */
     public function status(): array
     {
@@ -79,6 +82,25 @@ final readonly class AdminBackend
             'channels' => array_map(static fn (ChannelSpec $channel): array => ['name' => $channel->name, 'type' => $channel->type->value, 'min_severity' => $channel->minSeverity->value], $this->settings->notifications->channels),
             'network' => is_multisite(),
             'journal' => ['enabled' => $this->settings->journal->enabled, 'retention_days' => $this->settings->journal->retentionDays],
+            'csp' => $this->cspReports(),
+        ];
+    }
+
+    /**
+     * What browsers reported of the Content-Security-Policy of this site, counted.
+     *
+     * @return array{collect: bool, retention_days: int, discarded: int, entries: list<array{directive: string, blocked: string, count: int, first_seen: int, last_seen: int}>}
+     */
+    private function cspReports(): array
+    {
+        $reports = new CspReports(new OptionCspReportStore, new SystemClock, $this->settings->headers->csp->reportRetentionDays ?? 30);
+        $tally = $reports->current();
+
+        return [
+            'collect' => $this->settings->headers->collectsReports(),
+            'retention_days' => $reports->retentionDays,
+            'discarded' => $tally->discarded,
+            'entries' => array_map(static fn (CspCount $one): array => $one->toArray(), $tally->counts()),
         ];
     }
 

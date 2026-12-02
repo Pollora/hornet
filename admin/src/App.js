@@ -7,6 +7,7 @@ import Findings from './Findings';
 import Settings from './Settings';
 import Notifications from './Notifications';
 import Journal from './Journal';
+import CspReports from './CspReports';
 import Mark from './Mark';
 
 /** How often a scan that is running is asked about, in milliseconds. */
@@ -96,6 +97,10 @@ export default function App() {
 		{ name: 'settings', title: __( 'Settings', 'pollora-hornet' ) },
 		{ name: 'notifications', title: __( 'Notifications', 'pollora-hornet' ) },
 		{ name: 'journal', title: __( 'Journal', 'pollora-hornet' ) },
+		// Only for a site that collects the reports, or still keeps some
+		...( status.csp?.collect || status.csp?.entries.length
+			? [ { name: 'csp', title: __( 'CSP reports', 'pollora-hornet' ) } ]
+			: [] ),
 	];
 
 	return (
@@ -117,6 +122,8 @@ export default function App() {
 						return <Settings settings={ status.settings } />;
 					case 'journal':
 						return <Journal enabled={ status.journal.enabled } network={ status.network } />;
+					case 'csp':
+						return <CspReports csp={ status.csp } network={ status.network } />;
 					case 'notifications':
 						return <Notifications channels={ status.channels } />;
 					default:

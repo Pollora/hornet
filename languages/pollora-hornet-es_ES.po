@@ -2150,3 +2150,59 @@ msgstr "Los eventos más antiguos no se muestran aquí. Elige un sitio o acota l
 
 msgid "Periodic summary"
 msgstr "Resumen periódico"
+
+#: admin/src/App.js:102
+msgid "CSP reports"
+msgstr "Informes CSP"
+
+#: admin/src/CspReports.js:13
+msgid "What browsers reported of the Content-Security-Policy, counted. Anybody can send a report: read these as hints, not as proof."
+msgstr "Lo que los navegadores han notificado sobre la Content-Security-Policy, contado. Cualquiera puede enviar un informe: son indicios, no pruebas."
+
+#: admin/src/CspReports.js:18
+msgid "A count is forgotten %d day after its first report."
+msgid_plural "A count is forgotten %d days after its first report."
+msgstr[0] "Un recuento se olvida %d día después de su primer informe."
+msgstr[1] "Un recuento se olvida %d días después de su primer informe."
+
+#: admin/src/CspReports.js:30
+msgid "On a network, these are the reports of the main site. For another site, run: wp hornet csp list --url=<site address>"
+msgstr "En una red, estos son los informes del sitio principal. Para otro sitio, ejecuta: wp hornet csp list --url=<dirección del sitio>"
+
+#: admin/src/CspReports.js:38
+msgid "Reports are no longer collected. These counts are what was kept before."
+msgstr "Ya no se recogen informes. Estos recuentos son lo que se guardó antes."
+
+#: admin/src/CspReports.js:44
+msgid "The list is full: %d report was left out of it."
+msgid_plural "The list is full: %d reports were left out of it."
+msgstr[0] "La lista está llena: se ha dejado fuera %d informe."
+msgstr[1] "La lista está llena: se han dejado fuera %d informes."
+
+#: admin/src/CspReports.js:56
+msgid "No report is counted yet."
+msgstr "Todavía no se ha contado ningún informe."
+
+#: admin/src/CspReports.js:62
+msgid "Directive"
+msgstr "Directiva"
+
+#: admin/src/CspReports.js:63
+msgid "Blocked source"
+msgstr "Origen bloqueado"
+
+#: admin/src/CspReports.js:64
+msgid "Reports"
+msgstr "Informes"
+
+#: admin/src/CspReports.js:65
+msgid "First seen"
+msgstr "Visto por primera vez"
+
+#: admin/src/CspReports.js:66
+msgid "Last seen"
+msgstr "Visto por última vez"
+
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:51
+msgid "Collect Content-Security-Policy reports"
+msgstr "Recoger los informes de la Content-Security-Policy"

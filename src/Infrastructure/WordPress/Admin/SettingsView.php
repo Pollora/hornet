@@ -46,6 +46,10 @@ final class SettingsView
         $add(Message::mark('Headers'), 'headers.hsts', 'Strict-Transport-Security', $headers->hsts instanceof Hsts);
         $add(Message::mark('Headers'), 'headers.csp', 'Content-Security-Policy', $headers->csp instanceof ContentSecurityPolicy, $headers->csp instanceof ContentSecurityPolicy ? ($headers->csp->enforce ? Message::of('enforced') : Message::of('report only')) : '');
 
+        $collects = $headers->collectsReports();
+        $days = $headers->csp->reportRetentionDays ?? 30;
+        $add(Message::mark('Headers'), 'headers.csp.collect_reports', Message::mark('Collect Content-Security-Policy reports'), $collects, $collects ? Message::plural('kept %d day', 'kept %d days', $days, $days) : '');
+
         $add(Message::mark('Accounts'), 'login.throttle', Message::mark('Login throttle'), $settings->login->throttle, $settings->login->throttle ? Message::of('%1$d failures in %2$d seconds', $settings->login->policy->maxAttempts, $settings->login->policy->window) : '');
         $add(Message::mark('Accounts'), 'passwords.check_breached', Message::mark('Refuse a password found in a breach'), $settings->accounts->checkBreached);
         $add(Message::mark('Accounts'), 'session', Message::mark('Shorter login sessions'), $settings->accounts->sessionLifetime !== null || $settings->accounts->rememberLifetime !== null);
