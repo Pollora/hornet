@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Pollora\Hornet\Infrastructure\WordPress\Admin;
 
+use Pollora\Hornet\Domain\Exceptions\InvalidSettingsException;
 use Pollora\Hornet\Domain\Exceptions\JournalException;
 use Pollora\Hornet\Domain\Exceptions\SetAsideException;
 use Pollora\Hornet\Domain\I18n\Message;
@@ -73,19 +74,33 @@ final readonly class AdminRestModule implements Module
             ['methods' => 'GET', 'callback' => $this->scanState(...), 'permission_callback' => $allowed, 'show_in_index' => false],
             ['methods' => 'POST', 'callback' => $this->scan(...), 'permission_callback' => $allowed, 'show_in_index' => false],
         ]);
+        $journalArgs = [
+            'type' => ['type' => 'string', 'default' => '', 'validate_callback' => static fn (mixed $value): bool => $value === '' || (is_string($value) && (EventTypes::exists($value) || in_array(rtrim($value, '.'), EventTypes::groups(), true) && str_ends_with($value, '.')))],
+            'source' => ['type' => 'string', 'default' => '', 'validate_callback' => static fn (mixed $value): bool => $value === '' || (is_string($value) && Source::tryFrom($value) instanceof Source)],
+            'user' => ['type' => 'integer', 'default' => 0, 'minimum' => 0],
+            'page' => ['type' => 'integer', 'default' => 1, 'minimum' => 1],
+            'per_page' => ['type' => 'integer', 'default' => 25, 'minimum' => 1, 'maximum' => 100],
+        ];
+
         register_rest_route(self::NAMESPACE, '/journal', [
             'methods' => 'GET',
             'callback' => $this->journal(...),
             'permission_callback' => $allowed,
             'show_in_index' => false,
-            'args' => [
-                'type' => ['type' => 'string', 'default' => '', 'validate_callback' => static fn (mixed $value): bool => $value === '' || (is_string($value) && (EventTypes::exists($value) || in_array(rtrim($value, '.'), EventTypes::groups(), true) && str_ends_with($value, '.')))],
-                'source' => ['type' => 'string', 'default' => '', 'validate_callback' => static fn (mixed $value): bool => $value === '' || (is_string($value) && Source::tryFrom($value) instanceof Source)],
-                'user' => ['type' => 'integer', 'default' => 0, 'minimum' => 0],
-                'page' => ['type' => 'integer', 'default' => 1, 'minimum' => 1],
-                'per_page' => ['type' => 'integer', 'default' => 25, 'minimum' => 1, 'maximum' => 100],
-            ],
+            'args' => $journalArgs,
         ]);
+
+        // The journals of every site, for who administers the network (see AdminAccess)
+        if (is_multisite()) {
+            register_rest_route(self::NAMESPACE, '/journal/network', [
+                'methods' => 'GET',
+                'callback' => $this->networkJournal(...),
+                'permission_callback' => $allowed,
+                'show_in_index' => false,
+                'args' => [...$journalArgs, 'site' => ['type' => 'integer', 'default' => 0, 'minimum' => 0]],
+            ]);
+        }
+
         register_rest_route(self::NAMESPACE, '/findings/(?P<check>[a-z0-9][a-z0-9-]{0,59})/ignore', [
             [
                 'methods' => 'POST',
@@ -122,6 +137,22 @@ final readonly class AdminRestModule implements Module
             ]));
         } catch (JournalException) {
             // No message: the screen says it in the language of the person who reads it
+            return new WP_REST_Response(['code' => 'hornet_journal_unreadable'], 500);
+        }
+    }
+
+    public function networkJournal(WP_REST_Request $request): WP_REST_Response
+    {
+        try {
+            return new WP_REST_Response($this->backend->networkJournal([
+                'type' => Scalar::string($request->get_param('type')),
+                'source' => Scalar::string($request->get_param('source')),
+                'user' => Scalar::int($request->get_param('user')),
+                'site' => Scalar::int($request->get_param('site')),
+                'page' => Scalar::int($request->get_param('page')),
+                'per_page' => Scalar::int($request->get_param('per_page')),
+            ]));
+        } catch (JournalException|InvalidSettingsException) {
             return new WP_REST_Response(['code' => 'hornet_journal_unreadable'], 500);
         }
     }

@@ -2092,3 +2092,18 @@ msgstr "1 日 2 回"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php
 msgid "once a day"
 msgstr "1 日 1 回"
+
+msgid "Site"
+msgstr "サイト"
+
+msgid "All sites"
+msgstr "すべてのサイト"
+
+msgid "Not read: %s."
+msgstr "読み込めなかったサイト: %s。"
+
+msgid "Only %1$d of the %2$d sites with a journal are read together. Choose a site to see another."
+msgstr "ジャーナルのある %2$d サイトのうち、まとめて読み込むのは %1$d サイトのみです。ほかのサイトを見るにはサイトを選択してください。"
+
+msgid "Older events are not shown here. Choose a site, or narrow what is shown."
+msgstr "これより古いイベントはここには表示されません。サイトを選択するか、表示内容を絞り込んでください。"

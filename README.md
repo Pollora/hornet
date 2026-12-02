@@ -17,7 +17,7 @@ Security for WordPress, from Pollora. Hornet audits the configuration of a site,
 
 It runs on a classic WordPress, on Bedrock and on Pollora, with no dependency on Laravel. By default it changes nothing on your site: it reads, and it tells you. Hardening and headers do nothing until you turn each one on.
 
-> **Version 0.10.** What is described here is in and tested. The public surface (settings, commands, hooks, abilities, REST routes, webhook payload) can still change before 1.0; the PHP classes are internal. Translations are machine-made. Nothing here is a firewall.
+> **Version 0.11.** What is described here is in and tested. The public surface (settings, commands, hooks, abilities, REST routes, webhook payload) can still change before 1.0; the PHP classes are internal. Translations are machine-made. Nothing here is a firewall.
 
 ## What it checks
 
@@ -128,7 +128,8 @@ Tried on a sub-directory and on a sub-domain network (`tests/E2E/run-multisite.s
 | The screen, its REST routes, the abilities | the main site, for the super administrators only (the screen is in the network administration, under **Settings**) |
 | The scan, its result, the first looks of plugins and themes | the network: the main site schedules and runs it, once. `wp hornet scan --url=<another site>` is refused |
 | Login throttle: failures, locks, `wp hornet unlock` | the network, since the accounts are. The settings that apply are those of the site where the login is tried |
-| The audit (`wp hornet status`, Site Health), notifications, the journal | one site |
+| The audit (`wp hornet status`, Site Health), notifications | one site |
+| The journal | written site by site; the screen shows the whole network |
 | Findings set aside from the screen | the main site only |
 
 - **The audit is that of one site.** The screen shows the main site's: run `wp hornet status --url=<site>` for another. What the scan found is on every site's audit, so with notification channels shared by all the sites, each site tells them about the same file. Put the channels under `sites[<main site id>]` to be told once, if the other sites' own findings do not matter to you.
@@ -476,8 +477,9 @@ What it records, each with the **source of the request** (`web`, `admin`, `rest`
 - **Retention**: `retention_days` (90 by default, 1 to 3650); a daily WP-Cron event (`pollora/hornet/purge_journal`) forgets what is older. `wp hornet journal purge` does it now.
 - **Privacy tools**: the journal is an exporter (Tools > Export Personal Data: the events that name a person, as the one who did it or the one it was done to) and an eraser (Tools > Erase Personal Data). Erasing **keeps the events** (a security journal that forgets what happened is no journal) and takes the person out of them: their number, their login and the address are blanked.
 - **WP-CLI**: `wp hornet journal list [--type=login.|user.|plugin.|theme.|core.|option.|hornet.|<a type>] [--source=] [--user=] [--days=] [--limit=] [--format=]`, `wp hornet journal purge`, and `wp hornet journal drop --yes` to remove the table and its option (what an uninstall should do).
-- **Multisite**: the journal is per site, and the table goes with the site when it is deleted. What is done to another site from the network administration (an account added, removed, given a role) is written in **that** site's journal, if the journal is on for the site it is done from. An account deleted from the network is written where it is deleted from. Accounts belong to the network, but the **eraser works on the table of the site it is run from**: erase a person on each site where they were active. A view of the whole network is not done.
-- **Not done yet**: a view of the journal on the screen and a network-wide view for a multisite (the journal is per site), the reports of a Content-Security-Policy (a public endpoint that anyone can write to is a risk of its own).
+- **Multisite**: the journal is per site, and the table goes with the site when it is deleted. What is done to another site from the network administration (an account added, removed, given a role) is written in **that** site's journal, if the journal is on for the site it is done from. An account deleted from the network is written where it is deleted from. Accounts belong to the network, but the **eraser works on the table of the site it is run from**: erase a person on each site where they were active. 
+- **The view of the whole network**: on the screen (network administration, **Settings**, **Journal**), super administrators see the journals of the sites together, newest first, each line with its site, and can choose one site. Each site's own settings apply: a site whose journal is off is left out (its table is not purged any more), and no site is read further back than its retention. It reads the tables one after the other, without switching sites, and stops at limits it says: **100 sites** together (choose a site to read one past them), **1,000 events** deep. A site that cannot be read is named. Only the sites of the current network, and only the tables of the database WordPress is connected to (a database split between servers was not tried).
+- **Not done yet**: the reports of a Content-Security-Policy (a public endpoint that anyone can write to is a risk of its own).
 
 ## Known vulnerabilities
 

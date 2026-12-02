@@ -204,3 +204,48 @@ it('takes the route that WordPress makes for the namespace out of the index too'
 
     expect(restModule($this)->hideFromIndex($index)->get_data())->toBe(['namespaces' => ['wp/v2'], 'routes' => ['/wp/v2' => []]]);
 });
+
+it('declares the route of the network journal on a network only, closed like the others', function (): void {
+    $this->admin->site->multisite = true;
+    restModule($this)->routes();
+    $route = $this->routes['hornet/v1/journal/network']['GET'];
+
+    $this->can = ['manage_options'];
+    expect($route['permission_callback']())->toBeFalse()->and($route['show_in_index'])->toBeFalse();
+
+    $this->can = ['manage_network_options'];
+    expect($route['permission_callback']())->toBeTrue()
+        ->and($route['args']['site'])->toBe(['type' => 'integer', 'default' => 0, 'minimum' => 0])
+        ->and(array_keys($route['args']))->toBe(['type', 'source', 'user', 'page', 'per_page', 'site']);
+});
+
+it('gives the events of the network with their site, whatever the journal of this one', function (bool $tables, bool $enabled): void {
+    $this->admin->site->multisite = true;
+    Functions\when('get_current_network_id')->justReturn(1);
+    Functions\when('get_sites')->justReturn([2]);
+    Functions\when('get_site')->justReturn((object) ['domain' => 'a.test', 'path' => '/two/']);
+    $this->admin->db->answers = $tables
+        ? [['wp_2_hornet_journal'], '1', [['id' => '4', 'occurred_at' => gmdate('Y-m-d H:i:s'), 'type' => 'login.success', 'source' => 'web']]]
+        : [[]];
+    // What the application configures: each site's settings are loaded on their own
+    Functions\when('config')->justReturn(['journal' => ['enabled' => true]]);
+
+    $data = restModule($this)->networkJournal(request(['type' => '', 'source' => '', 'site' => '0', 'page' => '1', 'per_page' => '25']))->get_data();
+
+    expect($data['enabled'])->toBe($enabled)
+        ->and(array_column($data['events'], 'site'))->toBe($tables ? [2] : [])
+        ->and($data['sites'])->toBe($tables ? [['id' => 2, 'name' => 'a.test/two/']] : [])
+        ->and($data['unreadable'])->toBe([]);
+})->with([
+    'a site has a journal' => [true, true],
+    'none has' => [false, false],
+]);
+
+it('answers an error when the network journal cannot be read', function (): void {
+    $database = $GLOBALS['wpdb'] = new FakeWpdb;
+    $database->failWith = 'refused';
+
+    $response = restModule($this)->networkJournal(request([]));
+
+    expect($response->get_status())->toBe(500)->and($response->get_data())->toBe(['code' => 'hornet_journal_unreadable']);
+});

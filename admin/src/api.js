@@ -21,15 +21,19 @@ export const testChannel = ( channel ) =>
 	} );
 
 /** One page of the journal, the newest first. Empty values are left out of the query. */
-export const getJournal = ( { type = '', source = '', page = 1, perPage = 25 } = {} ) => {
+export const getJournal = ( { type = '', source = '', page = 1, perPage = 25, network = false, site = 0 } = {} ) => {
 	const query = new URLSearchParams( { page: String( page ), per_page: String( perPage ) } );
+	// On a multisite network the journals of the sites are read together, or the one that is chosen
+	if ( network && site ) {
+		query.set( 'site', String( site ) );
+	}
 	if ( type ) {
 		query.set( 'type', type );
 	}
 	if ( source ) {
 		query.set( 'source', source );
 	}
-	return apiFetch( { path: `${ ROOT }/journal?${ query.toString() }` } );
+	return apiFetch( { path: `${ ROOT }/journal${ network ? '/network' : '' }?${ query.toString() }` } );
 };
 
 /** Sets a finding aside, on a reason that the person wrote. */

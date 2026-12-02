@@ -545,6 +545,11 @@
 	margin: 0 0 18px;
 }
 
+/* A table wider than the screen scrolls on its own: the page of WordPress does not */
+.hornet-scroll {
+	overflow-x: auto;
+}
+
 .hornet-table td,
 .hornet-table th {
 	vertical-align: top;

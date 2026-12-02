@@ -1886,3 +1886,18 @@ msgstr "günde iki kez"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php
 msgid "once a day"
 msgstr "günde bir kez"
+
+msgid "Site"
+msgstr "Site"
+
+msgid "All sites"
+msgstr "Tüm siteler"
+
+msgid "Not read: %s."
+msgstr "Okunamayanlar: %s."
+
+msgid "Only %1$d of the %2$d sites with a journal are read together. Choose a site to see another."
+msgstr "Günlük tutan %2$d siteden yalnızca %1$d tanesi birlikte okunur. Başka birini görmek için bir site seçin."
+
+msgid "Older events are not shown here. Choose a site, or narrow what is shown."
+msgstr "Daha eski olaylar burada gösterilmez. Bir site seçin veya gösterilenleri daraltın."
