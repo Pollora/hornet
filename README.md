@@ -128,7 +128,7 @@ Tried on a sub-directory and on a sub-domain network (`tests/E2E/run-multisite.s
 | The screen, its REST routes, the abilities | the main site, for the super administrators only (the screen is in the network administration, under **Settings**) |
 | The scan, its result, the first looks of plugins and themes | the network: the main site schedules and runs it, once. `wp hornet scan --url=<another site>` is refused |
 | Login throttle: failures, locks, `wp hornet unlock` | the network, since the accounts are. The settings that apply are those of the site where the login is tried |
-| The audit (`wp hornet status`, Site Health), notifications | one site |
+| The audit (`wp hornet status`, Site Health), notifications and their summaries | one site |
 | The journal | written site by site; the screen shows the whole network |
 | Findings set aside from the screen | the main site only |
 
@@ -243,7 +243,7 @@ define('HORNET_CONFIG', [
 
 ## Notifications
 
-Hornet can tell you when the audit finds something new: a mailbox, a chat, a webhook. Nothing is sent until you list a channel.
+Hornet can tell you when the audit finds something new: a mailbox, a chat, a webhook, PagerDuty. Nothing is sent until you list a channel.
 
 | Type | Needs | Notes |
 | --- | --- | --- |
@@ -254,6 +254,7 @@ Hornet can tell you when the audit finds something new: a mailbox, a chat, a web
 | `telegram` | `token`, `chat_id` | HTML mode, escaped |
 | `ntfy` | `url` (the topic), optional `token` | plain text, priority by severity; `allow_private` for a self-hosted server |
 | `webhook` | `url`, `secret` | JSON, signed; `insecure` allows plain http, `allow_private` a local address |
+| `pagerduty` | `routing_key` (Events API v2 integration key), optional `eu` | one incident per finding, `high` and above unless you say otherwise. See [PagerDuty](#pagerduty) |
 
 ```php
 define('HORNET_CONFIG', [
@@ -280,9 +281,38 @@ define('HORNET_CONFIG', [
 ```bash
 wp hornet notify status      # the channels (never their addresses) and the messages waiting
 wp hornet notify test slack  # a test message, whatever the severity and cooldown
-wp hornet notify run         # audit now and tell the channels, as the schedule does
+wp hornet notify run         # audit now and tell the channels (and send the summaries due), as the schedule does
 wp hornet notify retry       # try the waiting messages again now
 ```
+
+### PagerDuty
+
+```php
+'on-call' => ['type' => 'pagerduty', 'routing_key' => ['env' => 'HORNET_PAGERDUTY_ROUTING_KEY']],
+```
+
+The `routing_key` is the integration key of an **Events API v2** integration on a service. It is a secret like the others. Set `'eu' => true` for an account in PagerDuty's EU region.
+
+- **One incident per finding, per site.** Each finding is a `trigger` event whose `dedup_key` is made of the site's address and the check. Told again after the cooldown, or gone from high to critical, it joins the alert that is open; once you resolve that alert, the next time Hornet tells the finding opens a new one. A change of the site's address (a new domain) opens new incidents.
+- **`high` and `critical` only**, unless the channel sets its `min_severity`. They are sent to PagerDuty as `error` and `critical` (`medium` as `warning`, the rest as `info`).
+- **Hornet does not resolve incidents.** A check that no longer reports is not proof that the problem is gone: it may have been unable to run, been set aside, or have run from the command line, whose PHP is not the web server's. Resolve in PagerDuty.
+- `wp hornet notify test on-call` (and **Send a test** on the screen) opens a real incident of severity `info` and resolves it at once. Depending on your urgency rules, someone may still be notified.
+
+### Periodic summary
+
+An immediate message says what is **new** and as serious as the channel asks. A summary says where the site **stands**:
+
+```php
+// Told at once when critical; every Monday, everything that is open
+'team' => ['type' => 'mail', 'to' => ['team@example.com'], 'min_severity' => 'critical', 'digest' => 'weekly'],
+```
+
+- `digest` is `off` (the default), `daily` or `weekly`, per channel. Any type takes it except `pagerduty`.
+- It lists **every open finding**, whatever the channel's `min_severity` and the cooldown, one line each; the ones that are **new** since the last summary come first among those of the same severity and are marked. It names the checks that were open and **now pass**, and counts those that could not be verified. It is sent even when nothing is open, so that silence is not mistaken for good news.
+- `min_severity` keeps deciding what is told **at once**: what is below it waits for the summary, what is at or above it is told both ways.
+- **It rides on the scheduled audit**: the first audit of a new day (daily) or of a new week (weekly, so on Monday), in UTC, sends it, and the first audit after you turn it on sends the first one. With `schedule => 'off'` nothing is sent unless the system cron runs `wp hornet notify run`.
+- A summary counts in the channel's `rate_limit`. One that does not go through is not queued: the next audit builds a new one.
+- "Now passing" is what this audit saw: run the audits the same way (all from WP-Cron, or all from the system cron) for it to mean something.
 
 ### The webhook contract (version 1)
 
@@ -296,6 +326,8 @@ X-Hornet-Signature: sha256=<hex of HMAC-SHA256(secret, "<timestamp>.<raw body>")
 {"version":1,"event":"hornet.alert","id":"…","sent_at":"…","site":{"name":"…","url":"…"},"severity":"high",
  "alerts":[{"key":"…","severity":"…","title":"…","details":["…"],"fix":null}]}
 ```
+
+A channel with `digest` also receives `"event":"hornet.digest"`: `alerts` holds one entry per open finding (it may be empty, and has no details), and `"digest":{"frequency":"weekly","since":"…","new":1,"resolved":["…"],"unverified":0}` says what changed.
 
 Verify it in Node:
 

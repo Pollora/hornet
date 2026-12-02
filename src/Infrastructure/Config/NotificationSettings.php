@@ -6,6 +6,7 @@ namespace Pollora\Hornet\Infrastructure\Config;
 
 use Pollora\Hornet\Domain\Audit\Severity;
 use Pollora\Hornet\Domain\Exceptions\InvalidSettingsException;
+use Pollora\Hornet\Domain\Notification\DigestFrequency;
 use Pollora\Hornet\Domain\Notification\Secret;
 
 /**
@@ -23,7 +24,7 @@ final readonly class NotificationSettings
 
     private const array KEYS = ['schedule', 'cooldown', 'rate_limit', 'channels'];
 
-    private const array CHANNEL_KEYS = ['type', 'min_severity'];
+    private const array CHANNEL_KEYS = ['type', 'min_severity', 'digest'];
 
     /**
      * @param  list<ChannelSpec>  $channels
@@ -117,7 +118,7 @@ final readonly class NotificationSettings
             throw InvalidSettingsException::channel($name, 'its "type" must be one of: '.implode(', ', array_map(static fn (ChannelType $case): string => $case->value, ChannelType::cases())).'.');
         }
 
-        $severity = Severity::tryFrom(is_string($config['min_severity'] ?? null) ? $config['min_severity'] : 'medium');
+        $severity = Severity::tryFrom(is_string($config['min_severity'] ?? null) ? $config['min_severity'] : $type->defaultSeverity()->value);
 
         if (! $severity instanceof Severity) {
             throw InvalidSettingsException::channel($name, 'its "min_severity" must be info, low, medium, high or critical.');
@@ -145,7 +146,26 @@ final readonly class NotificationSettings
             $options[$option] = self::option($name, $option, $rule['kind'], $config[$option], $secrets);
         }
 
-        return new ChannelSpec($name, $type, $severity, self::checkAddresses($name, $type, $options));
+        return new ChannelSpec($name, $type, $severity, self::checkAddresses($name, $type, $options), self::digest($name, $type, $config['digest'] ?? 'off'));
+    }
+
+    private static function digest(string $channel, ChannelType $type, mixed $value): ?DigestFrequency
+    {
+        if ($value === 'off') {
+            return null;
+        }
+
+        $frequency = is_string($value) ? DigestFrequency::tryFrom($value) : null;
+
+        if (! $frequency instanceof DigestFrequency) {
+            throw InvalidSettingsException::channel($channel, 'its "digest" must be off, daily or weekly.');
+        }
+
+        if (! $type->takesDigest()) {
+            throw InvalidSettingsException::channel($channel, sprintf('a %s channel opens incidents and takes no "digest".', $type->value));
+        }
+
+        return $frequency;
     }
 
     private static function option(string $channel, string $option, string $kind, mixed $value, SecretSource $secrets): mixed

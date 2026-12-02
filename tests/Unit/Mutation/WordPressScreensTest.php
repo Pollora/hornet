@@ -27,7 +27,7 @@ const MUT_WP_EVERY_SETTING = [
     'vulnerabilities' => ['enabled' => true, 'composer' => true],
     'journal' => ['enabled' => true, 'retention_days' => 1],
     'abilities' => ['enabled' => true, 'writes' => true],
-    'notifications' => ['schedule' => 'hourly', 'channels' => ['a' => ['type' => 'mail', 'to' => 'ops@example.com']]],
+    'notifications' => ['schedule' => 'hourly', 'channels' => ['a' => ['type' => 'mail', 'to' => 'ops@example.com', 'digest' => 'weekly']]],
     'disabled_checks' => ['https', 'salts'],
     'ignore' => [['check' => 'file-editor', 'reason' => 'wanted'], ['check' => 'debug-mode', 'reason' => 'wanted']],
 ];
@@ -63,6 +63,7 @@ it('lists every setting that is on, with its group, its name and its detail', fu
         ['Agents', 'abilities.enabled', 'Abilities for AI agents (read)', true, ''],
         ['Agents', 'abilities.writes', 'Abilities for AI agents (start a scan, set aside)', true, 'at most 20 changes an hour per person'],
         ['Notifications', 'notifications.channels', 'Notification channels', true, '1 channel, audit every hour'],
+        ['Notifications', 'notifications.digest', 'Periodic summary', true, '1 channel'],
         ['Audit', 'site_health', 'Site Health tests', true, ''],
         ['Audit', 'disabled_checks', 'Checks turned off', true, 'https, salts'],
         ['Audit', 'ignore', 'Findings set aside', true, 'file-editor, debug-mode'],
@@ -72,7 +73,7 @@ it('lists every setting that is on, with its group, its name and its detail', fu
 it('says nothing more of a setting that is off', function (): void {
     $rows = mutWpRows(['site_health' => false, 'scanner' => ['probes' => false]]);
 
-    expect($rows)->toHaveCount(26)
+    expect($rows)->toHaveCount(27)
         ->and(array_filter(array_column($rows, 3)))->toBe([])
         ->and(array_filter(array_column($rows, 4)))->toBe([]);
 });

@@ -231,6 +231,13 @@ check "each site that has channels tells its own audit" test "$(cut -d' ' -f1 /t
 wp hornet notify run >/dev/null 2>&1
 check "and does not repeat itself" count_is "$(cat /tmp/hms-mail.log)" 'Hornet' 2
 
+rm -f /tmp/hms-mail.log
+configure "array('notifications' => array('schedule' => 'daily', 'channels' => array('ops' => array('type' => 'mail', 'to' => array('ops@a.test'), 'digest' => 'weekly'))), 'sites' => array(3 => array('notifications' => array())))"
+for site in "$ONE" "$TWO" "$THREE"; do wp cron event run pollora/hornet/scheduled_audit --url="$site" >/dev/null 2>&1; done
+check "each site that asks for a summary sends its own, from its scheduled audit" test "$(grep 'weekly security summary' /tmp/hms-mail.log | cut -d' ' -f1 | sort | tr '\n' ' ')" = '1 2 '
+for site in "$ONE" "$TWO"; do wp hornet notify run --url="$site" >/dev/null 2>&1; done
+check "once a week, and no alert is told again for it" count_is "$(cat /tmp/hms-mail.log)" 'Hornet' 2
+
 echo "11. deleting a site"
 configure "array('sites' => array(2 => array('journal' => array('enabled' => true))))"
 body "$TWO/" >/dev/null

@@ -184,8 +184,8 @@ msgid_plural "Kept %d days."
 msgstr[0] "%d 日間保存されます。"
 
 #: admin/src/Notifications.js:14
-msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy or a signed webhook)."
-msgstr "通知チャンネルが設定されていません。監査で新しい問題が見つかったときに通知を受け取るには、設定ファイルでチャンネル(メール、Slack、Teams、Discord、Telegram、ntfy、または署名付き Webhook)を追加してください。"
+msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy, PagerDuty or a signed webhook)."
+msgstr "通知チャンネルが設定されていません。監査で新しい問題が見つかったときに通知を受け取るには、設定ファイルでチャンネル(メール、Slack、Teams、Discord、Telegram、ntfy、PagerDuty、または署名付き Webhook)を追加してください。"
 
 #. translators: %s: a severity
 #: admin/src/Notifications.js:47
@@ -2107,3 +2107,6 @@ msgstr "ジャーナルのある %2$d サイトのうち、まとめて読み込
 
 msgid "Older events are not shown here. Choose a site, or narrow what is shown."
 msgstr "これより古いイベントはここには表示されません。サイトを選択するか、表示内容を絞り込んでください。"
+
+msgid "Periodic summary"
+msgstr "定期サマリー"

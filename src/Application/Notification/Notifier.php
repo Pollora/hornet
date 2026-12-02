@@ -93,12 +93,40 @@ final readonly class Notifier
             return new ChannelOutcome($channelName, ChannelStatus::Failed, 0, 'No channel is named "'.$channelName.'".');
         }
 
-        $alert = new Alert('test', Severity::Info, 'This is a test message from Hornet.', ['If you can read this, the channel works.']);
+        $alert = new Alert(Alert::TEST, Severity::Info, 'This is a test message from Hornet.', ['If you can read this, the channel works.']);
         $delivery = $this->deliver($channel, new Notification(($this->ids)(), $siteName, $siteUrl, [$alert], $this->clock->now()));
 
         return $delivery->delivered
             ? new ChannelOutcome($channelName, ChannelStatus::Sent, 1)
             : new ChannelOutcome($channelName, ChannelStatus::Failed, 1, $delivery->reason);
+    }
+
+    /**
+     * Sends a periodic summary to one channel, within its share of messages for the hour. It is not queued and no alert is
+     * remembered: whoever asked for it decides when to ask again.
+     */
+    public function post(string $channelName, Notification $notification): ChannelOutcome
+    {
+        $channel = $this->channels[$channelName] ?? null;
+        $alerts = count($notification->alerts);
+
+        if (! $channel instanceof Channel) {
+            return new ChannelOutcome($channelName, ChannelStatus::Failed, $alerts, 'No channel is named "'.$channelName.'".', true);
+        }
+
+        if ($this->limited($channelName)) {
+            return new ChannelOutcome($channelName, ChannelStatus::RateLimited, $alerts, 'The channel got its share of messages for this hour.', true);
+        }
+
+        $delivery = $this->deliver($channel, $notification);
+
+        if (! $delivery->delivered) {
+            return new ChannelOutcome($channelName, ChannelStatus::Failed, $alerts, $delivery->reason, true);
+        }
+
+        $this->state->recordSent($channelName, $this->clock->now());
+
+        return new ChannelOutcome($channelName, ChannelStatus::Sent, $alerts, '', true);
     }
 
     /**

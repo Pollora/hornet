@@ -287,7 +287,7 @@ it('says in full which setting is wrong and what it takes', function (array $con
     expect(fn () => Settings::fromArray($config, new ArraySecrets))->toThrow(InvalidSettingsException::class, $message);
 })->with([
     [['notifications' => ['cooldown' => 1]], '"notifications.cooldown"'],
-    [['notifications' => ['channels' => ['c' => ['type' => 'x']]]], 'telegram, ntfy.'],
+    [['notifications' => ['channels' => ['c' => ['type' => 'x']]]], 'telegram, ntfy, pagerduty.'],
     [['network' => ['forwarded_header' => 'x']], 'one of X-Forwarded-For'],
     [['notifications' => ['channels' => ['c' => ['type' => 'webhook', 'secret' => 's']]]], '"url" is required'],
     [['notifications' => ['channels' => ['c' => ['type' => 'slack', 'url' => 'https:private']]]], 'https address.'],

@@ -8,6 +8,7 @@ use Pollora\Hornet\Domain\Http\ContentSecurityPolicy;
 use Pollora\Hornet\Domain\Http\Hsts;
 use Pollora\Hornet\Domain\I18n\Message;
 use Pollora\Hornet\Domain\I18n\Translator;
+use Pollora\Hornet\Infrastructure\Config\ChannelSpec;
 use Pollora\Hornet\Infrastructure\Config\Settings;
 
 /**
@@ -59,6 +60,8 @@ final class SettingsView
         $add(Message::mark('Agents'), 'abilities.enabled', Message::mark('Abilities for AI agents (read)'), $settings->abilities->enabled);
         $add(Message::mark('Agents'), 'abilities.writes', Message::mark('Abilities for AI agents (start a scan, set aside)'), $settings->abilities->writes, $settings->abilities->writes ? Message::of('at most 20 changes an hour per person') : '');
         $add(Message::mark('Notifications'), 'notifications.channels', Message::mark('Notification channels'), $settings->notifications->channels !== [], self::channels(count($settings->notifications->channels), $settings->notifications->schedule));
+        $summaries = count(array_filter($settings->notifications->channels, static fn (ChannelSpec $channel): bool => $channel->digest !== null));
+        $add(Message::mark('Notifications'), 'notifications.digest', Message::mark('Periodic summary'), $summaries > 0, $summaries > 0 ? Message::plural('%d channel', '%d channels', $summaries, $summaries) : '');
         $add(Message::mark('Audit'), 'site_health', Message::mark('Site Health tests'), $settings->siteHealth);
         $add(Message::mark('Audit'), 'disabled_checks', Message::mark('Checks turned off'), $settings->disabledChecks !== [], implode(', ', $settings->disabledChecks));
         $add(Message::mark('Audit'), 'ignore', Message::mark('Findings set aside'), $settings->ignored !== [], implode(', ', array_keys($settings->ignored)));

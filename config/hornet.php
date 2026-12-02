@@ -168,6 +168,8 @@ return [
             // 'discord' => ['type' => 'discord', 'url' => env('HORNET_DISCORD_URL')],
             // 'telegram' => ['type' => 'telegram', 'token' => env('HORNET_TELEGRAM_TOKEN'), 'chat_id' => env('HORNET_TELEGRAM_CHAT')],
             // 'ntfy' => ['type' => 'ntfy', 'url' => env('HORNET_NTFY_URL'), 'token' => env('HORNET_NTFY_TOKEN')],
+            // 'on-call' => ['type' => 'pagerduty', 'routing_key' => env('HORNET_PAGERDUTY_ROUTING_KEY')], // high and critical only; 'eu' => true for the EU region
+            // 'weekly' => ['type' => 'mail', 'to' => ['team@example.com'], 'min_severity' => 'critical', 'digest' => 'weekly'], // off, daily or weekly
             // 'siem' => ['type' => 'webhook', 'url' => env('HORNET_WEBHOOK_URL'), 'secret' => env('HORNET_WEBHOOK_SECRET')],
         ],
     ],

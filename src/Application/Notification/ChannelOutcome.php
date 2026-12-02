@@ -16,5 +16,6 @@ final readonly class ChannelOutcome
         public ChannelStatus $status,
         public int $alerts = 0,
         public string $reason = '',
+        public bool $digest = false,
     ) {}
 }

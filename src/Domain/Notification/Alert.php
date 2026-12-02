@@ -16,6 +16,9 @@ use Pollora\Hornet\Domain\Audit\Severity;
  */
 final readonly class Alert
 {
+    /** The key of the message that only checks that a channel works. */
+    public const string TEST = 'test';
+
     /**
      * @param  list<string>  $details
      */
@@ -26,6 +29,17 @@ final readonly class Alert
         public array $details = [],
         public ?string $fix = null,
     ) {}
+
+    /**
+     * The key without the severity at its end: what the alert is about, however serious it has become. A service that
+     * follows a problem over time (an incident) keeps one for it.
+     */
+    public function about(): string
+    {
+        $suffix = ':'.$this->severity->value;
+
+        return str_ends_with($this->key, $suffix) ? substr($this->key, 0, -strlen($suffix)) : $this->key;
+    }
 
     /**
      * @return array{key: string, severity: string, title: string, details: list<string>, fix: ?string}

@@ -185,8 +185,8 @@ msgstr[0] "%d gün saklanır."
 msgstr[1] "%d gün saklanır."
 
 #: admin/src/Notifications.js:14
-msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy or a signed webhook)."
-msgstr "Hiçbir kanal ayarlanmamış. Denetim yeni bir şey bulduğunda haberdar olmak için ayar dosyasından bir tane ekleyin (e-posta, Slack, Teams, Discord, Telegram, ntfy veya imzalı webhook)."
+msgid "No channel is set up. Add one in the settings file to be told when the audit finds something new (mail, Slack, Teams, Discord, Telegram, ntfy, PagerDuty or a signed webhook)."
+msgstr "Hiçbir kanal ayarlanmamış. Denetim yeni bir şey bulduğunda haberdar olmak için ayar dosyasından bir tane ekleyin (e-posta, Slack, Teams, Discord, Telegram, ntfy, PagerDuty veya imzalı webhook)."
 
 #. translators: %s: a severity
 #: admin/src/Notifications.js:47
@@ -1901,3 +1901,6 @@ msgstr "Günlük tutan %2$d siteden yalnızca %1$d tanesi birlikte okunur. Başk
 
 msgid "Older events are not shown here. Choose a site, or narrow what is shown."
 msgstr "Daha eski olaylar burada gösterilmez. Bir site seçin veya gösterilenleri daraltın."
+
+msgid "Periodic summary"
+msgstr "Düzenli özet"
