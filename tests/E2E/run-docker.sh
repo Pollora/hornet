@@ -4,8 +4,15 @@
 set -e
 S=${WP_SCRATCH:-/tmp/wp-e2e-hornet}
 PKG=${1:-$(cd "$(dirname "$0")/../.." && pwd)}
-docker rm -f hornet-e2e-mysql >/dev/null 2>&1 || true
-docker network create hornet-e2e-net >/dev/null 2>&1 || true
+# Nothing is left behind, whether the run passes, fails or is interrupted
+clean() {
+  docker rm -f hornet-e2e-mysql >/dev/null 2>&1 || true
+  docker network rm hornet-e2e-net >/dev/null 2>&1 || true
+}
+clean
+trap clean EXIT
+trap 'exit 130' INT TERM
+docker network create hornet-e2e-net >/dev/null
 docker run -d --name hornet-e2e-mysql --network hornet-e2e-net -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=wordpress mysql:8.0 >/dev/null
 for i in $(seq 1 60); do docker exec hornet-e2e-mysql mysqladmin ping -h 127.0.0.1 --silent >/dev/null 2>&1 && break; sleep 2; done
 mkdir -p "$S/wp"
@@ -20,5 +27,4 @@ docker run --rm --network hornet-e2e-net -u 0 -v "$S/wp":/var/www/html -v "$PKG"
   wp plugin is-installed two-factor 2>/dev/null || wp plugin install two-factor --activate --quiet
   wp plugin activate two-factor >/dev/null 2>&1 || true
   sh /pkg/tests/E2E/hardening.sh' || status=$?
-docker rm -f hornet-e2e-mysql >/dev/null 2>&1 || true
 exit $status

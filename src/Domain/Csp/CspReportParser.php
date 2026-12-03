@@ -37,7 +37,14 @@ final class CspReportParser
             $report = $data['csp-report'] ?? null;
 
             if (! is_array($report)) {
-                return null;
+                // WebKit posts to `report-uri` one report written the way of the Reporting API, with the media type of a CSP report
+                if (($data['type'] ?? null) !== 'csp-violation' || ! is_array($data['body'] ?? null)) {
+                    return null;
+                }
+
+                $violation = self::fromApiBody($data['body']);
+
+                return $violation instanceof CspViolation ? [$violation] : [];
             }
 
             $violation = CspViolation::fromReport($report['effective-directive'] ?? $report['violated-directive'] ?? null, $report['blocked-uri'] ?? null);
@@ -56,7 +63,7 @@ final class CspReportParser
                 continue;
             }
 
-            $violation = CspViolation::fromReport($report['body']['effectiveDirective'] ?? null, $report['body']['blockedURL'] ?? null);
+            $violation = self::fromApiBody($report['body']);
 
             if ($violation instanceof CspViolation) {
                 $violations[] = $violation;
@@ -64,5 +71,13 @@ final class CspReportParser
         }
 
         return $violations;
+    }
+
+    /**
+     * @param  array<array-key, mixed>  $body  the `body` of a report of the Reporting API
+     */
+    private static function fromApiBody(array $body): ?CspViolation
+    {
+        return CspViolation::fromReport($body['effectiveDirective'] ?? null, $body['blockedURL'] ?? null);
     }
 }
