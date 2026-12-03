@@ -48,7 +48,7 @@ final readonly class JournalCommand
      * [--source=<source>]
      * : web, admin, rest, ajax, xmlrpc, cli or cron.
      *
-     * [--user=<id>]
+     * [--by=<id>]
      * : The number of the account that did it.
      *
      * [--days=<days>]
@@ -100,7 +100,7 @@ final readonly class JournalCommand
 
         $since = isset($assoc['days']) && ctype_digit(Scalar::string($assoc['days'])) ? $this->clock->now()->sub(new DateInterval('P'.Scalar::int($assoc['days']).'D')) : null;
         try {
-            $events = ($this->journal)()->find(new JournalQuery($type, $source, isset($assoc['user']) && ctype_digit(Scalar::string($assoc['user'])) ? Scalar::int($assoc['user']) : null, $since, Scalar::int($assoc['limit'] ?? 50)));
+            $events = ($this->journal)()->find(new JournalQuery($type, $source, isset($assoc['by']) && ctype_digit(Scalar::string($assoc['by'])) ? Scalar::int($assoc['by']) : null, $since, Scalar::int($assoc['limit'] ?? 50)));
         } catch (JournalException $journalException) {
             $this->output->error($journalException->getMessage());
 

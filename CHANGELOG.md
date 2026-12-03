@@ -2,6 +2,13 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
+## 0.13.1 - 2026-12-03
+
+### Fixed
+
+- **The collection of CSP reports missed the reports of WebKit** (the engine of Safari): it posts to `report-uri`, as `application/csp-report`, a body written the way of the Reporting API, which was answered `400`. Both forms are now read. If you collect reports, the counts so far lack what these browsers refused.
+- `wp hornet journal list` could not be narrowed to one account: its `--user` option is a global parameter of WP-CLI, which took it for itself, so **every account was listed**, with a warning. The option is now `--by=<id>`. `--user` keeps its WP-CLI meaning (the account the command runs as).
+
 ## 0.13.0 - 2026-12-02
 
 ### Added

@@ -56,7 +56,7 @@ it('narrows by type, group, source, account and days', function (): void {
     expect($run(['type' => 'login.failed']))->toBe(['login.failed'])
         ->and($run(['type' => 'user.']))->toBe(['user.role_changed'])
         ->and($run(['source' => 'cli']))->toBe(['plugin.activated'])
-        ->and($run(['user' => '1']))->toBe(['user.role_changed'])
+        ->and($run(['by' => '1']))->toBe(['user.role_changed'])
         ->and($run(['days' => '3']))->toBe(['plugin.activated'])
         ->and($run(['limit' => '1']))->toBe(['plugin.activated']);
 });
@@ -104,7 +104,7 @@ it('declares its flags the way WP-CLI reads them: a flag it does not declare is 
     // `--yes` alone would be a required parameter with a value; WP-CLI answers "unknown --yes parameter" to `--yes` on the command line
     expect($doc)->toContain('[--yes]')->and(preg_match('/^\s*\*\s*--yes\s*$/m', $doc))->toBe(0);
 
-    foreach (['list' => ['[--type=<type>]', '[--source=<source>]', '[--user=<id>]', '[--days=<days>]', '[--limit=<n>]', '[--format=<format>]']] as $method => $flags) {
+    foreach (['list' => ['[--type=<type>]', '[--source=<source>]', '[--by=<id>]', '[--days=<days>]', '[--limit=<n>]', '[--format=<format>]']] as $method => $flags) {
         $doc = (string) (new ReflectionMethod(JournalCommand::class, $method))->getDocComment();
 
         foreach ($flags as $flag) {

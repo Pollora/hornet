@@ -285,3 +285,19 @@ it('reads a damaged list as empty, and never more than a hundred kinds', functio
         ->and(CspTally::fromArray(['discarded' => 3, 'discarded_since' => 5])->isEmpty())->toBeFalse()
         ->and(CspTally::fromArray(['entries' => $entries])->counts())->toHaveCount(100);
 });
+
+it('reads what WebKit posts to report-uri: one report of the Reporting API, sent as a CSP report', function (): void {
+    // As sent by WebKit 27.2 for a policy with both report-uri and report-to
+    $body = '{"type":"csp-violation","url":"https://example.test/page","body":{"documentURL":"https://example.test/page","disposition":"report","referrer":"","effectiveDirective":"script-src-elem","blockedURL":"inline","originalPolicy":"default-src \'self\'","statusCode":200,"sample":""}}';
+
+    expect(CspReportParser::parse(CspReportFormat::ReportUri, $body))->toEqual([violation('inline', 'script-src-elem')]);
+});
+
+it('still refuses a report-uri body that is neither form', function (string $body): void {
+    expect(CspReportParser::parse(CspReportFormat::ReportUri, $body))->toBeNull();
+})->with([
+    'another type of report' => ['{"type":"deprecation","body":{"effectiveDirective":"img-src","blockedURL":"inline"}}'],
+    'no body' => ['{"type":"csp-violation"}'],
+    'a body that is not an object' => ['{"type":"csp-violation","body":"inline"}'],
+    'nothing known' => ['{"effectiveDirective":"img-src"}'],
+]);

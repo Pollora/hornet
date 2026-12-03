@@ -186,6 +186,8 @@ check "over https, report-to too"                                    header_is C
 check "with its endpoint"                                            header_is Reporting-Endpoints 'hornet-csp="/?hornet-csp-report=1"' "$SECURE/"
 check "a visitor's report-uri report is taken"                       test "$(report application/csp-report "$REPORT" "$(at)")" = 204
 check "and a Reporting API list"                                     test "$(report 'application/reports+json; charset=utf-8' "$LIST" "$(at)")" = 204
+WEBKIT='{"type":"csp-violation","url":"http://127.0.0.1/?SECRETQUERY","body":{"effectiveDirective":"font-src","blockedURL":"https://webkit.e2e.example/SECRETPATH.woff2","sample":"SECRETSAMPLE"}}'
+check "what WebKit posts to report-uri is taken"                     test "$(report application/csp-report "$WEBKIT" "$(at)")" = 204
 check "the answer has no body"                                       test -z "$(body -H 'Content-Type: application/csp-report' --data-binary "$REPORT" "$(at)")"
 check "a logged-out GET is refused"                                  status_is 405 "$(at)"
 check "plain JSON is refused"                                        test "$(report application/json "$REPORT" "$(at)")" = 415
@@ -196,6 +198,7 @@ check "a body over 64 KiB is refused before it is parsed"            test "$(rep
 check "and the same without an announced length"                     test "$(report 'application/reports+json' "@$big" -H 'Transfer-Encoding: chunked' "$(at)")" = 413
 check "the REST index says nothing of Hornet"                        body_lacks 'hornet' "$BASE/wp-json/"
 check "wp hornet csp list has the origin, counted twice"             sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet csp list --format=csv | grep -q '^script-src-elem,https://cdn.e2e.example,2,'"
+check "the report of WebKit is counted"                              sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet csp list --format=csv | grep -q '^font-src,https://webkit.e2e.example,1,'"
 check "and the IP address as such"                                   sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet csp list --format=csv | grep -qF 'img-src,http://[ip],1,'"
 stored > /tmp/hornet-e2e-options.txt
 check "the option holds the counts"                                  grep -q '^hornet_csp_reports .*cdn.e2e.example' /tmp/hornet-e2e-options.txt
@@ -631,6 +634,8 @@ check "a failed login on an account is told, from the web"           sh -c "php 
 check "a failed login on a name that matches nobody is told"          sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet journal list --type=login.failed --format=csv | grep -q 'unknown account.*invalid_username'"
 check "the name that was typed is not kept anywhere"                  sh -c "! php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' eval 'global \$wpdb; echo \$wpdb->get_var(\"SELECT GROUP_CONCAT(CONCAT_WS(\\\" \\\", actor, subject, details)) FROM \".\$wpdb->prefix.\"hornet_journal\");' | grep -q 'nosuchuser'"
 check "a login that works is told"                                    sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet journal list --type=login.success --format=csv | grep -q 'web.*admin'"
+check "--by narrows to one account: none is numbered 999999"          sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet journal list --by=999999 2>&1 | grep -q 'holds no such event'"
+check "and the account that logged in is found by its number"         sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet journal list --by=1 --type=login.success --format=csv 2>&1 | grep -q 'login.success'"
 check "the address is cut: the last byte is gone"                     sh -c "php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet journal list --type=login. --format=csv | grep -q '127.0.0.0' && ! php -d memory_limit=1G /usr/local/bin/wp --allow-root --path='$WP_DIR' hornet journal list --limit=200 --format=csv | grep -q '127.0.0.1'"
 
 # A visitor who keeps failing cannot make the table grow: 5 are written, one event says it went past, the rest are only counted

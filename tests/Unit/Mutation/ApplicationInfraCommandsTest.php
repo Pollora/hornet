@@ -214,8 +214,8 @@ it('asks the journal for what it was asked', function (): void {
         return array_column($output->rows, 'when');
     };
 
-    expect($run(['user' => '7']))->toHaveCount(3)
-        ->and($run(['user' => 'x']))->toHaveCount(4)
+    expect($run(['by' => '7']))->toHaveCount(3)
+        ->and($run(['by' => 'x']))->toHaveCount(4)
         ->and($run(['days' => '1']))->toHaveCount(3)
         ->and($run(['days' => 'x']))->toHaveCount(4)
         ->and($run(['limit' => '2']))->toHaveCount(2)
