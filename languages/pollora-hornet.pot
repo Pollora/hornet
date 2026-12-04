@@ -2096,7 +2096,19 @@ msgstr ""
 msgid "reads like a web shell (score %d):"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/AdminBackend.php:210
+#: src/Infrastructure/Config/NotificationSettings.php:218
+msgid "The option \"%s\" is empty."
+msgstr ""
+
+#: src/Infrastructure/Config/NotificationSettings.php:228
+msgid "The environment variable \"%s\" that holds \"%s\" is not set."
+msgstr ""
+
+#: src/Infrastructure/Config/NotificationSettings.php:229
+msgid "The constant \"%s\" that holds \"%s\" is not set."
+msgstr ""
+
+#: src/Infrastructure/WordPress/Admin/AdminBackend.php:211
 msgid "A scan is already in progress."
 msgstr ""
 
@@ -2112,7 +2124,7 @@ msgstr ""
 msgid "This screen needs JavaScript. The same information is given by `wp hornet status` and `wp hornet scan`."
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/AdminPageModule.php:93 src/Infrastructure/WordPress/SiteHealthModule.php:117 src/Infrastructure/WordPress/SiteHealthModule.php:118 src/Infrastructure/WordPress/SiteHealthModule.php:119
+#: src/Infrastructure/WordPress/Admin/AdminPageModule.php:93 src/Infrastructure/WordPress/SiteHealthModule.php:117 src/Infrastructure/WordPress/SiteHealthModule.php:118 src/Infrastructure/WordPress/SiteHealthModule.php:119 src/Infrastructure/WordPress/UnavailableChannelsModule.php:63
 msgid "Security"
 msgstr ""
 
@@ -2238,7 +2250,7 @@ msgstr ""
 msgid "at most 20 changes an hour per person"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:67
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:67 src/Infrastructure/WordPress/UnavailableChannelsModule.php:41
 msgid "Notification channels"
 msgstr ""
 
@@ -2354,4 +2366,14 @@ msgstr ""
 
 #: src/Infrastructure/WordPress/TwoFactorGateModule.php:73
 msgid "Set it up"
+msgstr ""
+
+#: src/Infrastructure/WordPress/UnavailableChannelsModule.php:61
+msgid "Hornet cannot use %d notification channel"
+msgid_plural "Hornet cannot use %d notification channels"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Infrastructure/WordPress/UnavailableChannelsModule.php:64
+msgid "Nothing is sent there until the missing value is back. The rest of Hornet is not affected."
 msgstr ""

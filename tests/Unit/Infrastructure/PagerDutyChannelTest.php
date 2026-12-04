@@ -259,11 +259,17 @@ describe('settings', function (): void {
         }
     });
 
+    it('sets the channel aside while its key is not set', function (): void {
+        $settings = onCall(['routing_key' => ['env' => 'HORNET_NOPE']]);
+
+        expect($settings->channels)->toBe([])->and($settings->unavailable[0]->name)->toBe('on-call')
+            ->and($settings->unavailable[0]->reason->render(null))->toContain('HORNET_NOPE');
+    });
+
     it('refuses what it cannot use', function (array $channel, string $message): void {
         expect(fn () => onCall($channel))->toThrow(InvalidSettingsException::class, $message);
     })->with([
         'no key' => [[], 'routing_key'],
-        'a key that is not set' => [['routing_key' => ['env' => 'HORNET_NOPE']], 'HORNET_NOPE'],
         'a region that is not a flag' => [['routing_key' => 'k', 'eu' => 'yes'], '"eu" must be true or false'],
         'a digest' => [['routing_key' => 'k', 'digest' => 'weekly'], 'takes no "digest"'],
     ]);

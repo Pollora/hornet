@@ -39,6 +39,7 @@ final readonly class Notifier
      * @param  int  $cooldown  seconds before the same alert is told again on a channel
      * @param  int  $rateLimit  messages per channel per hour
      * @param  Closure(): string  $ids  makes the identifier of a message (random, and unique)
+     * @param  list<string>  $away  channels of the settings that cannot be used for now: what waits for them is kept
      */
     public function __construct(
         array $channels,
@@ -49,6 +50,7 @@ final readonly class Notifier
         private int $cooldown,
         private int $rateLimit,
         private Closure $ids,
+        private array $away = [],
     ) {
         $byName = [];
 
@@ -142,6 +144,11 @@ final readonly class Notifier
         foreach ($this->queue->due($now) as $queued) {
             $channel = $this->channels[$queued->channel] ?? null;
             $keys = array_map(static fn (Alert $alert): string => $alert->key, $queued->notification->alerts);
+
+            // Still in the settings, without its secret for now (or on this side: the web server and the command line differ)
+            if (in_array($queued->channel, $this->away, true)) {
+                continue;
+            }
 
             // The channel was removed from the settings: the message has nowhere to go
             if (! $channel instanceof Channel) {

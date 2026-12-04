@@ -8,6 +8,7 @@ use Pollora\Hornet\Application\Admin\StatusView;
 use Pollora\Hornet\Application\Audit\SetAsideService;
 use Pollora\Hornet\Application\Csp\CspReports;
 use Pollora\Hornet\Application\Journal\JournalRecorder;
+use Pollora\Hornet\Application\Notification\ChannelStatus;
 use Pollora\Hornet\Application\Scan\ScanJob;
 use Pollora\Hornet\Domain\Audit\Check;
 use Pollora\Hornet\Domain\Audit\Environment;
@@ -241,6 +242,12 @@ final readonly class AdminBackend
      */
     public function testChannel(string $name): ?array
     {
+        foreach ($this->settings->notifications->unavailable as $channel) {
+            if ($channel->name === $name) {
+                return ['status' => ChannelStatus::Failed->value, 'reason' => $channel->reason->render(WpTranslator::forPackage())];
+            }
+        }
+
         if (! in_array($name, array_map(static fn (ChannelSpec $channel): string => $channel->name, $this->settings->notifications->channels), true)) {
             return null;
         }

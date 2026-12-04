@@ -75,6 +75,12 @@ final readonly class NotificationFactory
             }
         }
 
+        $unavailable = [];
+
+        foreach ($settings->notifications->unavailable as $channel) {
+            $unavailable[$channel->name] = $channel->reason->render(null);
+        }
+
         $notifier = new Notifier(
             $channels,
             $this->state,
@@ -84,6 +90,7 @@ final readonly class NotificationFactory
             $settings->notifications->cooldown,
             $settings->notifications->rateLimit,
             $ids,
+            array_keys($unavailable),
         );
 
         return new NotificationService(
@@ -97,6 +104,7 @@ final readonly class NotificationFactory
             array_map(static fn (ChannelSpec $spec): ChannelInfo => new ChannelInfo($spec->name, $spec->type->value, $spec->minSeverity, $spec->digest?->value), $settings->notifications->channels),
             $translator,
             $summaries === [] ? null : new Digester($summaries, $notifier, $this->digests, $this->clock, $ids, $translator),
+            $unavailable,
         );
     }
 }

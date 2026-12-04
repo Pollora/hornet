@@ -221,6 +221,10 @@ final class Bootstrap
                 }
             }
 
+            if ($settings->notifications->unavailable !== []) {
+                $modules[] = new UnavailableChannelsModule($settings->notifications->unavailable, WpTranslator::forPackage());
+            }
+
             if ($settings->notifications->channels !== []) {
                 // Built once to be sure the settings hold together; the cron builds its own when it runs
                 $factory = NotificationFactory::forWordPress();

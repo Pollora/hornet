@@ -2067,3 +2067,20 @@ msgstr "değer değişti"
 
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
+
+msgid "The option \"%s\" is empty."
+msgstr "“%s” seçeneği boş."
+
+msgid "The environment variable \"%s\" that holds \"%s\" is not set."
+msgstr "“%2$s” değerini tutan “%1$s” ortam değişkeni tanımlı değil."
+
+msgid "The constant \"%s\" that holds \"%s\" is not set."
+msgstr "“%2$s” değerini tutan “%1$s” sabiti tanımlı değil."
+
+msgid "Hornet cannot use %d notification channel"
+msgid_plural "Hornet cannot use %d notification channels"
+msgstr[0] "Hornet %d bildirim kanalını kullanamıyor"
+msgstr[1] "Hornet %d bildirim kanalını kullanamıyor"
+
+msgid "Nothing is sent there until the missing value is back. The rest of Hornet is not affected."
+msgstr "Eksik değer geri gelene kadar oraya hiçbir şey gönderilmez. Hornet'in geri kalanı etkilenmez."

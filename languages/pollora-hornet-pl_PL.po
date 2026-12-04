@@ -2110,3 +2110,21 @@ msgstr "zmieniono wartość"
 
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
+
+msgid "The option \"%s\" is empty."
+msgstr "Opcja „%s” jest pusta."
+
+msgid "The environment variable \"%s\" that holds \"%s\" is not set."
+msgstr "Zmienna środowiskowa „%s” przechowująca „%s” nie jest ustawiona."
+
+msgid "The constant \"%s\" that holds \"%s\" is not set."
+msgstr "Stała „%s” przechowująca „%s” nie jest ustawiona."
+
+msgid "Hornet cannot use %d notification channel"
+msgid_plural "Hornet cannot use %d notification channels"
+msgstr[0] "Hornet nie może użyć %d kanału powiadomień"
+msgstr[1] "Hornet nie może użyć %d kanałów powiadomień"
+msgstr[2] "Hornet nie może użyć %d kanałów powiadomień"
+
+msgid "Nothing is sent there until the missing value is back. The rest of Hornet is not affected."
+msgstr "Nic nie jest tam wysyłane, dopóki brakująca wartość nie wróci. Reszta Horneta działa bez zmian."

@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
+## 0.13.4 - 2026-12-04
+
+### Fixed
+
+- **A notification channel whose secret was missing turned the whole of Hornet off**: one environment variable or constant that was not set, or an `env()` that gave nothing, and the hardening, the headers, the login protections and the journal stopped with it, with only Site Health to say that the settings were wrong. Now that channel alone is left out: Site Health shows it as critical, `wp hornet notify` gives the reason, `notify run` exits with an error, and the messages waiting for it are kept. If a deployment of yours lacked such a variable, Hornet was off during that time. Other mistakes in the settings are still refused as before.
+
 ## 0.13.3 - 2026-12-04
 
 ### Changed

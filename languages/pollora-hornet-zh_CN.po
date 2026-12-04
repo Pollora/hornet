@@ -2270,3 +2270,19 @@ msgstr "值已更改"
 
 msgid "%1$s: %2$s"
 msgstr "%1$s：%2$s"
+
+msgid "The option \"%s\" is empty."
+msgstr "选项“%s”为空。"
+
+msgid "The environment variable \"%s\" that holds \"%s\" is not set."
+msgstr "保存“%2$s”的环境变量“%1$s”未设置。"
+
+msgid "The constant \"%s\" that holds \"%s\" is not set."
+msgstr "保存“%2$s”的常量“%1$s”未设置。"
+
+msgid "Hornet cannot use %d notification channel"
+msgid_plural "Hornet cannot use %d notification channels"
+msgstr[0] "Hornet 无法使用 %d 个通知渠道"
+
+msgid "Nothing is sent there until the missing value is back. The rest of Hornet is not affected."
+msgstr "在缺失的值恢复之前，不会向其发送任何内容。Hornet 的其他功能不受影响。"

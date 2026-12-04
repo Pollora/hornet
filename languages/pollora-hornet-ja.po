@@ -2270,3 +2270,19 @@ msgstr "値を変更"
 
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
+
+msgid "The option \"%s\" is empty."
+msgstr "オプション「%s」が空です。"
+
+msgid "The environment variable \"%s\" that holds \"%s\" is not set."
+msgstr "「%2$s」を保持する環境変数「%1$s」が設定されていません。"
+
+msgid "The constant \"%s\" that holds \"%s\" is not set."
+msgstr "「%2$s」を保持する定数「%1$s」が設定されていません。"
+
+msgid "Hornet cannot use %d notification channel"
+msgid_plural "Hornet cannot use %d notification channels"
+msgstr[0] "Hornet は %d 件の通知チャンネルを使用できません"
+
+msgid "Nothing is sent there until the missing value is back. The rest of Hornet is not affected."
+msgstr "不足している値が戻るまで、そこには何も送信されません。Hornet のその他の機能に影響はありません。"

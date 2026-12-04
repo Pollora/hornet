@@ -51,7 +51,7 @@ if (defined('WP_CLI') && WP_CLI && class_exists('WP_CLI')) {
         static function (): ?NotificationService {
             $settings = SettingsLoader::load(get_current_blog_id());
 
-            return $settings->notifications->channels === []
+            return $settings->notifications->channels === [] && $settings->notifications->unavailable === []
                 ? null
                 : NotificationFactory::forWordPress()->service($settings, new WordPressEnvironment($settings), get_bloginfo('name'), home_url());
         },

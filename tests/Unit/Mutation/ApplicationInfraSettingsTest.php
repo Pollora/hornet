@@ -270,13 +270,21 @@ it('requires what each kind of channel needs', function (array $channel, string 
     [['type' => 'telegram', 'token' => 't', 'chat_id' => ''], 'chat_id'],
     [['type' => 'telegram', 'token' => 't', 'chat_id' => true], 'chat_id'],
     [['type' => 'ntfy', 'url' => 'https://a.example/t', 'allow_private' => 1], '"allow_private" must be'],
-    [['type' => 'slack', 'url' => ''], '"url" must be a string'],
     [['type' => 'slack', 'url' => 5], '"url" must be a string'],
     [['type' => 'slack', 'url' => ['other' => 'X']], '"url" must be a string'],
     [['type' => 'slack', 'url' => ['env' => 'X', 'constant' => 'Y']], '"url" must be a string'],
     [['type' => 'slack', 'url' => ['env' => 5]], '"url" must be a string'],
-    [['type' => 'slack', 'url' => ['env' => 'HORNET_MUT_UNSET']], 'environment variable "HORNET_MUT_UNSET" that holds "url" is not set'],
-    [['type' => 'slack', 'url' => ['constant' => 'HORNET_MUT_UNSET']], 'constant "HORNET_MUT_UNSET"'],
+]);
+
+it('sets aside the channel whose secret cannot be found, and says which', function (mixed $url, string $reason): void {
+    $notifications = mutAppChannel(['type' => 'slack', 'url' => $url])->notifications;
+
+    expect($notifications->channels)->toBe([])
+        ->and($notifications->unavailable[0]->reason->render(null))->toBe($reason);
+})->with([
+    ['', 'The option "url" is empty.'],
+    [['env' => 'HORNET_MUT_UNSET'], 'The environment variable "HORNET_MUT_UNSET" that holds "url" is not set.'],
+    [['constant' => 'HORNET_MUT_UNSET'], 'The constant "HORNET_MUT_UNSET" that holds "url" is not set.'],
 ]);
 
 it('refuses an address that is not https, without repeating it', function (string $type, array $more, string $url): void {

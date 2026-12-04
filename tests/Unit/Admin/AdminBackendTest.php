@@ -199,3 +199,22 @@ it('sends a test to the channel that is named, and to no other', function (bool 
 
     expect($result['status'])->toBe($status)->and($sent)->toBe([['ops@example.com']]);
 })->with([[true, 'sent'], [false, 'failed']]);
+
+it('says why a channel that lacks its secret cannot be tested, and sends nothing', function (): void {
+    $sent = [];
+    Functions\when('wp_mail')->alias(function (array $to) use (&$sent): bool {
+        $sent[] = $to;
+
+        return true;
+    });
+    $backend = $this->admin->backend(['notifications' => ['channels' => [
+        'team' => ['type' => 'mail', 'to' => 'ops@example.com'],
+        'chat' => ['type' => 'slack', 'url' => ''],
+    ]]]);
+
+    expect($backend->testChannel('chat'))->toBe(['status' => 'failed', 'reason' => 'The option "url" is empty.'])
+        ->and($backend->testChannel('other'))->toBeNull()
+        ->and($sent)->toBe([])
+        ->and($backend->testChannel('team'))->toBe(['status' => 'sent', 'reason' => ''])
+        ->and(array_column($backend->status()['channels'], 'name'))->toBe(['team']);
+});
