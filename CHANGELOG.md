@@ -2,6 +2,13 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
+## 0.13.2 - 2026-12-04
+
+### Fixed
+
+- The database check said "1 entries holding code were looked at" when it had looked at one: the sentence now has a singular, in every language.
+- French: what a site "gives away" was translated as what it "delivers" (*livre*); it now reads *expose*. The apostrophes of the French file are all written the same way.
+
 ## 0.13.1 - 2026-12-03
 
 ### Fixed

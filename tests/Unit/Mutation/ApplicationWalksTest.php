@@ -513,7 +513,7 @@ it('does not know yet when it stopped without finding anything, and keeps its co
 
     expect($first->finding->outcome)->toBe(Outcome::Unknown)
         ->and($first->finding->summary)->toBe('The database is not read through yet: it goes on next time.')
-        ->and($rest->finding->summary)->toContain('(1 entries')
+        ->and($rest->finding->summary)->toContain('(1 entry')
         ->and($rest->finding->details)->toBe(['Scripts are loaded from: cdn.example.com (not judged).']);
 });
 
@@ -725,4 +725,10 @@ it('does not lose, between two runs, a file whose name is not valid text', funct
     expect($first->unfinished)->toBeTrue()
         ->and($rest->finding->summary)->toBe('61 files in the content folder would not be left unsaid.')
         ->and($rest->finding->details[0])->toStartWith('[high] uploads/0000-');
+});
+
+it('says one entry in the singular', function (): void {
+    $finding = mutAppDb(new ArrayContentStore(['posts' => [1 => '<script src="https://cdn.example.com/a.js"></script>']]))->finding;
+
+    expect($finding->summary)->toBe('No disguised script in the database (1 entry holding code was looked at).');
 });

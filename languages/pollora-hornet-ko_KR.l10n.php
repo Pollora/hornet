@@ -74,7 +74,7 @@ return [
 		"%s: and %d more" => "%s: 외 %d개",
 		"The database could not be read: nothing can be said of the part that was not." => "데이터베이스를 읽을 수 없었습니다. 읽지 못한 부분에 대해서는 판단할 수 없습니다.",
 		"The database is not read through yet: it goes on next time." => "데이터베이스를 아직 다 읽지 않았습니다. 다음에 이어서 읽습니다.",
-		"No disguised script in the database (%d entries holding code were looked at)." => "데이터베이스에 위장된 스크립트가 없습니다(코드가 있는 항목 %d개 확인).",
+		"No disguised script in the database (%d entry holding code was looked at).\0No disguised script in the database (%d entries holding code were looked at)." => "데이터베이스에 위장된 스크립트가 없습니다(코드가 있는 항목 %d개 확인).",
 		"Scripts are loaded from: %s (not judged)." => "스크립트를 불러오는 곳: %s(판단하지 않음).",
 		"[%s] %s: " => "[%s] %s: ",
 		"%d entry of the database holds a script that looks disguised.\0%d entries of the database hold a script that looks disguised." => "데이터베이스 항목 %d개에 위장한 것으로 보이는 스크립트가 있습니다.",

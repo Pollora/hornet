@@ -1562,8 +1562,10 @@ msgid "The database is not read through yet: it goes on next time."
 msgstr "Veritabanı henüz tamamen okunmadı: bir dahaki sefere devam edecek."
 
 #: src/Application/Scan/DatabaseScriptsTask.php:199
-msgid "No disguised script in the database (%d entries holding code were looked at)."
-msgstr "Veritabanında gizlenmiş betik yok (kod içeren %d kayıt incelendi)."
+msgid "No disguised script in the database (%d entry holding code was looked at)."
+msgid_plural "No disguised script in the database (%d entries holding code were looked at)."
+msgstr[0] "Veritabanında gizlenmiş betik yok (kod içeren %d kayıt incelendi)."
+msgstr[1] "Veritabanında gizlenmiş betik yok (kod içeren %d kayıt incelendi)."
 
 #: src/Application/Scan/DatabaseScriptsTask.php:199
 msgid "Scripts are loaded from: %s (not judged)."

@@ -74,7 +74,7 @@ return [
 		"%s: and %d more" => "%s: 他 %d 件",
 		"The database could not be read: nothing can be said of the part that was not." => "データベースを読み取れませんでした。読めなかった部分については何も判断できません。",
 		"The database is not read through yet: it goes on next time." => "データベースはまだ読み終えていません。次回に続きを読みます。",
-		"No disguised script in the database (%d entries holding code were looked at)." => "データベースに偽装されたスクリプトはありません（コードを含む %d 件を確認）。",
+		"No disguised script in the database (%d entry holding code was looked at).\0No disguised script in the database (%d entries holding code were looked at)." => "データベースに偽装されたスクリプトはありません（コードを含む %d 件を確認）。",
 		"Scripts are loaded from: %s (not judged)." => "スクリプトの読み込み元: %s（判定対象外）。",
 		"[%s] %s: " => "[%s] %s: ",
 		"%d entry of the database holds a script that looks disguised.\0%d entries of the database hold a script that looks disguised." => "データベースの %d 件に、偽装されたように見えるスクリプトがあります。",

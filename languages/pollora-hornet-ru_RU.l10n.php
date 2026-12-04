@@ -74,7 +74,7 @@ return [
 		"%s: and %d more" => "%s: и ещё %d",
 		"The database could not be read: nothing can be said of the part that was not." => "Базу данных прочитать не удалось: о непрочитанной части ничего сказать нельзя.",
 		"The database is not read through yet: it goes on next time." => "База данных ещё не прочитана полностью: продолжение в следующий раз.",
-		"No disguised script in the database (%d entries holding code were looked at)." => "Замаскированных скриптов в базе нет (проверено записей с кодом: %d).",
+		"No disguised script in the database (%d entry holding code was looked at).\0No disguised script in the database (%d entries holding code were looked at)." => "Замаскированных скриптов в базе нет (проверено записей с кодом: %d).\0Замаскированных скриптов в базе нет (проверено записей с кодом: %d).\0Замаскированных скриптов в базе нет (проверено записей с кодом: %d).",
 		"Scripts are loaded from: %s (not judged)." => "Скрипты загружаются с: %s (не оценивается).",
 		"[%s] %s: " => "[%s] %s: ",
 		"%d entry of the database holds a script that looks disguised.\0%d entries of the database hold a script that looks disguised." => "%d запись базы содержит скрипт, похожий на замаскированный.\0%d записи базы содержат скрипт, похожий на замаскированный.\0%d записей базы содержат скрипт, похожий на замаскированный.",

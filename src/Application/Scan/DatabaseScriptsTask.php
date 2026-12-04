@@ -224,7 +224,7 @@ final readonly class DatabaseScriptsTask implements ScanTask
                 return Finding::unknown(self::ID, Message::of('The database is not read through yet: it goes on next time.'));
             }
 
-            return Finding::pass(self::ID, Message::of('No disguised script in the database (%d entries holding code were looked at).', $looked), $hosts === [] ? [] : [Message::of('Scripts are loaded from: %s (not judged).', implode(', ', $hosts))]);
+            return Finding::pass(self::ID, Message::plural('No disguised script in the database (%d entry holding code was looked at).', 'No disguised script in the database (%d entries holding code were looked at).', $looked, $looked), $hosts === [] ? [] : [Message::of('Scripts are loaded from: %s (not judged).', implode(', ', $hosts))]);
         }
 
         uasort($found, static fn (array $a, array $b): int => Severity::from($b['severity'])->rank() <=> Severity::from($a['severity'])->rank());

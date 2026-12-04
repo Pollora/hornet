@@ -74,7 +74,7 @@ return [
 		"%s: and %d more" => "%s: e mais %d",
 		"The database could not be read: nothing can be said of the part that was not." => "Não foi possível ler o banco de dados: nada se pode dizer da parte não lida.",
 		"The database is not read through yet: it goes on next time." => "O banco de dados ainda não foi lido por completo: continua na próxima vez.",
-		"No disguised script in the database (%d entries holding code were looked at)." => "Nenhum script disfarçado no banco de dados (%d entradas com código examinadas).",
+		"No disguised script in the database (%d entry holding code was looked at).\0No disguised script in the database (%d entries holding code were looked at)." => "Nenhum script disfarçado no banco de dados (%d entrada com código examinada).\0Nenhum script disfarçado no banco de dados (%d entradas com código examinadas).",
 		"Scripts are loaded from: %s (not judged)." => "Scripts são carregados de: %s (não avaliado).",
 		"[%s] %s: " => "[%s] %s: ",
 		"%d entry of the database holds a script that looks disguised.\0%d entries of the database hold a script that looks disguised." => "%d entrada do banco de dados contém um script que parece disfarçado.\0%d entradas do banco de dados contêm um script que parece disfarçado.",

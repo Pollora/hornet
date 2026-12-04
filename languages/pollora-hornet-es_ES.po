@@ -1808,8 +1808,10 @@ msgid "The database is not read through yet: it goes on next time."
 msgstr "La base de datos aún no se ha leído entera: continuará la próxima vez."
 
 #: src/Application/Scan/DatabaseScriptsTask.php:199
-msgid "No disguised script in the database (%d entries holding code were looked at)."
-msgstr "No hay scripts disimulados en la base de datos (se examinaron %d entradas con código)."
+msgid "No disguised script in the database (%d entry holding code was looked at)."
+msgid_plural "No disguised script in the database (%d entries holding code were looked at)."
+msgstr[0] "No hay scripts disimulados en la base de datos (se examinó %d entrada con código)."
+msgstr[1] "No hay scripts disimulados en la base de datos (se examinaron %d entradas con código)."
 
 #: src/Application/Scan/DatabaseScriptsTask.php:199
 msgid "Scripts are loaded from: %s (not judged)."

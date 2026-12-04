@@ -451,7 +451,7 @@ msgstr "Fichiers suspects"
 
 #: src/Application/DefaultChecks.php:60
 msgid "Files given away by the site"
-msgstr "Fichiers livrés par le site"
+msgstr "Fichiers exposés par le site"
 
 #: src/Application/DefaultChecks.php:62
 msgid "Known vulnerabilities"
@@ -545,7 +545,7 @@ msgstr "Le serveur exécute le PHP placé dans le dossier des téléversements :
 
 #: src/Application/Scan/ExposedFilesTask.php:158
 msgid "None of the %d addresses asked gives away a file it should not."
-msgstr "Aucune des %d adresses interrogées ne livre un fichier qu'elle ne devrait pas."
+msgstr "Aucune des %d adresses interrogées n'expose un fichier qu'elle ne devrait pas."
 
 #: src/Application/Scan/ExposedFilesTask.php:162
 msgid "[%s] %s"
@@ -554,8 +554,8 @@ msgstr "[%s] %s"
 #: src/Application/Scan/ExposedFilesTask.php:167
 msgid "%d thing is given away by the site itself."
 msgid_plural "%d things are given away by the site itself."
-msgstr[0] "%d élément est livré par le site lui-même."
-msgstr[1] "%d éléments sont livrés par le site lui-même."
+msgstr[0] "%d élément est exposé par le site lui-même."
+msgstr[1] "%d éléments sont exposés par le site lui-même."
 
 #: src/Application/Scan/KnownVulnerabilitiesTask.php:57
 msgid "%s %s (plugin)"
@@ -1337,7 +1337,7 @@ msgstr "Analyse programmée"
 
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:50
 msgid "Ask the site what it gives away"
-msgstr "Demander au site ce qu'il livre"
+msgstr "Demander au site ce qu'il expose"
 
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:51
 msgid "Try to run PHP in the uploads"
@@ -1531,7 +1531,7 @@ msgstr "Les visiteurs ne peuvent pas s'attribuer un rôle sur ce site."
 
 #: src/Domain/Audit/Checks/OpenRegistrationCheck.php:47
 msgid "Turn off \"Anyone can register\" in the general settings, or make Subscriber the default role. Then look at the accounts created while it was open."
-msgstr "Désactivez « Tout le monde peut s’inscrire » dans les réglages généraux, ou faites d'Abonné le rôle par défaut. Examinez ensuite les comptes créés pendant que c'était ouvert."
+msgstr "Désactivez « Tout le monde peut s'inscrire » dans les réglages généraux, ou faites d'Abonné le rôle par défaut. Examinez ensuite les comptes créés pendant que c'était ouvert."
 
 #: src/Domain/Audit/Checks/OpenRegistrationCheck.php:51
 msgid "Anyone can register with the role \"%s\", which can take the site over."
@@ -1808,8 +1808,10 @@ msgid "The database is not read through yet: it goes on next time."
 msgstr "La base n'est pas encore entièrement lue : la suite au prochain passage."
 
 #: src/Application/Scan/DatabaseScriptsTask.php:199
-msgid "No disguised script in the database (%d entries holding code were looked at)."
-msgstr "Aucun script dissimulé dans la base (%d entrées contenant du code ont été examinées)."
+msgid "No disguised script in the database (%d entry holding code was looked at)."
+msgid_plural "No disguised script in the database (%d entries holding code were looked at)."
+msgstr[0] "Aucun script dissimulé dans la base (%d entrée contenant du code a été examinée)."
+msgstr[1] "Aucun script dissimulé dans la base (%d entrées contenant du code ont été examinées)."
 
 #: src/Application/Scan/DatabaseScriptsTask.php:199
 msgid "Scripts are loaded from: %s (not judged)."
@@ -2157,7 +2159,7 @@ msgstr "Rapports CSP"
 
 #: admin/src/CspReports.js:13
 msgid "What browsers reported of the Content-Security-Policy, counted. Anybody can send a report: read these as hints, not as proof."
-msgstr "Ce que les navigateurs ont signalé à propos de la Content-Security-Policy, en nombres. N’importe qui peut envoyer un rapport : ce sont des indices, pas des preuves."
+msgstr "Ce que les navigateurs ont signalé à propos de la Content-Security-Policy, en nombres. N'importe qui peut envoyer un rapport : ce sont des indices, pas des preuves."
 
 #: admin/src/CspReports.js:18
 msgid "A count is forgotten %d day after its first report."
@@ -2181,7 +2183,7 @@ msgstr[1] "La liste est pleine : %d rapports en ont été écartés."
 
 #: admin/src/CspReports.js:56
 msgid "No report is counted yet."
-msgstr "Aucun rapport compté pour l’instant."
+msgstr "Aucun rapport compté pour l'instant."
 
 #: admin/src/CspReports.js:62
 msgid "Directive"
