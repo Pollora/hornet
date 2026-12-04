@@ -22,7 +22,7 @@ msgstr ""
 msgid "Findings"
 msgstr ""
 
-#: admin/src/App.js:98
+#: admin/src/App.js:98 admin/src/util.js:102
 msgid "Settings"
 msgstr ""
 
@@ -132,16 +132,16 @@ msgstr ""
 msgid "What was found"
 msgstr ""
 
-#: admin/src/Findings.js:132 admin/src/Journal.js:177
+#: admin/src/Findings.js:132 admin/src/Journal.js:175
 msgid "Previous"
 msgstr ""
 
 #. translators: 1: current page, 2: number of pages
-#: admin/src/Findings.js:136 admin/src/Journal.js:181
+#: admin/src/Findings.js:136 admin/src/Journal.js:179
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: admin/src/Findings.js:143 admin/src/Journal.js:188
+#: admin/src/Findings.js:143 admin/src/Journal.js:186
 msgid "Next"
 msgstr ""
 
@@ -262,7 +262,7 @@ msgid "About"
 msgstr ""
 
 #. translators: %d: number of days
-#: admin/src/Journal.js:195
+#: admin/src/Journal.js:193
 msgid "Kept %d day."
 msgid_plural "Kept %d days."
 msgstr[0] ""
@@ -381,7 +381,7 @@ msgstr ""
 msgid "To run the scan now, from the command line:"
 msgstr ""
 
-#: admin/src/util.js:12 admin/src/util.js:106
+#: admin/src/util.js:12 admin/src/util.js:200
 msgid "Critical"
 msgstr ""
 
@@ -493,23 +493,172 @@ msgstr ""
 msgid "Scheduled task"
 msgstr ""
 
+#: admin/src/util.js:97
+msgid "Logins"
+msgstr ""
+
+#: admin/src/util.js:98 src/Infrastructure/WordPress/Admin/SettingsView.php:53 src/Infrastructure/WordPress/Admin/SettingsView.php:54 src/Infrastructure/WordPress/Admin/SettingsView.php:55 src/Infrastructure/WordPress/Admin/SettingsView.php:56
+msgid "Accounts"
+msgstr ""
+
+#: admin/src/util.js:99
+msgid "Plugins"
+msgstr ""
+
+#: admin/src/util.js:100
+msgid "Themes"
+msgstr ""
+
 #: admin/src/util.js:101
+msgid "WordPress core"
+msgstr ""
+
+#: admin/src/util.js:108
+msgid "Unknown account"
+msgstr ""
+
+#: admin/src/util.js:112
+msgid "Reason"
+msgstr ""
+
+#: admin/src/util.js:113
+msgid "Before"
+msgstr ""
+
+#: admin/src/util.js:114
+msgid "After"
+msgstr ""
+
+#: admin/src/util.js:115
+msgid "Added"
+msgstr ""
+
+#: admin/src/util.js:116
+msgid "Removed"
+msgstr ""
+
+#: admin/src/util.js:117
+msgid "Role"
+msgstr ""
+
+#: admin/src/util.js:118
+msgid "Name"
+msgstr ""
+
+#: admin/src/util.js:119 src/Infrastructure/WordPress/SiteHealthInfo.php:49
+msgid "Version"
+msgstr ""
+
+#: admin/src/util.js:120
+msgid "Method"
+msgstr ""
+
+#: admin/src/util.js:121
+msgid "Second factor"
+msgstr ""
+
+#: admin/src/util.js:122
+msgid "Confirmed again"
+msgstr ""
+
+#: admin/src/util.js:123
+msgid "Counted"
+msgstr ""
+
+#: admin/src/util.js:124
+msgid "Limit"
+msgstr ""
+
+#: admin/src/util.js:125
+msgid "Period in seconds"
+msgstr ""
+
+#: admin/src/util.js:126
+msgid "Open findings"
+msgstr ""
+
+#: admin/src/util.js:127
+msgid "Checks not verified"
+msgstr ""
+
+#: admin/src/util.js:128
+msgid "Through"
+msgstr ""
+
+#: admin/src/util.js:133
+msgid "Administrator"
+msgstr ""
+
+#: admin/src/util.js:134
+msgid "Editor"
+msgstr ""
+
+#: admin/src/util.js:135
+msgid "Author"
+msgstr ""
+
+#: admin/src/util.js:136
+msgid "Contributor"
+msgstr ""
+
+#: admin/src/util.js:137
+msgid "Subscriber"
+msgstr ""
+
+#: admin/src/util.js:146
+msgid "yes"
+msgstr ""
+
+#: admin/src/util.js:155
+msgid "wrong password"
+msgstr ""
+
+#: admin/src/util.js:156
+msgid "unknown login"
+msgstr ""
+
+#: admin/src/util.js:157
+msgid "unknown email address"
+msgstr ""
+
+#: admin/src/util.js:162
+msgid "still to pass"
+msgstr ""
+
+#: admin/src/util.js:165
+msgid "second factor attempts"
+msgstr ""
+
+#: admin/src/util.js:168
+msgid "an AI agent"
+msgstr ""
+
+#: admin/src/util.js:178
+msgid "value changed"
+msgstr ""
+
+#. translators: 1: what a detail of an event is, 2: its value
+#: admin/src/util.js:180
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: admin/src/util.js:195
 msgid "Solid"
 msgstr ""
 
-#: admin/src/util.js:102
+#: admin/src/util.js:196
 msgid "Good"
 msgstr ""
 
-#: admin/src/util.js:103
+#: admin/src/util.js:197
 msgid "Fragile"
 msgstr ""
 
-#: admin/src/util.js:104
+#: admin/src/util.js:198
 msgid "Weak"
 msgstr ""
 
-#: admin/src/util.js:105
+#: admin/src/util.js:199
 msgid "At risk"
 msgstr ""
 
@@ -2017,10 +2166,6 @@ msgid_plural "kept %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:53 src/Infrastructure/WordPress/Admin/SettingsView.php:54 src/Infrastructure/WordPress/Admin/SettingsView.php:55 src/Infrastructure/WordPress/Admin/SettingsView.php:56
-msgid "Accounts"
-msgstr ""
-
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:53
 msgid "Login throttle"
 msgstr ""
@@ -2165,10 +2310,6 @@ msgstr ""
 
 #: src/Infrastructure/WordPress/RestAccessModule.php:75
 msgid "The REST API of this site is closed to visitors who are not logged in."
-msgstr ""
-
-#: src/Infrastructure/WordPress/SiteHealthInfo.php:49
-msgid "Version"
 msgstr ""
 
 #: src/Infrastructure/WordPress/SiteHealthInfo.php:50

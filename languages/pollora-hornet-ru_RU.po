@@ -2251,3 +2251,108 @@ msgstr "Замечено в последний раз"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:51
 msgid "Collect Content-Security-Policy reports"
 msgstr "Собирать отчёты Content-Security-Policy"
+
+msgid "Logins"
+msgstr "Входы"
+
+msgid "Plugins"
+msgstr "Плагины"
+
+msgid "Themes"
+msgstr "Темы"
+
+msgid "WordPress core"
+msgstr "Ядро WordPress"
+
+msgid "Unknown account"
+msgstr "Неизвестная учётная запись"
+
+msgid "Reason"
+msgstr "Причина"
+
+msgid "Before"
+msgstr "Было"
+
+msgid "After"
+msgstr "Стало"
+
+msgid "Added"
+msgstr "Добавлено"
+
+msgid "Removed"
+msgstr "Удалено"
+
+msgid "Role"
+msgstr "Роль"
+
+msgid "Name"
+msgstr "Название"
+
+msgid "Method"
+msgstr "Способ"
+
+msgid "Second factor"
+msgstr "Второй фактор"
+
+msgid "Confirmed again"
+msgstr "Подтверждено повторно"
+
+msgid "Counted"
+msgstr "Что считается"
+
+msgid "Limit"
+msgstr "Предел"
+
+msgid "Period in seconds"
+msgstr "Период в секундах"
+
+msgid "Open findings"
+msgstr "Открытые находки"
+
+msgid "Checks not verified"
+msgstr "Непроверенные проверки"
+
+msgid "Through"
+msgstr "Через"
+
+msgid "Administrator"
+msgstr "Администратор"
+
+msgid "Editor"
+msgstr "Редактор"
+
+msgid "Author"
+msgstr "Автор"
+
+msgid "Contributor"
+msgstr "Участник"
+
+msgid "Subscriber"
+msgstr "Подписчик"
+
+msgid "yes"
+msgstr "да"
+
+msgid "wrong password"
+msgstr "неверный пароль"
+
+msgid "unknown login"
+msgstr "неизвестное имя пользователя"
+
+msgid "unknown email address"
+msgstr "неизвестный адрес эл. почты"
+
+msgid "still to pass"
+msgstr "ещё не пройден"
+
+msgid "second factor attempts"
+msgstr "попытки второго фактора"
+
+msgid "an AI agent"
+msgstr "ИИ-агента"
+
+msgid "value changed"
+msgstr "значение изменено"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"

@@ -2,7 +2,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { useCallback, useEffect, useState } from '@wordpress/element';
 import { Button, Notice, SelectControl, Spinner } from '@wordpress/components';
 import { getJournal } from './api';
-import { sourceLabel, whenLabel } from './util';
+import { detailsLabel, groupLabel, sourceLabel, subjectLabel, whenLabel } from './util';
 
 const SOURCES = [ 'web', 'admin', 'rest', 'ajax', 'xmlrpc', 'cli', 'cron' ];
 
@@ -81,7 +81,7 @@ export default function Journal( { enabled, groups, network = false } ) {
 					onChange={ change( setType ) }
 					options={ [
 						{ value: '', label: __( 'Everything', 'pollora-hornet' ) },
-						...( groups ?? data?.types ?? [] ).map( ( group ) => ( { value: `${ group }.`, label: group } ) ),
+						...( groups ?? data?.types ?? [] ).map( ( group ) => ( { value: `${ group }.`, label: groupLabel( group ) } ) ),
 					] }
 				/>
 				<SelectControl
@@ -152,14 +152,12 @@ export default function Journal( { enabled, groups, network = false } ) {
 										<code>{ event.type }</code>
 										{ Object.keys( event.details ?? {} ).length > 0 && (
 											<div className="hornet-details-inline">
-												{ Object.entries( event.details )
-													.map( ( [ key, value ] ) => `${ key }: ${ String( value ) }` )
-													.join( ', ' ) }
+												{ detailsLabel( event.type, event.details ) }
 											</div>
 										) }
 									</td>
 									<td>{ event.actor || '—' }</td>
-									<td>{ event.subject || '—' }</td>
+									<td>{ subjectLabel( event.subject ) || '—' }</td>
 									<td>
 										{ sourceLabel( event.source ) }
 										{ event.ip ? ` · ${ event.ip }` : '' }

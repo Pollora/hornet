@@ -2165,3 +2165,108 @@ msgstr "最終"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:51
 msgid "Collect Content-Security-Policy reports"
 msgstr "Content-Security-Policy のレポートを収集する"
+
+msgid "Logins"
+msgstr "ログイン"
+
+msgid "Plugins"
+msgstr "プラグイン"
+
+msgid "Themes"
+msgstr "テーマ"
+
+msgid "WordPress core"
+msgstr "WordPress コア"
+
+msgid "Unknown account"
+msgstr "不明なアカウント"
+
+msgid "Reason"
+msgstr "理由"
+
+msgid "Before"
+msgstr "変更前"
+
+msgid "After"
+msgstr "変更後"
+
+msgid "Added"
+msgstr "追加"
+
+msgid "Removed"
+msgstr "削除"
+
+msgid "Role"
+msgstr "権限グループ"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Method"
+msgstr "方式"
+
+msgid "Second factor"
+msgstr "2 要素目"
+
+msgid "Confirmed again"
+msgstr "再確認"
+
+msgid "Counted"
+msgstr "集計対象"
+
+msgid "Limit"
+msgstr "上限"
+
+msgid "Period in seconds"
+msgstr "期間（秒）"
+
+msgid "Open findings"
+msgstr "未解決の指摘"
+
+msgid "Checks not verified"
+msgstr "未確認のチェック"
+
+msgid "Through"
+msgstr "経由"
+
+msgid "Administrator"
+msgstr "管理者"
+
+msgid "Editor"
+msgstr "編集者"
+
+msgid "Author"
+msgstr "投稿者"
+
+msgid "Contributor"
+msgstr "寄稿者"
+
+msgid "Subscriber"
+msgstr "購読者"
+
+msgid "yes"
+msgstr "はい"
+
+msgid "wrong password"
+msgstr "パスワードの誤り"
+
+msgid "unknown login"
+msgstr "不明なユーザー名"
+
+msgid "unknown email address"
+msgstr "不明なメールアドレス"
+
+msgid "still to pass"
+msgstr "未通過"
+
+msgid "second factor attempts"
+msgstr "2 要素目の試行"
+
+msgid "an AI agent"
+msgstr "AI エージェント"
+
+msgid "value changed"
+msgstr "値を変更"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
