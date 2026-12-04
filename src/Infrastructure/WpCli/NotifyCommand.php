@@ -129,6 +129,10 @@ final readonly class NotifyCommand
             'table',
         );
         $this->output->line(sprintf('%d message(s) waiting for another attempt.', $service->queued()));
+
+        foreach ($service->unavailable() as $name => $reason) {
+            $this->output->warning(sprintf('"%s" cannot be used. %s', $name, $reason));
+        }
     }
 
     /**

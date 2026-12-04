@@ -356,6 +356,9 @@ return [
 		"calls a function named by a variable" => "변수로 이름이 지정된 함수를 호출함",
 		"passes request input to it" => "요청 입력을 거기에 전달함",
 		"reads like a web shell (score %d):" => "웹 셸로 보임(점수 %d):",
+		"The option \"%s\" is empty." => "“%s” 옵션이 비어 있습니다.",
+		"The environment variable \"%s\" that holds \"%s\" is not set." => "“%2\$s” 값을 담는 환경 변수 “%1\$s”이(가) 설정되지 않았습니다.",
+		"The constant \"%s\" that holds \"%s\" is not set." => "“%2\$s” 값을 담는 상수 “%1\$s”이(가) 설정되지 않았습니다.",
 		"A scan is already in progress." => "이미 검사가 진행 중입니다.",
 		"You are not allowed to see this page." => "이 페이지를 볼 권한이 없습니다.",
 		"This screen needs scripts that this version of WordPress does not have (%s). Use `wp hornet status` and `wp hornet scan`: they give the same information." => "이 화면에는 이 WordPress 버전에 없는 스크립트가 필요합니다(%s). `wp hornet status`와 `wp hornet scan`을 사용하세요. 같은 정보를 제공합니다.",
@@ -420,5 +423,7 @@ return [
 		"Your role must set up two-factor authentication before %s." => "회원님의 역할은 %s 전에 2단계 인증을 설정해야 합니다.",
 		"Your role must set up two-factor authentication. Choose a method below to continue." => "회원님의 역할은 2단계 인증을 설정해야 합니다. 계속하려면 아래에서 방법을 선택하세요.",
 		"Set it up" => "설정하기",
+		"Hornet cannot use %d notification channel\0Hornet cannot use %d notification channels" => "Hornet이 알림 채널 %d개를 사용할 수 없습니다",
+		"Nothing is sent there until the missing value is back. The rest of Hornet is not affected." => "누락된 값이 돌아올 때까지 그곳으로는 아무것도 보내지 않습니다. Hornet의 나머지 기능은 영향을 받지 않습니다.",
 	],
 ];

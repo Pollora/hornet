@@ -6,6 +6,7 @@ namespace Pollora\Hornet\Infrastructure\Config;
 
 use Pollora\Hornet\Domain\Audit\Severity;
 use Pollora\Hornet\Domain\Exceptions\InvalidSettingsException;
+use Pollora\Hornet\Domain\I18n\Message;
 use Pollora\Hornet\Domain\Notification\DigestFrequency;
 use Pollora\Hornet\Domain\Notification\Secret;
 
@@ -15,6 +16,9 @@ use Pollora\Hornet\Domain\Notification\Secret;
  * A secret (a webhook URL, a token, a signing key) is written as a reference: `['env' => 'HORNET_SLACK_URL']` or
  * `['constant' => 'HORNET_SLACK_URL']`. A plain string is accepted too, for a Pollora `config/pollora/hornet.php` that calls `env()` itself.
  * Nothing is ever read from, or written to, the database.
+ *
+ * A mistake in the way a channel is written refuses the settings. A secret that is merely not there (a variable a deployment forgot) leaves
+ * that channel out, and only that one: everything else Hornet does must not depend on it.
  *
  * @internal
  */
@@ -27,13 +31,15 @@ final readonly class NotificationSettings
     private const array CHANNEL_KEYS = ['type', 'min_severity', 'digest'];
 
     /**
-     * @param  list<ChannelSpec>  $channels
+     * @param  list<ChannelSpec>  $channels  the channels that can be used
+     * @param  list<UnavailableChannel>  $unavailable  those whose secret is not there
      */
     private function __construct(
         public string $schedule,
         public int $cooldown,
         public int $rateLimit,
         public array $channels,
+        public array $unavailable = [],
     ) {}
 
     public static function none(): self
@@ -62,11 +68,16 @@ final readonly class NotificationSettings
             throw InvalidSettingsException::invalid('notifications.schedule', implode(', ', self::SCHEDULES));
         }
 
+        $cooldown = self::integer($value, 'cooldown', 86400, 60, 2592000);
+        $rateLimit = self::integer($value, 'rate_limit', 20, 1, 1000);
+        $channels = self::channels($value['channels'] ?? [], $secrets);
+
         return new self(
             $schedule,
-            self::integer($value, 'cooldown', 86400, 60, 2592000),
-            self::integer($value, 'rate_limit', 20, 1, 1000),
-            self::channels($value['channels'] ?? [], $secrets),
+            $cooldown,
+            $rateLimit,
+            array_values(array_filter($channels, static fn (ChannelSpec|UnavailableChannel $channel): bool => $channel instanceof ChannelSpec)),
+            array_values(array_filter($channels, static fn (ChannelSpec|UnavailableChannel $channel): bool => $channel instanceof UnavailableChannel)),
         );
     }
 
@@ -85,7 +96,7 @@ final readonly class NotificationSettings
     }
 
     /**
-     * @return list<ChannelSpec>
+     * @return list<ChannelSpec|UnavailableChannel>
      */
     private static function channels(mixed $value, SecretSource $secrets): array
     {
@@ -102,7 +113,7 @@ final readonly class NotificationSettings
         return $channels;
     }
 
-    private static function channel(string $name, mixed $config, SecretSource $secrets): ChannelSpec
+    private static function channel(string $name, mixed $config, SecretSource $secrets): ChannelSpec|UnavailableChannel
     {
         if (preg_match('/\A[a-z0-9][a-z0-9_-]{0,39}\z/', $name) !== 1) {
             throw InvalidSettingsException::channel($name, 'a channel name is lowercase letters, digits, "-" and "_" (40 characters at most).');
@@ -132,21 +143,36 @@ final readonly class NotificationSettings
             }
         }
 
+        foreach ($known as $option => $rule) {
+            if ($rule['required'] && ! array_key_exists($option, $config)) {
+                throw InvalidSettingsException::channel($name, sprintf('the option "%s" is required.', $option));
+            }
+        }
+
         $options = [];
+        $missing = [];
 
         foreach ($known as $option => $rule) {
             if (! array_key_exists($option, $config)) {
-                if ($rule['required']) {
-                    throw InvalidSettingsException::channel($name, sprintf('the option "%s" is required.', $option));
-                }
-
                 continue;
             }
 
-            $options[$option] = self::option($name, $option, $rule['kind'], $config[$option], $secrets);
+            $value = self::option($name, $option, $rule['kind'], $config[$option], $secrets);
+
+            if ($value instanceof Message) {
+                $missing[] = $value;
+            } else {
+                $options[$option] = $value;
+            }
         }
 
-        return new ChannelSpec($name, $type, $severity, self::checkAddresses($name, $type, $options), self::digest($name, $type, $config['digest'] ?? 'off'));
+        // Every other mistake is looked for first: a host that lacks the secret refuses the same settings as one that has it
+        $options = self::checkAddresses($name, $type, $options);
+        $digest = self::digest($name, $type, $config['digest'] ?? 'off');
+
+        return $missing === []
+            ? new ChannelSpec($name, $type, $severity, $options, $digest)
+            : new UnavailableChannel($name, Message::join(' ', $missing));
     }
 
     private static function digest(string $channel, ChannelType $type, mixed $value): ?DigestFrequency
@@ -178,10 +204,18 @@ final readonly class NotificationSettings
         };
     }
 
-    private static function secret(string $channel, string $option, mixed $value, SecretSource $secrets): Secret
+    /**
+     * @return Secret|Message the secret, or why it is not there
+     */
+    private static function secret(string $channel, string $option, mixed $value, SecretSource $secrets): Secret|Message
     {
         if (is_string($value) && $value !== '') {
             return Secret::of($value);
+        }
+
+        // What `env('NAME')` gives in a Pollora config file when the variable is not there
+        if ($value === null || $value === '') {
+            return Message::of('The option "%s" is empty.', $option);
         }
 
         if (is_array($value) && count($value) === 1 && (isset($value['env']) || isset($value['constant'])) && is_string(reset($value))) {
@@ -190,7 +224,9 @@ final readonly class NotificationSettings
             $resolved = $source === 'env' ? $secrets->env($name) : $secrets->constant($name);
 
             if ($resolved === null) {
-                throw InvalidSettingsException::channel($channel, sprintf('the %s "%s" that holds "%s" is not set.', $source === 'env' ? 'environment variable' : 'constant', $name, $option));
+                return $source === 'env'
+                    ? Message::of('The environment variable "%s" that holds "%s" is not set.', $name, $option)
+                    : Message::of('The constant "%s" that holds "%s" is not set.', $name, $option);
             }
 
             return Secret::of($resolved);

@@ -9,15 +9,20 @@ use Pollora\Hornet\Infrastructure\Pollora\ConfiguredApplication;
 use Pollora\Hornet\Infrastructure\WordPress\Admin\AdminPageModule;
 use Pollora\Hornet\Infrastructure\WordPress\Bootstrap;
 use Pollora\Hornet\Infrastructure\WordPress\ErrorDisplayModule;
+use Pollora\Hornet\Infrastructure\WordPress\HeadersModule;
 use Pollora\Hornet\Infrastructure\WordPress\HostApplication;
 use Pollora\Hornet\Infrastructure\WordPress\Journal\JournalModule;
 use Pollora\Hornet\Infrastructure\WordPress\LoginThrottleModule;
 use Pollora\Hornet\Infrastructure\WordPress\Module;
+use Pollora\Hornet\Infrastructure\WordPress\NotificationModule;
+use Pollora\Hornet\Infrastructure\WordPress\SettingsErrorModule;
 use Pollora\Hornet\Infrastructure\WordPress\TwoFactorGateModule;
+use Pollora\Hornet\Infrastructure\WordPress\UnavailableChannelsModule;
 use Pollora\Hornet\Tests\Fixtures\FakeEnvironment;
 use Pollora\Hornet\Tests\Fixtures\FakeSite;
 use Pollora\Hornet\Tests\Fixtures\FakeWpdb;
 use Pollora\Hornet\Tests\Fixtures\FakeWpUser;
+use Pollora\Hornet\Tests\Fixtures\RecordingHooks;
 
 /*
  * What Bootstrap hands to the modules it builds: the salt of the stored addresses, who the current user is, where the files of the
@@ -118,4 +123,42 @@ it('does not watch the display of errors where Laravel sets it', function (): vo
 
     expect(array_map(static fn (Module $module): string => $module::class, Bootstrap::modules(Settings::fromArray([]), new FakeEnvironment)))
         ->toContain(ErrorDisplayModule::class);
+});
+
+it('keeps everything on when a channel lacks its secret, and says it even without the tests of the audit', function (bool $siteHealth, int $channels): void {
+    $config = ['site_health' => $siteHealth, 'journal' => ['enabled' => true], 'headers' => ['content_type_options' => true], 'login' => ['throttle' => true]];
+    $config['notifications'] = ['channels' => array_slice(['on-call' => ['type' => 'pagerduty', 'routing_key' => ''], 'team' => ['type' => 'mail', 'to' => 'ops@example.com']], 0, $channels)];
+
+    $modules = array_map(static fn (Module $module): string => $module::class, Bootstrap::modules(Settings::fromArray($config), new FakeEnvironment));
+
+    expect($modules)->toContain(HeadersModule::class, LoginThrottleModule::class, JournalModule::class, UnavailableChannelsModule::class)
+        ->not->toContain(SettingsErrorModule::class)
+        ->and(in_array(NotificationModule::class, $modules, true))->toBe($channels === 2);
+})->with([[true, 2], [false, 2], [true, 1]]);
+
+it('adds nothing about channels when none lacks anything', function (): void {
+    expect(array_map(static fn (Module $module): string => $module::class, Bootstrap::modules(Settings::fromArray([]), new FakeEnvironment)))
+        ->not->toContain(UnavailableChannelsModule::class);
+});
+
+it('shows in Site Health, as critical, which channels cannot be used and why', function (): void {
+    $settings = Settings::fromArray(['notifications' => ['channels' => ['on-call' => ['type' => 'pagerduty', 'routing_key' => ''], 'chat' => ['type' => 'slack', 'url' => null]]]]);
+    $module = new UnavailableChannelsModule($settings->notifications->unavailable);
+    $hooks = new RecordingHooks;
+    $module->register($hooks);
+
+    $tests = $module->tests(['direct' => ['other' => []], 'async' => []]);
+    $result = $tests['direct']['hornet_notification_channels']['test']();
+
+    expect(array_keys($tests['direct']))->toBe(['other', 'hornet_notification_channels'])
+        ->and($tests['direct']['hornet_notification_channels']['label'])->toBe('Hornet: Notification channels')
+        ->and($result)->toBe([
+            'label' => 'Hornet cannot use 2 notification channels',
+            'status' => 'critical',
+            'badge' => ['label' => 'Security', 'color' => 'red'],
+            'description' => '<p>Nothing is sent there until the missing value is back. The rest of Hornet is not affected.</p><ul><li>on-call: The option &quot;routing_key&quot; is empty.</li><li>chat: The option &quot;url&quot; is empty.</li></ul>',
+            'actions' => '',
+            'test' => 'hornet_notification_channels',
+        ])
+        ->and($module->tests(['direct' => 'broken'])['direct'])->toHaveKey('hornet_notification_channels');
 });

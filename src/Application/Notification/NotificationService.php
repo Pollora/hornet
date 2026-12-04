@@ -19,6 +19,7 @@ final readonly class NotificationService
 {
     /**
      * @param  list<ChannelInfo>  $channels
+     * @param  array<string, string>  $unavailable  the channels that cannot be used: why, by name
      */
     public function __construct(
         private Auditor $auditor,
@@ -31,6 +32,7 @@ final readonly class NotificationService
         private array $channels,
         private ?Translator $translator = null,
         private ?Digester $digester = null,
+        private array $unavailable = [],
     ) {}
 
     /**
@@ -39,6 +41,14 @@ final readonly class NotificationService
     public function channels(): array
     {
         return $this->channels;
+    }
+
+    /**
+     * @return array<string, string> why each channel that cannot be used cannot, by name
+     */
+    public function unavailable(): array
+    {
+        return $this->unavailable;
     }
 
     public function queued(): int
@@ -62,6 +72,7 @@ final readonly class NotificationService
                 ...$this->notifier->dispatch(AlertFactory::fromReport($report, $this->translator), $this->siteName, $this->siteUrl),
                 ...$this->notifier->retryDue(),
                 ...$this->digester?->dispatch($report, $this->siteName, $this->siteUrl) ?? [],
+                ...array_map($this->refusal(...), array_keys($this->unavailable)),
             ];
         } finally {
             $this->lock->release();
@@ -80,6 +91,11 @@ final readonly class NotificationService
 
     public function test(string $channel): ChannelOutcome
     {
-        return $this->notifier->test($channel, $this->siteName, $this->siteUrl);
+        return isset($this->unavailable[$channel]) ? $this->refusal($channel) : $this->notifier->test($channel, $this->siteName, $this->siteUrl);
+    }
+
+    private function refusal(string $channel): ChannelOutcome
+    {
+        return new ChannelOutcome($channel, ChannelStatus::Failed, 0, $this->unavailable[$channel]);
     }
 }

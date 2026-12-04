@@ -356,6 +356,9 @@ return [
 		"calls a function named by a variable" => "wywołuje funkcję o nazwie zapisanej w zmiennej",
 		"passes request input to it" => "przekazuje do niego dane żądania",
 		"reads like a web shell (score %d):" => "wygląda na web shell (wynik %d):",
+		"The option \"%s\" is empty." => "Opcja „%s” jest pusta.",
+		"The environment variable \"%s\" that holds \"%s\" is not set." => "Zmienna środowiskowa „%s” przechowująca „%s” nie jest ustawiona.",
+		"The constant \"%s\" that holds \"%s\" is not set." => "Stała „%s” przechowująca „%s” nie jest ustawiona.",
 		"A scan is already in progress." => "Skanowanie już trwa.",
 		"You are not allowed to see this page." => "Nie masz uprawnień do wyświetlenia tej strony.",
 		"This screen needs scripts that this version of WordPress does not have (%s). Use `wp hornet status` and `wp hornet scan`: they give the same information." => "Ten ekran wymaga skryptów, których nie ma w tej wersji WordPressa (%s). Użyj `wp hornet status` i `wp hornet scan`: podają te same informacje.",
@@ -420,5 +423,7 @@ return [
 		"Your role must set up two-factor authentication before %s." => "Twoja rola wymaga skonfigurowania uwierzytelniania dwuskładnikowego przed datą: %s.",
 		"Your role must set up two-factor authentication. Choose a method below to continue." => "Twoja rola wymaga skonfigurowania uwierzytelniania dwuskładnikowego. Aby kontynuować, wybierz metodę poniżej.",
 		"Set it up" => "Skonfiguruj",
+		"Hornet cannot use %d notification channel\0Hornet cannot use %d notification channels" => "Hornet nie może użyć %d kanału powiadomień\0Hornet nie może użyć %d kanałów powiadomień\0Hornet nie może użyć %d kanałów powiadomień",
+		"Nothing is sent there until the missing value is back. The rest of Hornet is not affected." => "Nic nie jest tam wysyłane, dopóki brakująca wartość nie wróci. Reszta Horneta działa bez zmian.",
 	],
 ];

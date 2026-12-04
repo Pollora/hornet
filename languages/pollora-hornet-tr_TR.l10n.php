@@ -356,6 +356,9 @@ return [
 		"calls a function named by a variable" => "adı bir değişkende tutulan bir işlevi çağırıyor",
 		"passes request input to it" => "istek girdisini ona aktarıyor",
 		"reads like a web shell (score %d):" => "web shell gibi görünüyor (puan %d):",
+		"The option \"%s\" is empty." => "“%s” seçeneği boş.",
+		"The environment variable \"%s\" that holds \"%s\" is not set." => "“%2\$s” değerini tutan “%1\$s” ortam değişkeni tanımlı değil.",
+		"The constant \"%s\" that holds \"%s\" is not set." => "“%2\$s” değerini tutan “%1\$s” sabiti tanımlı değil.",
 		"A scan is already in progress." => "Bir tarama zaten sürüyor.",
 		"You are not allowed to see this page." => "Bu sayfayı görüntüleme izniniz yok.",
 		"This screen needs scripts that this version of WordPress does not have (%s). Use `wp hornet status` and `wp hornet scan`: they give the same information." => "Bu ekran, WordPress'in bu sürümünde bulunmayan betiklere ihtiyaç duyuyor (%s). `wp hornet status` ve `wp hornet scan` kullanın: aynı bilgiyi verirler.",
@@ -420,5 +423,7 @@ return [
 		"Your role must set up two-factor authentication before %s." => "Rolünüz, şu tarihten önce iki faktörlü kimlik doğrulamayı kurmanızı gerektiriyor: %s.",
 		"Your role must set up two-factor authentication. Choose a method below to continue." => "Rolünüz iki faktörlü kimlik doğrulamayı kurmanızı gerektiriyor. Devam etmek için aşağıdan bir yöntem seçin.",
 		"Set it up" => "Kur",
+		"Hornet cannot use %d notification channel\0Hornet cannot use %d notification channels" => "Hornet %d bildirim kanalını kullanamıyor\0Hornet %d bildirim kanalını kullanamıyor",
+		"Nothing is sent there until the missing value is back. The rest of Hornet is not affected." => "Eksik değer geri gelene kadar oraya hiçbir şey gönderilmez. Hornet'in geri kalanı etkilenmez.",
 	],
 ];

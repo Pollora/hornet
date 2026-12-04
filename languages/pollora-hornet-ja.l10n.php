@@ -356,6 +356,9 @@ return [
 		"calls a function named by a variable" => "変数で名前が指定された関数を呼び出す",
 		"passes request input to it" => "リクエスト入力をそれに渡す",
 		"reads like a web shell (score %d):" => "Web シェルのように見えます (スコア %d):",
+		"The option \"%s\" is empty." => "オプション「%s」が空です。",
+		"The environment variable \"%s\" that holds \"%s\" is not set." => "「%2\$s」を保持する環境変数「%1\$s」が設定されていません。",
+		"The constant \"%s\" that holds \"%s\" is not set." => "「%2\$s」を保持する定数「%1\$s」が設定されていません。",
 		"A scan is already in progress." => "スキャンはすでに実行中です。",
 		"You are not allowed to see this page." => "このページを表示する権限がありません。",
 		"This screen needs scripts that this version of WordPress does not have (%s). Use `wp hornet status` and `wp hornet scan`: they give the same information." => "この画面には、このバージョンの WordPress にないスクリプトが必要です (%s)。`wp hornet status` と `wp hornet scan` を使用してください。同じ情報が得られます。",
@@ -420,5 +423,7 @@ return [
 		"Your role must set up two-factor authentication before %s." => "あなたのロールは %s までに二要素認証を設定する必要があります。",
 		"Your role must set up two-factor authentication. Choose a method below to continue." => "あなたのロールは二要素認証の設定が必須です。以下から方式を選んで続行してください。",
 		"Set it up" => "設定する",
+		"Hornet cannot use %d notification channel\0Hornet cannot use %d notification channels" => "Hornet は %d 件の通知チャンネルを使用できません",
+		"Nothing is sent there until the missing value is back. The rest of Hornet is not affected." => "不足している値が戻るまで、そこには何も送信されません。Hornet のその他の機能に影響はありません。",
 	],
 ];

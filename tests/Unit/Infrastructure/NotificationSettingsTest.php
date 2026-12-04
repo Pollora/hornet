@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Pollora\Hornet\Domain\Audit\Severity;
 use Pollora\Hornet\Domain\Exceptions\InvalidSettingsException;
 use Pollora\Hornet\Domain\Notification\Secret;
+use Pollora\Hornet\Infrastructure\Config\ChannelSpec;
 use Pollora\Hornet\Infrastructure\Config\ChannelType;
 use Pollora\Hornet\Infrastructure\Config\NotificationSettings;
 use Pollora\Hornet\Infrastructure\Config\Settings;
@@ -71,9 +72,13 @@ it('refuses what it does not understand', function (array $config, string $messa
     'not a url' => [['channels' => ['x' => ['type' => 'discord', 'url' => 'nonsense']]], 'https'],
     'flag that is not a bool' => [['channels' => ['x' => ['type' => 'ntfy', 'url' => 'https://ntfy.sh/t', 'allow_private' => 'yes']]], 'true or false'],
     'secret of a wrong shape' => [['channels' => ['x' => ['type' => 'slack', 'url' => ['file' => '/etc/x']]]], 'must be a string'],
-    'env variable not set' => [['channels' => ['x' => ['type' => 'slack', 'url' => ['env' => 'NOPE']]]], 'environment variable "NOPE"'],
-    'constant not set' => [['channels' => ['x' => ['type' => 'webhook', 'url' => 'https://a.co/x', 'secret' => ['constant' => 'NOPE']]]], 'constant "NOPE"'],
     'chat id of a wrong type' => [['channels' => ['x' => ['type' => 'telegram', 'token' => 't', 'chat_id' => []]]], 'chat_id'],
+    'a secret that is a number' => [['channels' => ['x' => ['type' => 'slack', 'url' => 42]]], 'must be a string'],
+    'a typo beside an unset variable' => [['channels' => ['x' => ['type' => 'slack', 'url' => ['env' => 'NOPE'], 'cc' => 'x']]], 'unknown option "cc"'],
+    'a bad digest beside an unset variable' => [['channels' => ['x' => ['type' => 'slack', 'url' => ['env' => 'NOPE'], 'digest' => 'yearly']]], 'digest'],
+    'a bad flag after an unset variable' => [['channels' => ['x' => ['type' => 'ntfy', 'url' => ['env' => 'NOPE'], 'allow_private' => 'yes']]], 'true or false'],
+    'a missing option beside an unset variable' => [['channels' => ['x' => ['type' => 'telegram', 'token' => ['env' => 'NOPE']]]], '"chat_id" is required'],
+    'a bad address beside an unset secret' => [['channels' => ['x' => ['type' => 'webhook', 'url' => 'http://a.co/x', 'secret' => ['env' => 'NOPE']]]], 'https'],
 ]);
 
 it('allows plain http only for a webhook or ntfy that says so', function (): void {
@@ -103,3 +108,23 @@ it('lists the types and what they need', function (): void {
         expect($type->options())->not->toBe([]);
     }
 });
+
+it('leaves out the channel whose secret is not there, and that one only', function (array $channel, string $reason): void {
+    $notifications = notificationsFrom(['channels' => [
+        'first' => ['type' => 'mail', 'to' => 'ops@example.com'],
+        'gone' => $channel,
+        'last' => ['type' => 'slack', 'url' => ['env' => 'HORNET_SLACK']],
+    ]]);
+
+    expect(array_map(static fn (ChannelSpec $spec): string => $spec->name, $notifications->channels))->toBe(['first', 'last'])
+        ->and(array_keys($notifications->channels))->toBe([0, 1])
+        ->and(array_keys($notifications->unavailable))->toBe([0])
+        ->and($notifications->unavailable[0]->name)->toBe('gone')
+        ->and($notifications->unavailable[0]->reason->render(null))->toBe($reason);
+})->with([
+    'a variable not set' => [['type' => 'pagerduty', 'routing_key' => ['env' => 'NOPE']], 'The environment variable "NOPE" that holds "routing_key" is not set.'],
+    'a constant not set' => [['type' => 'webhook', 'url' => 'https://a.co/x', 'secret' => ['constant' => 'NOPE']], 'The constant "NOPE" that holds "secret" is not set.'],
+    'env() that gave null' => [['type' => 'slack', 'url' => null], 'The option "url" is empty.'],
+    'env() that gave nothing' => [['type' => 'slack', 'url' => ''], 'The option "url" is empty.'],
+    'two secrets not set' => [['type' => 'webhook', 'url' => ['env' => 'A'], 'secret' => ['env' => 'B']], 'The environment variable "A" that holds "url" is not set. The environment variable "B" that holds "secret" is not set.'],
+]);

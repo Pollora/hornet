@@ -2356,3 +2356,21 @@ msgstr "значение изменено"
 
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
+
+msgid "The option \"%s\" is empty."
+msgstr "Параметр «%s» пуст."
+
+msgid "The environment variable \"%s\" that holds \"%s\" is not set."
+msgstr "Переменная окружения «%s», содержащая «%s», не задана."
+
+msgid "The constant \"%s\" that holds \"%s\" is not set."
+msgstr "Константа «%s», содержащая «%s», не задана."
+
+msgid "Hornet cannot use %d notification channel"
+msgid_plural "Hornet cannot use %d notification channels"
+msgstr[0] "Hornet не может использовать %d канал уведомлений"
+msgstr[1] "Hornet не может использовать %d канала уведомлений"
+msgstr[2] "Hornet не может использовать %d каналов уведомлений"
+
+msgid "Nothing is sent there until the missing value is back. The rest of Hornet is not affected."
+msgstr "Туда ничего не отправляется, пока недостающее значение не вернётся. Остальная часть Hornet не затронута."

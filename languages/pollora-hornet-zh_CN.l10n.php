@@ -356,6 +356,9 @@ return [
 		"calls a function named by a variable" => "调用由变量指定名称的函数",
 		"passes request input to it" => "将请求输入传给它",
 		"reads like a web shell (score %d):" => "看起来像 Web shell(评分 %d):",
+		"The option \"%s\" is empty." => "选项“%s”为空。",
+		"The environment variable \"%s\" that holds \"%s\" is not set." => "保存“%2\$s”的环境变量“%1\$s”未设置。",
+		"The constant \"%s\" that holds \"%s\" is not set." => "保存“%2\$s”的常量“%1\$s”未设置。",
 		"A scan is already in progress." => "已有扫描正在进行中。",
 		"You are not allowed to see this page." => "您无权查看此页面。",
 		"This screen needs scripts that this version of WordPress does not have (%s). Use `wp hornet status` and `wp hornet scan`: they give the same information." => "此界面需要当前版本 WordPress 所没有的脚本(%s)。请使用 `wp hornet status` 和 `wp hornet scan`:它们提供相同的信息。",
@@ -420,5 +423,7 @@ return [
 		"Your role must set up two-factor authentication before %s." => "您的角色必须在 %s 之前设置双重身份验证。",
 		"Your role must set up two-factor authentication. Choose a method below to continue." => "您的角色必须设置双重身份验证。请在下方选择一种方式以继续。",
 		"Set it up" => "立即设置",
+		"Hornet cannot use %d notification channel\0Hornet cannot use %d notification channels" => "Hornet 无法使用 %d 个通知渠道",
+		"Nothing is sent there until the missing value is back. The rest of Hornet is not affected." => "在缺失的值恢复之前，不会向其发送任何内容。Hornet 的其他功能不受影响。",
 	],
 ];

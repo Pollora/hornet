@@ -2270,3 +2270,19 @@ msgstr "값 변경됨"
 
 msgid "%1$s: %2$s"
 msgstr "%1$s: %2$s"
+
+msgid "The option \"%s\" is empty."
+msgstr "“%s” 옵션이 비어 있습니다."
+
+msgid "The environment variable \"%s\" that holds \"%s\" is not set."
+msgstr "“%2$s” 값을 담는 환경 변수 “%1$s”이(가) 설정되지 않았습니다."
+
+msgid "The constant \"%s\" that holds \"%s\" is not set."
+msgstr "“%2$s” 값을 담는 상수 “%1$s”이(가) 설정되지 않았습니다."
+
+msgid "Hornet cannot use %d notification channel"
+msgid_plural "Hornet cannot use %d notification channels"
+msgstr[0] "Hornet이 알림 채널 %d개를 사용할 수 없습니다"
+
+msgid "Nothing is sent there until the missing value is back. The rest of Hornet is not affected."
+msgstr "누락된 값이 돌아올 때까지 그곳으로는 아무것도 보내지 않습니다. Hornet의 나머지 기능은 영향을 받지 않습니다."

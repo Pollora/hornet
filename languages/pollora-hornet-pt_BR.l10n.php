@@ -356,6 +356,9 @@ return [
 		"calls a function named by a variable" => "chama uma função nomeada por uma variável",
 		"passes request input to it" => "passa a ela a entrada da requisição",
 		"reads like a web shell (score %d):" => "tem cara de web shell (pontuação %d):",
+		"The option \"%s\" is empty." => "A opção “%s” está vazia.",
+		"The environment variable \"%s\" that holds \"%s\" is not set." => "A variável de ambiente “%s” que contém “%s” não está definida.",
+		"The constant \"%s\" that holds \"%s\" is not set." => "A constante “%s” que contém “%s” não está definida.",
 		"A scan is already in progress." => "Já há uma análise em andamento.",
 		"You are not allowed to see this page." => "Você não tem permissão para ver esta página.",
 		"This screen needs scripts that this version of WordPress does not have (%s). Use `wp hornet status` and `wp hornet scan`: they give the same information." => "Esta tela precisa de scripts que esta versão do WordPress não tem (%s). Use `wp hornet status` e `wp hornet scan`: eles fornecem as mesmas informações.",
@@ -420,5 +423,7 @@ return [
 		"Your role must set up two-factor authentication before %s." => "Sua função precisa configurar a autenticação de dois fatores antes de %s.",
 		"Your role must set up two-factor authentication. Choose a method below to continue." => "Sua função precisa configurar a autenticação de dois fatores. Escolha um método abaixo para continuar.",
 		"Set it up" => "Configurar",
+		"Hornet cannot use %d notification channel\0Hornet cannot use %d notification channels" => "O Hornet não consegue usar %d canal de notificação\0O Hornet não consegue usar %d canais de notificação",
+		"Nothing is sent there until the missing value is back. The rest of Hornet is not affected." => "Nada é enviado para lá até que o valor ausente volte. O restante do Hornet não é afetado.",
 	],
 ];
