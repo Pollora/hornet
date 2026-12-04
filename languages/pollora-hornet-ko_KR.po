@@ -2165,3 +2165,108 @@ msgstr "마지막 확인"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:51
 msgid "Collect Content-Security-Policy reports"
 msgstr "Content-Security-Policy 보고서 수집"
+
+msgid "Logins"
+msgstr "로그인"
+
+msgid "Plugins"
+msgstr "플러그인"
+
+msgid "Themes"
+msgstr "테마"
+
+msgid "WordPress core"
+msgstr "워드프레스 코어"
+
+msgid "Unknown account"
+msgstr "알 수 없는 계정"
+
+msgid "Reason"
+msgstr "사유"
+
+msgid "Before"
+msgstr "이전"
+
+msgid "After"
+msgstr "이후"
+
+msgid "Added"
+msgstr "추가됨"
+
+msgid "Removed"
+msgstr "제거됨"
+
+msgid "Role"
+msgstr "역할"
+
+msgid "Name"
+msgstr "이름"
+
+msgid "Method"
+msgstr "방식"
+
+msgid "Second factor"
+msgstr "2단계 인증"
+
+msgid "Confirmed again"
+msgstr "다시 확인됨"
+
+msgid "Counted"
+msgstr "집계 대상"
+
+msgid "Limit"
+msgstr "한도"
+
+msgid "Period in seconds"
+msgstr "기간(초)"
+
+msgid "Open findings"
+msgstr "열린 발견 사항"
+
+msgid "Checks not verified"
+msgstr "확인되지 않은 검사"
+
+msgid "Through"
+msgstr "경로"
+
+msgid "Administrator"
+msgstr "관리자"
+
+msgid "Editor"
+msgstr "편집자"
+
+msgid "Author"
+msgstr "글쓴이"
+
+msgid "Contributor"
+msgstr "기여자"
+
+msgid "Subscriber"
+msgstr "구독자"
+
+msgid "yes"
+msgstr "예"
+
+msgid "wrong password"
+msgstr "잘못된 비밀번호"
+
+msgid "unknown login"
+msgstr "알 수 없는 사용자명"
+
+msgid "unknown email address"
+msgstr "알 수 없는 이메일 주소"
+
+msgid "still to pass"
+msgstr "아직 통과 전"
+
+msgid "second factor attempts"
+msgstr "2단계 인증 시도"
+
+msgid "an AI agent"
+msgstr "AI 에이전트"
+
+msgid "value changed"
+msgstr "값 변경됨"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"

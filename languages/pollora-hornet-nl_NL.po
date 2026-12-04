@@ -2208,3 +2208,108 @@ msgstr "Laatst gezien"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:51
 msgid "Collect Content-Security-Policy reports"
 msgstr "Rapporten van de Content-Security-Policy verzamelen"
+
+msgid "Logins"
+msgstr "Aanmeldingen"
+
+msgid "Plugins"
+msgstr "Plugins"
+
+msgid "Themes"
+msgstr "Thema's"
+
+msgid "WordPress core"
+msgstr "WordPress-core"
+
+msgid "Unknown account"
+msgstr "Onbekend account"
+
+msgid "Reason"
+msgstr "Reden"
+
+msgid "Before"
+msgstr "Voor"
+
+msgid "After"
+msgstr "Na"
+
+msgid "Added"
+msgstr "Toegevoegd"
+
+msgid "Removed"
+msgstr "Verwijderd"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Method"
+msgstr "Methode"
+
+msgid "Second factor"
+msgstr "Tweede factor"
+
+msgid "Confirmed again"
+msgstr "Opnieuw bevestigd"
+
+msgid "Counted"
+msgstr "Geteld"
+
+msgid "Limit"
+msgstr "Limiet"
+
+msgid "Period in seconds"
+msgstr "Periode in seconden"
+
+msgid "Open findings"
+msgstr "Open bevindingen"
+
+msgid "Checks not verified"
+msgstr "Niet geverifieerde controles"
+
+msgid "Through"
+msgstr "Via"
+
+msgid "Administrator"
+msgstr "Beheerder"
+
+msgid "Editor"
+msgstr "Redacteur"
+
+msgid "Author"
+msgstr "Auteur"
+
+msgid "Contributor"
+msgstr "Schrijver"
+
+msgid "Subscriber"
+msgstr "Abonnee"
+
+msgid "yes"
+msgstr "ja"
+
+msgid "wrong password"
+msgstr "verkeerd wachtwoord"
+
+msgid "unknown login"
+msgstr "onbekende gebruikersnaam"
+
+msgid "unknown email address"
+msgstr "onbekend e-mailadres"
+
+msgid "still to pass"
+msgstr "nog te doorlopen"
+
+msgid "second factor attempts"
+msgstr "pogingen met de tweede factor"
+
+msgid "an AI agent"
+msgstr "een AI-agent"
+
+msgid "value changed"
+msgstr "waarde gewijzigd"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"

@@ -91,6 +91,100 @@ export const sourceLabel = ( source ) =>
 		cron: __( 'Scheduled task', 'pollora-hornet' ),
 	} )[ source ] ?? source;
 
+/** A group of events, as the filter of the journal names it. */
+export const groupLabel = ( group ) =>
+	( {
+		login: __( 'Logins', 'pollora-hornet' ),
+		user: __( 'Accounts', 'pollora-hornet' ),
+		plugin: __( 'Plugins', 'pollora-hornet' ),
+		theme: __( 'Themes', 'pollora-hornet' ),
+		core: __( 'WordPress core', 'pollora-hornet' ),
+		option: __( 'Settings', 'pollora-hornet' ),
+		hornet: 'Hornet',
+	} )[ group ] ?? group;
+
+/** Who or what an event is about: an identifier, said as it is, except the one that is a phrase. */
+export const subjectLabel = ( subject ) =>
+	subject === 'unknown account' ? __( 'Unknown account', 'pollora-hornet' ) : subject;
+
+const detailKey = ( key ) =>
+	( {
+		reason: __( 'Reason', 'pollora-hornet' ),
+		from: __( 'Before', 'pollora-hornet' ),
+		to: __( 'After', 'pollora-hornet' ),
+		added: __( 'Added', 'pollora-hornet' ),
+		removed: __( 'Removed', 'pollora-hornet' ),
+		role: __( 'Role', 'pollora-hornet' ),
+		name: __( 'Name', 'pollora-hornet' ),
+		version: __( 'Version', 'pollora-hornet' ),
+		method: __( 'Method', 'pollora-hornet' ),
+		second_factor: __( 'Second factor', 'pollora-hornet' ),
+		revalidation: __( 'Confirmed again', 'pollora-hornet' ),
+		of: __( 'Counted', 'pollora-hornet' ),
+		limit: __( 'Limit', 'pollora-hornet' ),
+		seconds: __( 'Period in seconds', 'pollora-hornet' ),
+		failed: __( 'Open findings', 'pollora-hornet' ),
+		unknown: __( 'Checks not verified', 'pollora-hornet' ),
+		via: __( 'Through', 'pollora-hornet' ),
+	} )[ key ] ?? key;
+
+const roleName = ( role ) =>
+	( {
+		administrator: __( 'Administrator', 'pollora-hornet' ),
+		editor: __( 'Editor', 'pollora-hornet' ),
+		author: __( 'Author', 'pollora-hornet' ),
+		contributor: __( 'Contributor', 'pollora-hornet' ),
+		subscriber: __( 'Subscriber', 'pollora-hornet' ),
+	} )[ role ] ?? role;
+
+/**
+ * One value of the details. Only the words Hornet itself writes are translated, and only where it writes them: the reason of a finding
+ * that is set aside is what a person typed, `from` of a theme is a folder name, and a code that is not known stays as it is.
+ */
+const detailValue = ( type, key, value ) => {
+	if ( value === true ) {
+		return __( 'yes', 'pollora-hornet' );
+	}
+	const text = String( value );
+	if ( type.startsWith( 'user.' ) && [ 'role', 'from', 'to', 'added', 'removed' ].includes( key ) ) {
+		return text === '' ? '—' : text.split( ',' ).map( roleName ).join( ', ' );
+	}
+	if ( type === 'login.failed' && key === 'reason' ) {
+		return (
+			( {
+				incorrect_password: __( 'wrong password', 'pollora-hornet' ),
+				invalid_username: __( 'unknown login', 'pollora-hornet' ),
+				invalid_email: __( 'unknown email address', 'pollora-hornet' ),
+			} )[ text ] ?? text
+		);
+	}
+	if ( key === 'second_factor' && text === 'pending' ) {
+		return __( 'still to pass', 'pollora-hornet' );
+	}
+	if ( key === 'of' && text === 'second_factor' ) {
+		return __( 'second factor attempts', 'pollora-hornet' );
+	}
+	if ( key === 'via' && text === 'ability' ) {
+		return __( 'an AI agent', 'pollora-hornet' );
+	}
+	return text;
+};
+
+/** The facts that go with an event, in the language of the person; empty when there are none. */
+export const detailsLabel = ( type, details ) =>
+	Object.entries( details ?? {} )
+		.map( ( [ key, value ] ) =>
+			key === 'changed' && value === true
+				? __( 'value changed', 'pollora-hornet' )
+				: sprintf(
+						/* translators: 1: what a detail of an event is, 2: its value */
+						__( '%1$s: %2$s', 'pollora-hornet' ),
+						detailKey( key ),
+						detailValue( String( type ), key, value )
+				  )
+		)
+		.join( ', ' );
+
 /** A moment given as a timestamp in seconds, in the format and time zone of the site and the language of the person. */
 export const whenLabel = ( seconds ) =>
 	seconds ? dateI18n( getSettings().formats.datetime, seconds * 1000 ) : '—';

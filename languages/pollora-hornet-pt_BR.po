@@ -2208,3 +2208,108 @@ msgstr "Visto pela última vez"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:51
 msgid "Collect Content-Security-Policy reports"
 msgstr "Coletar os relatórios da Content-Security-Policy"
+
+msgid "Logins"
+msgstr "Logins"
+
+msgid "Plugins"
+msgstr "Plugins"
+
+msgid "Themes"
+msgstr "Temas"
+
+msgid "WordPress core"
+msgstr "Núcleo do WordPress"
+
+msgid "Unknown account"
+msgstr "Conta desconhecida"
+
+msgid "Reason"
+msgstr "Motivo"
+
+msgid "Before"
+msgstr "Antes"
+
+msgid "After"
+msgstr "Depois"
+
+msgid "Added"
+msgstr "Adicionado"
+
+msgid "Removed"
+msgstr "Removido"
+
+msgid "Role"
+msgstr "Função"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Method"
+msgstr "Método"
+
+msgid "Second factor"
+msgstr "Segundo fator"
+
+msgid "Confirmed again"
+msgstr "Confirmado novamente"
+
+msgid "Counted"
+msgstr "Contagem"
+
+msgid "Limit"
+msgstr "Limite"
+
+msgid "Period in seconds"
+msgstr "Período em segundos"
+
+msgid "Open findings"
+msgstr "Constatações abertas"
+
+msgid "Checks not verified"
+msgstr "Verificações não confirmadas"
+
+msgid "Through"
+msgstr "Por meio de"
+
+msgid "Administrator"
+msgstr "Administrador"
+
+msgid "Editor"
+msgstr "Editor"
+
+msgid "Author"
+msgstr "Autor"
+
+msgid "Contributor"
+msgstr "Colaborador"
+
+msgid "Subscriber"
+msgstr "Assinante"
+
+msgid "yes"
+msgstr "sim"
+
+msgid "wrong password"
+msgstr "senha incorreta"
+
+msgid "unknown login"
+msgstr "usuário desconhecido"
+
+msgid "unknown email address"
+msgstr "endereço de e-mail desconhecido"
+
+msgid "still to pass"
+msgstr "ainda a cumprir"
+
+msgid "second factor attempts"
+msgstr "tentativas no segundo fator"
+
+msgid "an AI agent"
+msgstr "um agente de IA"
+
+msgid "value changed"
+msgstr "valor alterado"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"

@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
+## 0.13.3 - 2026-12-04
+
+### Changed
+
+- The **Journal** tab speaks the language of the person: the filter of what is shown (logins, accounts, plugins…), the details of an event (`reason: incorrect_password` reads "Reason: wrong password"), the five roles of WordPress and "unknown account". The names of the events (`login.failed`) stay as they are, as in WP-CLI, which stays in English; so does anything Hornet did not write itself, such as the reason typed to set a finding aside.
+
 ## 0.13.2 - 2026-12-04
 
 ### Fixed

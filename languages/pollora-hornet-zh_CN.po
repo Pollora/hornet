@@ -2165,3 +2165,108 @@ msgstr "最近出现"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:51
 msgid "Collect Content-Security-Policy reports"
 msgstr "收集 Content-Security-Policy 报告"
+
+msgid "Logins"
+msgstr "登录"
+
+msgid "Plugins"
+msgstr "插件"
+
+msgid "Themes"
+msgstr "主题"
+
+msgid "WordPress core"
+msgstr "WordPress 核心"
+
+msgid "Unknown account"
+msgstr "未知账户"
+
+msgid "Reason"
+msgstr "原因"
+
+msgid "Before"
+msgstr "更改前"
+
+msgid "After"
+msgstr "更改后"
+
+msgid "Added"
+msgstr "已添加"
+
+msgid "Removed"
+msgstr "已移除"
+
+msgid "Role"
+msgstr "角色"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Method"
+msgstr "方式"
+
+msgid "Second factor"
+msgstr "第二重验证"
+
+msgid "Confirmed again"
+msgstr "已再次确认"
+
+msgid "Counted"
+msgstr "统计对象"
+
+msgid "Limit"
+msgstr "上限"
+
+msgid "Period in seconds"
+msgstr "时间段（秒）"
+
+msgid "Open findings"
+msgstr "待处理问题"
+
+msgid "Checks not verified"
+msgstr "未验证的检查"
+
+msgid "Through"
+msgstr "通过"
+
+msgid "Administrator"
+msgstr "管理员"
+
+msgid "Editor"
+msgstr "编辑"
+
+msgid "Author"
+msgstr "作者"
+
+msgid "Contributor"
+msgstr "贡献者"
+
+msgid "Subscriber"
+msgstr "订阅者"
+
+msgid "yes"
+msgstr "是"
+
+msgid "wrong password"
+msgstr "密码错误"
+
+msgid "unknown login"
+msgstr "未知用户名"
+
+msgid "unknown email address"
+msgstr "未知电子邮件地址"
+
+msgid "still to pass"
+msgstr "尚未通过"
+
+msgid "second factor attempts"
+msgstr "第二重验证尝试"
+
+msgid "an AI agent"
+msgstr "AI 代理"
+
+msgid "value changed"
+msgstr "值已更改"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s：%2$s"

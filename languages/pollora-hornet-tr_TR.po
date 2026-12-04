@@ -1962,3 +1962,108 @@ msgstr "Son görülme"
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:51
 msgid "Collect Content-Security-Policy reports"
 msgstr "Content-Security-Policy raporlarını topla"
+
+msgid "Logins"
+msgstr "Girişler"
+
+msgid "Plugins"
+msgstr "Eklentiler"
+
+msgid "Themes"
+msgstr "Temalar"
+
+msgid "WordPress core"
+msgstr "WordPress çekirdeği"
+
+msgid "Unknown account"
+msgstr "Bilinmeyen hesap"
+
+msgid "Reason"
+msgstr "Neden"
+
+msgid "Before"
+msgstr "Önce"
+
+msgid "After"
+msgstr "Sonra"
+
+msgid "Added"
+msgstr "Eklendi"
+
+msgid "Removed"
+msgstr "Kaldırıldı"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Method"
+msgstr "Yöntem"
+
+msgid "Second factor"
+msgstr "İkinci faktör"
+
+msgid "Confirmed again"
+msgstr "Yeniden doğrulandı"
+
+msgid "Counted"
+msgstr "Sayılan"
+
+msgid "Limit"
+msgstr "Sınır"
+
+msgid "Period in seconds"
+msgstr "Saniye cinsinden süre"
+
+msgid "Open findings"
+msgstr "Açık bulgular"
+
+msgid "Checks not verified"
+msgstr "Doğrulanamayan denetimler"
+
+msgid "Through"
+msgstr "Aracı"
+
+msgid "Administrator"
+msgstr "Yönetici"
+
+msgid "Editor"
+msgstr "Editör"
+
+msgid "Author"
+msgstr "Yazar"
+
+msgid "Contributor"
+msgstr "İçerik sağlayıcı"
+
+msgid "Subscriber"
+msgstr "Abone"
+
+msgid "yes"
+msgstr "evet"
+
+msgid "wrong password"
+msgstr "yanlış parola"
+
+msgid "unknown login"
+msgstr "bilinmeyen kullanıcı adı"
+
+msgid "unknown email address"
+msgstr "bilinmeyen e-posta adresi"
+
+msgid "still to pass"
+msgstr "henüz geçilmedi"
+
+msgid "second factor attempts"
+msgstr "ikinci faktör denemeleri"
+
+msgid "an AI agent"
+msgstr "bir yapay zeka aracısı"
+
+msgid "value changed"
+msgstr "değer değişti"
+
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"

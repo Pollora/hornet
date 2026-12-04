@@ -1,5 +1,5 @@
 import { getSettings, setSettings } from '@wordpress/date';
-import { ago, headline, severityLabel, severityRank, statusLabel, sourceLabel, whenLabel, fixFirst, gradeLabel, codeSegments, isStuck, PATIENCE, showsCspReports } from './util';
+import { ago, headline, severityLabel, severityRank, statusLabel, sourceLabel, whenLabel, fixFirst, gradeLabel, codeSegments, isStuck, PATIENCE, showsCspReports, groupLabel, subjectLabel, detailsLabel } from './util';
 
 describe( 'severityRank', () => {
 	it( 'puts the worst first when sorted from the highest', () => {
@@ -148,5 +148,40 @@ describe( 'the tab of the policy reports', () => {
 		[ { collect: false, entries: [], discarded: 3 }, true ],
 	] )( 'is shown when there is something to show: %j', ( csp, shown ) => {
 		expect( showsCspReports( csp ) ).toBe( shown );
+	} );
+} );
+
+describe( 'the journal, in words', () => {
+	it( 'names the groups of the filter, and keeps one it does not know', () => {
+		expect( [ 'login', 'user', 'core', 'option', 'hornet', 'other' ].map( groupLabel ) ).toEqual( [
+			'Logins',
+			'Accounts',
+			'WordPress core',
+			'Settings',
+			'Hornet',
+			'other',
+		] );
+	} );
+
+	it( 'says the one subject that is a phrase, and keeps identifiers', () => {
+		expect( subjectLabel( 'unknown account' ) ).toBe( 'Unknown account' );
+		expect( subjectLabel( 'user:2' ) ).toBe( 'user:2' );
+	} );
+
+	it.each( [
+		[ 'login.failed', { reason: 'incorrect_password' }, 'Reason: wrong password' ],
+		[ 'login.failed', { reason: 'some_plugin_code' }, 'Reason: some_plugin_code' ],
+		[ 'user.role_changed', { from: 'editor,shop_manager', to: 'administrator' }, 'Before: Editor, shop_manager, After: Administrator' ],
+		[ 'user.created', { role: '' }, 'Role: —' ],
+		[ 'theme.switched', { from: 'editor' }, 'Before: editor' ],
+		[ 'option.changed', { changed: true }, 'value changed' ],
+		[ 'option.changed', { to: 'administrator' }, 'After: administrator' ],
+		[ 'hornet.finding_set_aside', { reason: 'incorrect_password', via: 'ability' }, 'Reason: incorrect_password, Through: an AI agent' ],
+		[ 'login.flood', { of: 'second_factor', limit: 20, seconds: 3600 }, 'Counted: second factor attempts, Limit: 20, Period in seconds: 3600' ],
+		[ 'login.second_factor_passed', { method: 'totp', revalidation: true }, 'Method: totp, Confirmed again: yes' ],
+		[ 'login.success', { second_factor: 'pending', extra: 1 }, 'Second factor: still to pass, extra: 1' ],
+		[ 'login.success', undefined, '' ],
+	] )( 'says the details of %s: %j', ( type, details, words ) => {
+		expect( detailsLabel( type, details ) ).toBe( words );
 	} );
 } );
