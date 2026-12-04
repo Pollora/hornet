@@ -36,7 +36,7 @@ it('passes a clean database, and says where its scripts come from', function ():
     $finding = databaseScan(new ArrayContentStore(['posts' => [1 => FINE, 2 => 'text']]))->run(null, false)->finding;
 
     expect($finding->outcome)->toBe(Outcome::Pass)
-        ->and($finding->summary)->toContain('(1 entries')
+        ->and($finding->summary)->toContain('(1 entry')
         ->and($finding->details)->toBe(['Scripts are loaded from: stats.example.com (not judged).']);
 });
 

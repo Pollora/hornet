@@ -74,7 +74,7 @@ return [
 		"%s: and %d more" => "%s: en nog %d",
 		"The database could not be read: nothing can be said of the part that was not." => "De database kon niet worden gelezen: over het niet gelezen deel valt niets te zeggen.",
 		"The database is not read through yet: it goes on next time." => "De database is nog niet helemaal gelezen: de volgende keer gaat het verder.",
-		"No disguised script in the database (%d entries holding code were looked at)." => "Geen verhuld script in de database (%d items met code bekeken).",
+		"No disguised script in the database (%d entry holding code was looked at).\0No disguised script in the database (%d entries holding code were looked at)." => "Geen verhuld script in de database (%d item met code bekeken).\0Geen verhuld script in de database (%d items met code bekeken).",
 		"Scripts are loaded from: %s (not judged)." => "Scripts worden geladen van: %s (niet beoordeeld).",
 		"[%s] %s: " => "[%s] %s: ",
 		"%d entry of the database holds a script that looks disguised.\0%d entries of the database hold a script that looks disguised." => "%d item in de database bevat een script dat verhuld lijkt.\0%d items in de database bevatten een script dat verhuld lijkt.",

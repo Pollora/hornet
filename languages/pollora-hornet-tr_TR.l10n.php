@@ -74,7 +74,7 @@ return [
 		"%s: and %d more" => "%s: ve %d tane daha",
 		"The database could not be read: nothing can be said of the part that was not." => "Veritabanı okunamadı: okunmayan kısım hakkında bir şey söylenemez.",
 		"The database is not read through yet: it goes on next time." => "Veritabanı henüz tamamen okunmadı: bir dahaki sefere devam edecek.",
-		"No disguised script in the database (%d entries holding code were looked at)." => "Veritabanında gizlenmiş betik yok (kod içeren %d kayıt incelendi).",
+		"No disguised script in the database (%d entry holding code was looked at).\0No disguised script in the database (%d entries holding code were looked at)." => "Veritabanında gizlenmiş betik yok (kod içeren %d kayıt incelendi).\0Veritabanında gizlenmiş betik yok (kod içeren %d kayıt incelendi).",
 		"Scripts are loaded from: %s (not judged)." => "Betiklerin yüklendiği yerler: %s (değerlendirilmedi).",
 		"[%s] %s: " => "[%s] %s: ",
 		"%d entry of the database holds a script that looks disguised.\0%d entries of the database hold a script that looks disguised." => "Veritabanındaki %d kayıt gizlenmiş görünen bir betik içeriyor.\0Veritabanındaki %d kayıt gizlenmiş görünen bir betik içeriyor.",

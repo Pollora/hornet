@@ -786,8 +786,10 @@ msgid "The database is not read through yet: it goes on next time."
 msgstr ""
 
 #: src/Application/Scan/DatabaseScriptsTask.php:227
-msgid "No disguised script in the database (%d entries holding code were looked at)."
-msgstr ""
+msgid "No disguised script in the database (%d entry holding code was looked at)."
+msgid_plural "No disguised script in the database (%d entries holding code were looked at)."
+msgstr[0] ""
+msgstr[1] ""
 
 #: src/Application/Scan/DatabaseScriptsTask.php:227
 msgid "Scripts are loaded from: %s (not judged)."

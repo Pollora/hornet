@@ -74,7 +74,7 @@ return [
 		"%s: and %d more" => "%s:另有 %d 项",
 		"The database could not be read: nothing can be said of the part that was not." => "无法读取数据库：对未读取的部分无法作出任何判断。",
 		"The database is not read through yet: it goes on next time." => "数据库尚未读完：下次继续。",
-		"No disguised script in the database (%d entries holding code were looked at)." => "数据库中未发现伪装脚本（已检查 %d 条含代码的记录）。",
+		"No disguised script in the database (%d entry holding code was looked at).\0No disguised script in the database (%d entries holding code were looked at)." => "数据库中未发现伪装脚本（已检查 %d 条含代码的记录）。",
 		"Scripts are loaded from: %s (not judged)." => "脚本加载来源：%s（不作评判）。",
 		"[%s] %s: " => "[%s] %s: ",
 		"%d entry of the database holds a script that looks disguised.\0%d entries of the database hold a script that looks disguised." => "数据库中有 %d 条记录包含疑似伪装的脚本。",
