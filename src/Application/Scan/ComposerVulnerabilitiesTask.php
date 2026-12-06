@@ -178,7 +178,7 @@ final readonly class ComposerVulnerabilitiesTask implements ScanTask
             $groups[] = [$advisory];
         }
 
-        return array_values($groups);
+        return $groups;
     }
 
     /**
