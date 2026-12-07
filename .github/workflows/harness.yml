@@ -14,7 +14,7 @@ permissions: {}
 
 jobs:
   harness:
-    uses: Pollora/harness/.github/workflows/php-package.yml@v0.1.46
+    uses: Pollora/harness/.github/workflows/php-package.yml@v0.1.47
     with:
       wordpress-integration: tests/Integration
       wordpress-plugins: two-factor
