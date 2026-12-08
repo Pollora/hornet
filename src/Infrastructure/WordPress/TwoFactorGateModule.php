@@ -19,6 +19,9 @@ use Pollora\Hornet\Infrastructure\Config\AccountSettings;
  * every dashboard page but their profile sends them there; the profile, where the plugin lets them set it up, stays open. Until
  * `two_factor.enforce_after` a notice asks instead of a redirect.
  *
+ * With the second factor of Portcullis on, Portcullis enforces the roles it requires, alone. A role listed here that it does not
+ * require stays covered, and those accounts are sent to its setup screen: turning it on never lowers what a site asked for.
+ *
  * It never touches Ajax, cron, REST, XML-RPC or the command line, nor the logout. `HORNET_DISABLED` removes it.
  *
  * @internal
@@ -53,7 +56,7 @@ final class TwoFactorGateModule implements Module
             return;
         }
 
-        ($this->redirect)(admin_url('profile.php?hornet_2fa=required').'#two-factor-options');
+        ($this->redirect)($this->enrollment->portcullisSetupUrl() ?? admin_url('profile.php?hornet_2fa=required').'#two-factor-options');
     }
 
     public function notice(): void
@@ -62,14 +65,18 @@ final class TwoFactorGateModule implements Module
             return;
         }
 
+        $portcullis = $this->enrollment->portcullisSetupUrl();
+
         $message = ($this->inGrace()
             ? Message::of('Your role must set up two-factor authentication before %s.', (string) $this->settings->enforceAfter?->format('j F Y'))
-            : Message::of('Your role must set up two-factor authentication. Choose a method below to continue.'))->render($this->translator);
+            : ($portcullis === null
+                ? Message::of('Your role must set up two-factor authentication. Choose a method below to continue.')
+                : Message::of('Your role must set up two-factor authentication.')))->render($this->translator);
 
         printf(
             '<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
             esc_html($message),
-            esc_url(admin_url('profile.php#two-factor-options')),
+            esc_url($portcullis ?? admin_url('profile.php#two-factor-options')),
             esc_html(Message::of('Set it up')->render($this->translator)),
         );
     }
@@ -94,7 +101,7 @@ final class TwoFactorGateModule implements Module
             $roles[] = 'administrator';
         }
 
-        return array_intersect($this->settings->requireRoles, $roles) !== [] && ! $this->enrollment->enrolled($id);
+        return array_intersect($this->enrollment->leftToHornet($this->settings->requireRoles), $roles) !== [] && ! $this->enrollment->enrolled($id);
     }
 
     private function inGrace(): bool

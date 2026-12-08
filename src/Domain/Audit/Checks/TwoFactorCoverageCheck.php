@@ -5,13 +5,14 @@ declare(strict_types=1);
 namespace Pollora\Hornet\Domain\Audit\Checks;
 
 use Pollora\Hornet\Domain\Audit\Check;
+use Pollora\Hornet\Domain\Audit\Component;
 use Pollora\Hornet\Domain\Audit\Environment;
 use Pollora\Hornet\Domain\Audit\Finding;
 use Pollora\Hornet\Domain\Audit\Severity;
 use Pollora\Hornet\Domain\I18n\Message;
 
 /**
- * Having the Two-Factor plugin is not using it: an administrator who has not set up a second factor is as exposed as before.
+ * Asking for a second factor is not having one: an administrator who has not set up a second factor is as exposed as before.
  *
  * It names the accounts by number, never by login or address, because a finding may be sent to a chat.
  *
@@ -36,7 +37,7 @@ final readonly class TwoFactorCoverageCheck implements Check
         $without = $environment->usersWithoutTwoFactor();
 
         if ($without === null) {
-            return Finding::unknown($this->id(), Message::of('The Two-Factor plugin is not active: whether administrators use a second factor cannot be told.'));
+            return Finding::unknown($this->id(), Message::of('No second factor is asked at sign-in: whether administrators use one cannot be told.'));
         }
 
         if ($without === []) {
@@ -54,7 +55,9 @@ final readonly class TwoFactorCoverageCheck implements Check
             Severity::Medium,
             Message::plural('%d administrator has not set up two-factor authentication.', '%d administrators have not set up two-factor authentication.', count($without), count($without)),
             $details,
-            Message::of("Ask them to set it up in their profile, or turn on Hornet's `two_factor.require_roles` to send them there."),
+            $environment->isActive(Component::PortcullisTwoFactor)
+                ? Message::of('Ask them to set it up from their profile, or require it for their role in Settings › Secure login.')
+                : Message::of("Ask them to set it up in their profile, or turn on Hornet's `two_factor.require_roles` to send them there."),
         );
     }
 }

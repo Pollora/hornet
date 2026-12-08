@@ -792,7 +792,7 @@ msgid_plural "%d plugins have had no release on WordPress.org for two years or m
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Application/Scan/AbandonedPluginsTask.php:191 src/Application/Scan/ComposerVulnerabilitiesTask.php:247 src/Application/Scan/DatabaseScriptsTask.php:251 src/Application/Scan/KnownVulnerabilitiesTask.php:116 src/Application/Scan/SuspiciousFilesTask.php:170 src/Domain/Audit/Checks/ApplicationPasswordsCheck.php:68 src/Domain/Audit/Checks/DormantAdministratorsCheck.php:65 src/Domain/Audit/Checks/InactiveExtensionsCheck.php:66 src/Domain/Audit/Checks/NewAdministratorsCheck.php:58 src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:49 src/Domain/Audit/Checks/UpdatesCheck.php:78
+#: src/Application/Scan/AbandonedPluginsTask.php:191 src/Application/Scan/ComposerVulnerabilitiesTask.php:247 src/Application/Scan/DatabaseScriptsTask.php:251 src/Application/Scan/KnownVulnerabilitiesTask.php:116 src/Application/Scan/SuspiciousFilesTask.php:170 src/Domain/Audit/Checks/ApplicationPasswordsCheck.php:68 src/Domain/Audit/Checks/DormantAdministratorsCheck.php:65 src/Domain/Audit/Checks/InactiveExtensionsCheck.php:66 src/Domain/Audit/Checks/NewAdministratorsCheck.php:58 src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:50 src/Domain/Audit/Checks/UpdatesCheck.php:78
 msgid "and %d more"
 msgstr ""
 
@@ -966,7 +966,7 @@ msgstr ""
 msgid "comment #%d"
 msgstr ""
 
-#: src/Application/Scan/DatabaseScriptsTask.php:268 src/Domain/Audit/Checks/DormantAdministratorsCheck.php:62 src/Domain/Audit/Checks/NewAdministratorsCheck.php:55 src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:46
+#: src/Application/Scan/DatabaseScriptsTask.php:268 src/Domain/Audit/Checks/DormantAdministratorsCheck.php:62 src/Domain/Audit/Checks/NewAdministratorsCheck.php:55 src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:47
 msgid "user #%d"
 msgstr ""
 
@@ -1718,41 +1718,61 @@ msgstr ""
 msgid "Run `wp hornet scan`."
 msgstr ""
 
-#: src/Domain/Audit/Checks/TwoFactorCheck.php:28
+#: src/Domain/Audit/Checks/TwoFactorCheck.php:29
 msgid "Two-factor authentication"
 msgstr ""
 
-#: src/Domain/Audit/Checks/TwoFactorCheck.php:34
+#: src/Domain/Audit/Checks/TwoFactorCheck.php:39
 msgid "The Two-Factor plugin is active."
 msgstr ""
 
-#: src/Domain/Audit/Checks/TwoFactorCheck.php:37
-msgid "The Two-Factor plugin is not active."
+#: src/Domain/Audit/Checks/TwoFactorCheck.php:42
+msgid "No second factor is asked at sign-in."
 msgstr ""
 
-#: src/Domain/Audit/Checks/TwoFactorCheck.php:37
-msgid "Install the Two-Factor plugin, then require it for the roles you choose with `two_factor.require_roles`."
+#: src/Domain/Audit/Checks/TwoFactorCheck.php:43
+msgid "Turn on two-factor authentication in Settings › Secure login (pollora/portcullis 2.3 or later)."
 msgstr ""
 
-#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:31
+#: src/Domain/Audit/Checks/TwoFactorCheck.php:44
+msgid "Install pollora/portcullis 2.3 or later, then turn two-factor authentication on in Settings › Secure login."
+msgstr ""
+
+#: src/Domain/Audit/Checks/TwoFactorCheck.php:52
+msgid "Portcullis asks for a second factor."
+msgstr ""
+
+#: src/Domain/Audit/Checks/TwoFactorCheck.php:58
+msgid "Some roles are required to use a second factor by Hornet only: %s."
+msgstr ""
+
+#: src/Domain/Audit/Checks/TwoFactorCheck.php:60
+msgid "Require them in Settings › Secure login, then remove `two_factor.require_roles`."
+msgstr ""
+
+#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:32
 msgid "Two-factor authentication of administrators"
 msgstr ""
 
-#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:39
-msgid "The Two-Factor plugin is not active: whether administrators use a second factor cannot be told."
+#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:40
+msgid "No second factor is asked at sign-in: whether administrators use one cannot be told."
 msgstr ""
 
-#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:43
+#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:44
 msgid "Every administrator has set up two-factor authentication."
 msgstr ""
 
-#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:55
+#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:56
 msgid "%d administrator has not set up two-factor authentication."
 msgid_plural "%d administrators have not set up two-factor authentication."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:57
+#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:59
+msgid "Ask them to set it up from their profile, or require it for their role in Settings › Secure login."
+msgstr ""
+
+#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:60
 msgid "Ask them to set it up in their profile, or turn on Hornet's `two_factor.require_roles` to send them there."
 msgstr ""
 
@@ -2356,15 +2376,19 @@ msgstr ""
 msgid "Set aside on purpose: %s"
 msgstr ""
 
-#: src/Infrastructure/WordPress/TwoFactorGateModule.php:66
+#: src/Infrastructure/WordPress/TwoFactorGateModule.php:71
 msgid "Your role must set up two-factor authentication before %s."
 msgstr ""
 
-#: src/Infrastructure/WordPress/TwoFactorGateModule.php:67
+#: src/Infrastructure/WordPress/TwoFactorGateModule.php:73
 msgid "Your role must set up two-factor authentication. Choose a method below to continue."
 msgstr ""
 
-#: src/Infrastructure/WordPress/TwoFactorGateModule.php:73
+#: src/Infrastructure/WordPress/TwoFactorGateModule.php:74
+msgid "Your role must set up two-factor authentication."
+msgstr ""
+
+#: src/Infrastructure/WordPress/TwoFactorGateModule.php:80
 msgid "Set it up"
 msgstr ""
 

@@ -1021,17 +1021,9 @@ msgstr "Autenticazione a due fattori"
 msgid "The Two-Factor plugin is active."
 msgstr "Il plugin Two-Factor è attivo."
 
-#: src/Domain/Audit/Checks/TwoFactorCheck.php:35
-msgid "The Two-Factor plugin is not active."
-msgstr "Il plugin Two-Factor non è attivo."
-
 #: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:29
 msgid "Two-factor authentication of administrators"
 msgstr "Autenticazione a due fattori degli amministratori"
-
-#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:37
-msgid "The Two-Factor plugin is not active: whether administrators use a second factor cannot be told."
-msgstr "Il plugin Two-Factor non è attivo: non si può sapere se gli amministratori usano un secondo fattore."
 
 #: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:41
 msgid "Every administrator has set up two-factor authentication."
@@ -1899,10 +1891,6 @@ msgstr "ha un indirizzo javascript: in un profilo"
 msgid "The database could not be read: nothing can be said of the part that was not."
 msgstr "Non è stato possibile leggere il database: della parte non letta non si può dire nulla."
 
-#: src/Domain/Audit/Checks/TwoFactorCheck.php:37
-msgid "Install the Two-Factor plugin, then require it for the roles you choose with `two_factor.require_roles`."
-msgstr "Installate il plugin Two-Factor e richiedetelo per i ruoli scelti con `two_factor.require_roles`."
-
 #: src/Infrastructure/WordPress/RestAccessModule.php:75
 msgid "The REST API of this site is closed to visitors who are not logged in."
 msgstr "L'API REST di questo sito è chiusa ai visitatori che non hanno effettuato l'accesso."
@@ -2330,3 +2318,30 @@ msgstr[1] "Hornet non può usare %d canali di notifica"
 
 msgid "Nothing is sent there until the missing value is back. The rest of Hornet is not affected."
 msgstr "Non vi viene inviato nulla finché il valore mancante non torna. Il resto di Hornet non è interessato."
+
+msgid "No second factor is asked at sign-in."
+msgstr "All'accesso non viene richiesto alcun secondo fattore."
+
+msgid "Turn on two-factor authentication in Settings › Secure login (pollora/portcullis 2.3 or later)."
+msgstr "Attiva l'autenticazione a due fattori in Impostazioni › Accesso sicuro (pollora/portcullis 2.3 o successivo)."
+
+msgid "Install pollora/portcullis 2.3 or later, then turn two-factor authentication on in Settings › Secure login."
+msgstr "Installa pollora/portcullis 2.3 o successivo, poi attiva l'autenticazione a due fattori in Impostazioni › Accesso sicuro."
+
+msgid "Portcullis asks for a second factor."
+msgstr "Portcullis richiede un secondo fattore."
+
+msgid "Some roles are required to use a second factor by Hornet only: %s."
+msgstr "Per alcuni ruoli solo Hornet impone un secondo fattore: %s."
+
+msgid "Require them in Settings › Secure login, then remove `two_factor.require_roles`."
+msgstr "Imponilo in Impostazioni › Accesso sicuro, poi rimuovi `two_factor.require_roles`."
+
+msgid "No second factor is asked at sign-in: whether administrators use one cannot be told."
+msgstr "All'accesso non viene richiesto alcun secondo fattore: non è possibile sapere se gli amministratori ne usano uno."
+
+msgid "Ask them to set it up from their profile, or require it for their role in Settings › Secure login."
+msgstr "Chiedi loro di configurarlo dal proprio profilo, oppure imponilo al loro ruolo in Impostazioni › Accesso sicuro."
+
+msgid "Your role must set up two-factor authentication."
+msgstr "Il tuo ruolo deve configurare l'autenticazione a due fattori."

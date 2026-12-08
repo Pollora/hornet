@@ -12,6 +12,7 @@ use Pollora\Hornet\Tests\Fixtures\FakeTheme;
 use Pollora\Hornet\Tests\Fixtures\FakeWpError;
 use Pollora\Hornet\Tests\Fixtures\FakeWpUser;
 use Pollora\Hornet\Tests\Fixtures\SentHeaders;
+use Pollora\Portcullis\TwoFactor;
 
 // The part of pollora/framework's doctor that the bridge implements: the package does not require the framework
 require_once __DIR__.'/Stubs/doctor.php';
@@ -19,6 +20,7 @@ require_once __DIR__.'/Stubs/doctor.php';
 require_once __DIR__.'/Stubs/wordpress.php';
 // Loaded here so that the suite is the same whether one file runs or all of them
 require_once __DIR__.'/Stubs/two-factor.php';
+require_once __DIR__.'/Stubs/portcullis.php';
 // Constants that several test files read
 require_once __DIR__.'/Stubs/breached-password.php';
 
@@ -70,6 +72,7 @@ pest()->beforeEach(function (): void {
     FakeApplicationPasswords::$passwords = [];
     FakeTheme::$coreDefault = null;
     Two_Factor_Core::$enabled = [];
+    TwoFactor::reset();
     unset($GLOBALS['wpdb']);
 
     expect($expectations)->toBeGreaterThanOrEqual(0);

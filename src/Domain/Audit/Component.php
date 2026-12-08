@@ -22,4 +22,7 @@ enum Component: string
 
     /** The official Two-Factor plugin. */
     case TwoFactor = 'two-factor';
+
+    /** The second factor of pollora/portcullis, turned on. */
+    case PortcullisTwoFactor = 'portcullis-two-factor';
 }
