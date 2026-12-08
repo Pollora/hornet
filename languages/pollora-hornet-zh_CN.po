@@ -1005,17 +1005,9 @@ msgstr "双重身份验证"
 msgid "The Two-Factor plugin is active."
 msgstr "Two-Factor 插件已启用。"
 
-#: src/Domain/Audit/Checks/TwoFactorCheck.php:35
-msgid "The Two-Factor plugin is not active."
-msgstr "Two-Factor 插件未启用。"
-
 #: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:29
 msgid "Two-factor authentication of administrators"
 msgstr "管理员的双重身份验证"
-
-#: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:37
-msgid "The Two-Factor plugin is not active: whether administrators use a second factor cannot be told."
-msgstr "Two-Factor 插件未启用:无法判断管理员是否使用第二重验证。"
 
 #: src/Domain/Audit/Checks/TwoFactorCoverageCheck.php:41
 msgid "Every administrator has set up two-factor authentication."
@@ -1868,10 +1860,6 @@ msgstr "个人资料中含有 javascript: 地址"
 msgid "The database could not be read: nothing can be said of the part that was not."
 msgstr "无法读取数据库：对未读取的部分无法作出任何判断。"
 
-#: src/Domain/Audit/Checks/TwoFactorCheck.php:37
-msgid "Install the Two-Factor plugin, then require it for the roles you choose with `two_factor.require_roles`."
-msgstr "安装 Two-Factor 插件，然后用 `two_factor.require_roles` 要求所选角色启用。"
-
 #: src/Infrastructure/WordPress/RestAccessModule.php:75
 msgid "The REST API of this site is closed to visitors who are not logged in."
 msgstr "本站的 REST API 不对未登录的访问者开放。"
@@ -2286,3 +2274,30 @@ msgstr[0] "Hornet 无法使用 %d 个通知渠道"
 
 msgid "Nothing is sent there until the missing value is back. The rest of Hornet is not affected."
 msgstr "在缺失的值恢复之前，不会向其发送任何内容。Hornet 的其他功能不受影响。"
+
+msgid "No second factor is asked at sign-in."
+msgstr "登录时未要求第二重验证。"
+
+msgid "Turn on two-factor authentication in Settings › Secure login (pollora/portcullis 2.3 or later)."
+msgstr "请在设置 › 安全登录中开启双重验证（pollora/portcullis 2.3 或更高版本）。"
+
+msgid "Install pollora/portcullis 2.3 or later, then turn two-factor authentication on in Settings › Secure login."
+msgstr "请安装 pollora/portcullis 2.3 或更高版本，然后在设置 › 安全登录中开启双重验证。"
+
+msgid "Portcullis asks for a second factor."
+msgstr "Portcullis 要求第二重验证。"
+
+msgid "Some roles are required to use a second factor by Hornet only: %s."
+msgstr "某些角色只有 Hornet 要求第二重验证：%s。"
+
+msgid "Require them in Settings › Secure login, then remove `two_factor.require_roles`."
+msgstr "请在设置 › 安全登录中对其强制要求，然后删除 `two_factor.require_roles`。"
+
+msgid "No second factor is asked at sign-in: whether administrators use one cannot be told."
+msgstr "登录时未要求第二重验证：无法得知管理员是否使用。"
+
+msgid "Ask them to set it up from their profile, or require it for their role in Settings › Secure login."
+msgstr "请让他们在个人资料中设置，或在设置 › 安全登录中对其角色强制要求。"
+
+msgid "Your role must set up two-factor authentication."
+msgstr "您的角色必须设置双重验证。"

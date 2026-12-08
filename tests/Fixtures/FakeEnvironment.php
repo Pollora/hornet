@@ -38,6 +38,8 @@ class FakeEnvironment implements Environment
         public ?string $throttleProblem = null,
         /** @var list<int>|null */
         public ?array $withoutTwoFactor = [],
+        /** @var list<string> */
+        public array $rolesRequiredByHornetOnly = [],
         public ?ScanSnapshot $scan = null,
         /** @var array{role: string, capabilities: list<string>}|null */
         public ?array $registration = null,
@@ -152,6 +154,11 @@ class FakeEnvironment implements Environment
     public function loginThrottleProblem(): ?string
     {
         return $this->throttleProblem;
+    }
+
+    public function twoFactorRolesRequiredByHornetOnly(): array
+    {
+        return $this->rolesRequiredByHornetOnly;
     }
 
     public function isActive(Component $component): bool

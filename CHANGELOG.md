@@ -2,6 +2,17 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
+## Unreleased
+
+### Added
+
+- Hornet works with the second factor of `pollora/portcullis` 2.3: the `two-factor` and `two-factor-coverage` checks, the enrollment gate and the journal.
+
+### Changed
+
+- The `two-factor` check proposes Portcullis rather than the Two-Factor plugin. The plugin keeps working.
+- With the second factor of Portcullis on, the roles it requires are left to it; `two_factor.require_roles` only covers the others.
+
 ## 0.13.4 - 2026-12-04
 
 ### Fixed

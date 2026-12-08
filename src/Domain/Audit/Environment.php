@@ -70,6 +70,11 @@ interface Environment
     public function usersWithoutTwoFactor(): ?array;
 
     /**
+     * @return list<string> the roles of `two_factor.require_roles` that Portcullis does not require, while its second factor is on
+     */
+    public function twoFactorRolesRequiredByHornetOnly(): array;
+
+    /**
      * The role a visitor who registers gets, with what it may do. Null when registering gives nobody a role: it is closed, or the
      * site is part of a network, where signing up gives no role on a site.
      *

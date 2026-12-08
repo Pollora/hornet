@@ -8,6 +8,10 @@
         "hook:pollora/hornet/scan_completed": "action",
         "hook:pollora/hornet/scan_now": "hook",
         "hook:pollora/hornet/scheduled_audit": "hook",
-        "hook:pollora/hornet/scheduled_scan": "hook"
+        "hook:pollora/hornet/scheduled_scan": "hook",
+        "hook:pollora/portcullis/second_factor_disabled": "hook",
+        "hook:pollora/portcullis/second_factor_enabled": "hook",
+        "hook:pollora/portcullis/second_factor_failed": "hook",
+        "hook:pollora/portcullis/second_factor_passed": "hook"
     }
 }

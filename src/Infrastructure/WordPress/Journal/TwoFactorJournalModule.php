@@ -41,6 +41,10 @@ final class TwoFactorJournalModule implements Module
         'Two_Factor_Email' => 'email',
         'Two_Factor_Backup_Codes' => 'backup_codes',
         'Two_Factor_Dummy' => 'dummy',
+        // What Portcullis names its own
+        'totp' => 'totp',
+        'email' => 'email',
+        'recovery_code' => 'backup_codes',
     ];
 
     /** @var array<int, list<string>> the methods of a user as they were before a write */
@@ -77,6 +81,10 @@ final class TwoFactorJournalModule implements Module
         $hooks->addAction('two_factor_user_authenticated', fn (mixed $user, mixed $provider = null) => $this->passed($user, $provider, false), 10, 2);
         $hooks->addAction('two_factor_user_revalidated', fn (mixed $user, mixed $provider = null) => $this->passed($user, $provider, true), 10, 2);
         $hooks->addAction('wp_login_failed', $this->failed(...), 10, 2);
+        $hooks->addAction('pollora/portcullis/second_factor_passed', $this->passedPortcullis(...), 10, 2);
+        $hooks->addAction('pollora/portcullis/second_factor_failed', $this->failedPortcullis(...), 10, 1);
+        $hooks->addAction('pollora/portcullis/second_factor_enabled', fn (mixed $user, mixed $method = null) => $this->switched(EventTypes::SECOND_FACTOR_ENABLED, $user, self::name($method)), 10, 2);
+        $hooks->addAction('pollora/portcullis/second_factor_disabled', fn (mixed $user) => $this->switched(EventTypes::SECOND_FACTOR_DISABLED, $user, 'portcullis'), 10, 1);
 
         // Before the write, to know what was there; after it, to tell the difference
         $hooks->addAction('add_user_meta', $this->remember(...), 10, 2);
@@ -116,10 +124,37 @@ final class TwoFactorJournalModule implements Module
         }
 
         $user = is_string($username) && $username !== '' ? get_user_by('login', $username) : false;
-        $subject = $user instanceof WP_User ? 'user:'.$user->ID : 'unknown account';
 
+        $this->refused($user instanceof WP_User ? 'user:'.$user->ID : 'unknown account', (string) $error->get_error_code());
+    }
+
+    public function passedPortcullis(mixed $user, mixed $method = null): void
+    {
+        $account = is_numeric($user) ? get_user_by('id', (int) $user) : false;
+
+        if ($account instanceof WP_User) {
+            $this->recorder->record(EventTypes::SECOND_FACTOR_PASSED, 'user:'.$account->ID, ['method' => self::name($method)], $account->ID, $account->user_login);
+        }
+    }
+
+    public function failedPortcullis(mixed $user): void
+    {
+        if (is_numeric($user)) {
+            $this->refused('user:'.(int) $user, 'portcullis_code');
+        }
+    }
+
+    private function switched(string $event, mixed $user, string $method): void
+    {
+        if (is_numeric($user) && (int) $user > 0) {
+            $this->recorder->record($event, 'user:'.(int) $user, ['method' => $method]);
+        }
+    }
+
+    private function refused(string $subject, string $reason): void
+    {
         match ($this->guard->decide(IpAnonymizer::truncate(($this->address)()))) {
-            Decision::Write => $this->recorder->record(EventTypes::SECOND_FACTOR_FAILED, $subject, ['reason' => (string) $error->get_error_code()], 0, ''),
+            Decision::Write => $this->recorder->record(EventTypes::SECOND_FACTOR_FAILED, $subject, ['reason' => $reason], 0, ''),
             Decision::FloodNetwork => $this->recorder->record(EventTypes::LOGIN_FLOOD, 'network', ['of' => 'second_factor', 'limit' => $this->guard->perNetwork(), 'seconds' => $this->guard->window()], 0, ''),
             Decision::FloodSite => $this->recorder->record(EventTypes::LOGIN_FLOOD, 'site', ['of' => 'second_factor', 'limit' => $this->guard->perHour(), 'seconds' => 3600], 0, ''),
             Decision::Drop => null,

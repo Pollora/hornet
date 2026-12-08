@@ -161,6 +161,7 @@ final class WordPressEnvironment implements Environment
             Component::Headless => class_exists('Pollora\\Headless\\Infrastructure\\WordPress\\Bootstrap'),
             Component::HornetThrottle => $this->settings instanceof Settings && $this->settings->login->throttle,
             Component::TwoFactor => class_exists('Two_Factor_Core'),
+            Component::PortcullisTwoFactor => (new PortcullisSecondFactor)->enabled(),
         };
     }
 
@@ -172,7 +173,8 @@ final class WordPressEnvironment implements Environment
             return null;
         }
 
-        $roles = $this->settings instanceof Settings && $this->settings->accounts->requireRoles !== [] ? $this->settings->accounts->requireRoles : ['administrator'];
+        $configured = $this->settings instanceof Settings ? $this->settings->accounts->requireRoles : [];
+        $roles = array_values(array_unique([...$configured, ...$enrollment->requiredByPortcullis()])) ?: ['administrator'];
         $ids = self::numbers(get_users(['role__in' => $roles, 'fields' => 'ID', 'number' => 500]));
 
         // A super administrator administers every site, with or without a role on it
@@ -181,6 +183,13 @@ final class WordPressEnvironment implements Environment
         }
 
         return array_values(array_filter($ids, static fn (int $id): bool => ! $enrollment->enrolled($id)));
+    }
+
+    public function twoFactorRolesRequiredByHornetOnly(): array
+    {
+        $enrollment = new TwoFactorEnrollment;
+
+        return $this->settings instanceof Settings && $this->isActive(Component::PortcullisTwoFactor) ? $enrollment->leftToHornet($this->settings->accounts->requireRoles) : [];
     }
 
     public function loginThrottleProblem(): ?string
