@@ -190,6 +190,23 @@ it('notes since when logins are noted with the first one, and one second after t
     expect($asked)->toBe([4, LoginDates::META, true]);
 });
 
+it('forgets the last login of a person, and never of an id that WordPress would read as another one', function (): void {
+    $dates = new LoginDates;
+    $this->site->userMeta[4][LoginDates::META] = '1';
+    $deleted = [];
+    Functions\when('delete_user_meta')->alias(function (int $user, string $key) use (&$deleted): bool {
+        $deleted[] = [$user, $key];
+
+        return true;
+    });
+
+    expect($dates->forget(0))->toBeFalse()
+        ->and($dates->forget(-4))->toBeFalse()
+        ->and($deleted)->toBe([])
+        ->and($dates->forget(1))->toBeTrue()
+        ->and($deleted)->toBe([[1, LoginDates::META]]);
+});
+
 it('names itself in the privacy tools, and exports the last login of a person', function (): void {
     Functions\when('get_user_by')->alias(static fn (string $field, string $email): mixed => $email === 'a@example.com' ? FakeWpUser::named(4, 'a') : false);
     $this->site->userMeta[4][LoginDates::META] = 0 + 86400;
