@@ -3,6 +3,8 @@ includes:
 
 parameters:
     level: max
+    stubFiles:
+        - stubs/wordpress-gettext.php
     paths:
         - src
     # The WordPress stubs are only read, not run: illuminate/support (dev) declares helpers of its own,

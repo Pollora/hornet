@@ -45,6 +45,11 @@ final class LoginDates
 
     public function forget(int $user): bool
     {
+        // WordPress reads a negative id as its absolute value, so an id below 1 is never a user to forget
+        if ($user < 1) {
+            return false;
+        }
+
         return delete_user_meta($user, self::META);
     }
 }
