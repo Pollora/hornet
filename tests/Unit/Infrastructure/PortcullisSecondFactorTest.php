@@ -162,18 +162,22 @@ it('journals what Portcullis reports', function (): void {
     $hooks = MutationWordPressHooks::of($module);
 
     $hooks->fire('pollora/portcullis/second_factor_passed', 12, 'recovery_code');
+    $hooks->fire('pollora/portcullis/second_factor_passed', 12, 'passkey');
     $hooks->fire('pollora/portcullis/second_factor_passed', 99, 'totp');
     $hooks->fire('pollora/portcullis/second_factor_passed', 'nobody', 'totp');
     $hooks->fire('pollora/portcullis/second_factor_failed', 12);
     $hooks->fire('pollora/portcullis/second_factor_failed', null);
     $hooks->fire('pollora/portcullis/second_factor_enabled', 12, 'acme-key');
+    $hooks->fire('pollora/portcullis/second_factor_enabled', 12, 'passkey');
     $hooks->fire('pollora/portcullis/second_factor_disabled', 12);
     $hooks->fire('pollora/portcullis/second_factor_disabled', 0);
 
     expect(array_map(static fn (Event $event): array => [$event->type, $event->subject, $event->details], $journal->events))->toBe([
         ['login.second_factor_passed', 'user:12', ['method' => 'backup_codes']],
+        ['login.second_factor_passed', 'user:12', ['method' => 'passkey']],
         ['login.second_factor_failed', 'user:12', ['reason' => 'portcullis_code']],
         ['user.second_factor_enabled', 'user:12', ['method' => 'other']],
+        ['user.second_factor_enabled', 'user:12', ['method' => 'passkey']],
         ['user.second_factor_disabled', 'user:12', ['method' => 'portcullis']],
     ])->and($journal->events[0]->actor)->toBe('marie');
 });

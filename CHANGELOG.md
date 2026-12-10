@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
+## Unreleased
+
+### Added
+
+- The journal names a sign-in confirmed with a passkey of Portcullis (2.4 and later), and a passkey added to an account, `passkey` instead of `other`.
+
 ## 0.14.1 - 2026-12-10
 
 ### Fixed
