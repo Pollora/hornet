@@ -2,6 +2,16 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
+## 0.14.1 - 2026-12-10
+
+### Fixed
+
+- Erasing the personal data of an account no longer deletes the last login date of another one when it is given an id below 1: WordPress reads a negative id as its absolute value, so such an id now erases nothing. The personal data eraser of WordPress gives the id of an existing account, so this was not reached through it (#76).
+
+### Changed
+
+- Development only, nothing to do on a project: static analysis passes with `php-stubs/wordpress-stubs` 7.2, through a stub of `translate_nooped_plural()` that accepts the messages Hornet builds at run time (#76).
+
 ## 0.14.0 - 2026-12-08
 
 ### Added
