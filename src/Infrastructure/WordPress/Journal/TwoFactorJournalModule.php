@@ -45,6 +45,7 @@ final class TwoFactorJournalModule implements Module
         'totp' => 'totp',
         'email' => 'email',
         'recovery_code' => 'backup_codes',
+        'passkey' => 'passkey',
     ];
 
     /** @var array<int, list<string>> the methods of a user as they were before a write */
