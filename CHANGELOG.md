@@ -6,7 +6,7 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 ### Added
 
-- The journal names a sign-in confirmed with a passkey of Portcullis (2.4 and later), and a passkey added to an account, `passkey` instead of `other`.
+- The journal names a sign-in confirmed with a passkey of Portcullis (2.5 and later), and a passkey added to an account, `passkey` instead of `other`.
 
 ## 0.14.1 - 2026-12-10
 
