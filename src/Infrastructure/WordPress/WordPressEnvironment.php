@@ -107,8 +107,15 @@ final class WordPressEnvironment implements Environment
 
     public function xmlRpcState(): XmlRpcState
     {
-        // A method standing in for the real list: whatever empties the filter closes them all
-        $methods = apply_filters('xmlrpc_methods', ['pingback.ping' => 'this:pingback_ping']);
+        // A few methods stand in for the real list, one of each family the server answers: whatever empties the filter
+        // closes them all. A single one would not do: outside production WordPress 7.1 and later take `pingback.ping`
+        // out, and some plugins take out the pingbacks alone, while the other methods still answer
+        $methods = apply_filters('xmlrpc_methods', [
+            'wp.getUsersBlogs' => 'this:wp_getUsersBlogs',
+            'system.listMethods' => 'this:listMethods',
+            'demo.sayHello' => 'this:sayHello',
+            'pingback.ping' => 'this:pingback_ping',
+        ]);
 
         return match (true) {
             $methods === [] => XmlRpcState::Closed,

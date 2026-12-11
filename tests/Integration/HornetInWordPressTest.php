@@ -82,6 +82,22 @@ it('reads what XML-RPC answers, whoever changed it: open, logins refused, or clo
     remove_all_filters('xmlrpc_methods');
 });
 
+it('does not call XML-RPC closed on a site out of production, where WordPress takes the pingbacks out', function (): void {
+    if (! function_exists('wp_maybe_disable_xmlrpc_pingback_for_environment')) {
+        $this->markTestSkipped('WordPress 7.1 and later take the pingbacks out of XML-RPC outside production.');
+    }
+
+    // The afterEach of the tests before took the guard of WordPress out with the rest: put it back as WordPress hooks it
+    add_filter('xmlrpc_methods', 'wp_maybe_disable_xmlrpc_pingback_for_environment');
+    add_filter('wp_should_disable_pings_for_environment', '__return_true');
+
+    try {
+        expect((new WordPressEnvironment)->xmlRpcState())->toBe(XmlRpcState::Open);
+    } finally {
+        remove_all_filters('wp_should_disable_pings_for_environment');
+    }
+});
+
 it('reads whether the editor is refused, whoever refused it', function (): void {
     $environment = new WordPressEnvironment;
 

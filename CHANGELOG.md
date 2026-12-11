@@ -13,6 +13,10 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 - The `login-protection` check no longer says that pollora/portcullis stops account enumeration when its protection of the accounts is off.
 
+### Fixed
+
+- The `xmlrpc` check no longer says XML-RPC is closed on a site out of production. WordPress 7.1 and later take `pingback.ping` out of XML-RPC there, and Hornet asked about that one method only, so it read the server as closed while the other methods still answered. Hornet now asks about a method of each family, and reads XML-RPC as closed only when none is left. The same mistake came from a plugin that takes out the pingbacks alone.
+
 ## 0.14.1 - 2026-12-10
 
 ### Fixed
