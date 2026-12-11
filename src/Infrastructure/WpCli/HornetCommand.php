@@ -22,6 +22,12 @@ final readonly class HornetCommand
     private const array FORMATS = ['table', 'json', 'csv', 'yaml'];
 
     /**
+     * The checks whose details, when they pass, are a note for the owner (a setting that does nothing because another package does
+     * the work) rather than the evidence of the pass (the mode of wp-config.php), which `--all` is for.
+     */
+    private const array NOTED_WHEN_PASSING = ['user-enumeration'];
+
+    /**
      * @param  Closure(): Report  $report  built when a command runs: wp-config.php has been read by then
      */
     public function __construct(
@@ -136,9 +142,8 @@ final readonly class HornetCommand
             return;
         }
 
-        // A check that passes with a note: a setting that does nothing, because another package does the work
         foreach ($report->findings as $finding) {
-            if ($finding->outcome === Outcome::Pass) {
+            if ($finding->outcome === Outcome::Pass && in_array($finding->checkId, self::NOTED_WHEN_PASSING, true)) {
                 foreach ($finding->details as $detail) {
                     $this->output->line(sprintf('  %s: %s', $finding->checkId, $detail));
                 }

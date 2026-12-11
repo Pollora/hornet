@@ -108,3 +108,11 @@ it('notes under the table a setting that another package makes moot', function (
 
     expect(in_array($note, $output->lines, true))->toBe($portcullis);
 })->with(['Portcullis hides the users' => [true], 'Portcullis absent' => [false]]);
+
+it('keeps the evidence of a passing check out of the notes', function (): void {
+    $output = new RecordingOutput;
+    // wp-config.php passes with its mode as a detail: that is for --all, not a note
+    commandFor(new FakeEnvironment(constants: FakeEnvironment::salts()), $output)->status();
+
+    expect(array_filter($output->lines, static fn (string $line): bool => str_starts_with($line, '  config-permissions:')))->toBe([]);
+});
