@@ -1042,9 +1042,6 @@ msgstr "REST API 向访问者列出了站点用户。"
 msgid "/wp/v2/users answers an anonymous request"
 msgstr "/wp/v2/users 会响应匿名请求"
 
-#: src/Domain/Audit/Checks/UserEnumerationCheck.php:32
-msgid "Turn on Hornet's `hardening.user_enumeration`, or use pollora/headless."
-msgstr "请开启 Hornet 的 `hardening.user_enumeration`,或使用 pollora/headless。"
 
 #: src/Domain/Audit/Checks/UserEnumerationCheck.php:33
 msgid "The REST API does not list users to visitors."
@@ -2301,3 +2298,18 @@ msgstr "请让他们在个人资料中设置，或在设置 › 安全登录中�
 
 msgid "Your role must set up two-factor authentication."
 msgstr "您的角色必须设置双重验证。"
+
+msgid "pollora/portcullis is installed: it guards the login and locks out brute force."
+msgstr "已安装 pollora/portcullis：它保护登录并阻止暴力破解。"
+
+msgid "pollora/portcullis hides the users from visitors: the REST user routes, the users sitemap, the author of oEmbed and the archives of authors without posts."
+msgstr "pollora/portcullis 向访客隐藏用户：用户的 REST 路由、用户站点地图、oEmbed 作者以及没有文章的作者归档。"
+
+msgid "`hardening.user_enumeration` is ignored: pollora/portcullis takes care of it."
+msgstr "`hardening.user_enumeration` 被忽略：由 pollora/portcullis 负责。"
+
+msgid "Use pollora/portcullis (it hides the users by default), turn on Hornet's `hardening.user_enumeration`, or use pollora/headless."
+msgstr "使用 pollora/portcullis（默认隐藏用户），开启 Hornet 的 `hardening.user_enumeration`，或使用 pollora/headless。"
+
+msgid "ignored: pollora/portcullis takes care of it"
+msgstr "已忽略：由 pollora/portcullis 负责"

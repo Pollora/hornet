@@ -83,3 +83,13 @@ it('says in words how often the scan runs, and nothing more when it is not sched
     ['twicedaily', true, 'twice a day'],
     ['daily', true, 'once a day'],
 ]);
+
+it('says that user_enumeration is ignored while pollora/portcullis hides the users', function (bool $on, bool $portcullis, string $detail): void {
+    $rows = array_column(SettingsView::build(Settings::fromArray(['hardening' => ['user_enumeration' => $on]]), null, $portcullis), 'detail', 'key');
+
+    expect($rows['hardening.user_enumeration'])->toBe($detail);
+})->with([
+    'on, beside Portcullis' => [true, true, 'ignored: pollora/portcullis takes care of it'],
+    'on, alone' => [true, false, ''],
+    'off, beside Portcullis' => [false, true, ''],
+]);

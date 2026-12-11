@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Brain\Monkey\Functions;
+use Pollora\Hornet\Domain\Audit\Component;
 use Pollora\Hornet\Infrastructure\Config\Settings;
 use Pollora\Hornet\Infrastructure\WordPress\Abilities\AbilitiesModule;
 use Pollora\Hornet\Infrastructure\WordPress\Admin\AdminPageModule;
@@ -131,3 +132,10 @@ it('registers the journal hooks on boot', function (): void {
 
     expect(array_column($hooks->registered, 'hook'))->toContain('wp_login', 'wp_privacy_personal_data_erasers', 'rest_api_init');
 });
+
+it('leaves the users to pollora/portcullis when the site says it hides them', function (bool $portcullis): void {
+    $modules = Bootstrap::modules(Settings::fromArray(['hardening' => ['user_enumeration' => true]]), new FakeEnvironment(active: $portcullis ? [Component::PortcullisAccounts] : []));
+    $hardening = array_values(array_filter($modules, static fn (object $module): bool => $module instanceof HardeningModule))[0];
+
+    expect($hardening->hidesAccounts())->toBe(! $portcullis);
+})->with(['Portcullis hides the users' => [true], 'Portcullis absent' => [false]]);

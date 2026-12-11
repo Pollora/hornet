@@ -24,9 +24,10 @@ use Pollora\Hornet\Infrastructure\Config\Settings;
 final class SettingsView
 {
     /**
+     * @param  bool  $accountsHiddenByPortcullis  whether pollora/portcullis hides the users, which makes `hardening.user_enumeration` moot
      * @return list<array{group: string, key: string, label: string, on: bool, detail: string}>
      */
-    public static function build(Settings $settings, ?Translator $translator = null): array
+    public static function build(Settings $settings, ?Translator $translator = null, bool $accountsHiddenByPortcullis = false): array
     {
         $rows = [];
         $add = static function (string $group, string $key, string $label, bool $on, string|Message $detail = '') use (&$rows, $translator): void {
@@ -34,7 +35,7 @@ final class SettingsView
         };
 
         $add(Message::mark('Hardening'), 'hardening.xmlrpc', Message::mark('Close XML-RPC'), $settings->hardening->xmlRpc);
-        $add(Message::mark('Hardening'), 'hardening.user_enumeration', Message::mark('Hide the list of users from visitors'), $settings->hardening->userEnumeration);
+        $add(Message::mark('Hardening'), 'hardening.user_enumeration', Message::mark('Hide the list of users from visitors'), $settings->hardening->userEnumeration, $settings->hardening->userEnumeration && $accountsHiddenByPortcullis ? Message::of('ignored: pollora/portcullis takes care of it') : '');
         $add(Message::mark('Hardening'), 'hardening.hide_version', Message::mark('Hide the WordPress version'), $settings->hardening->hideVersion);
         $add(Message::mark('Hardening'), 'hardening.file_editor', Message::mark('Refuse the file editor'), $settings->hardening->fileEditor);
         $add(Message::mark('Hardening'), 'hardening.restrict_rest_api', Message::mark('Close the REST API to visitors'), $settings->hardening->restrictRestApi, $settings->hardening->restrictRestApi ? implode(', ', $settings->hardening->restApiAllow) : '');

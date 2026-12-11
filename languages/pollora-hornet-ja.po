@@ -1042,9 +1042,6 @@ msgstr "REST API がサイトのユーザー一覧を訪問者に公開してい
 msgid "/wp/v2/users answers an anonymous request"
 msgstr "/wp/v2/users が匿名リクエストに応答します"
 
-#: src/Domain/Audit/Checks/UserEnumerationCheck.php:32
-msgid "Turn on Hornet's `hardening.user_enumeration`, or use pollora/headless."
-msgstr "Hornet の `hardening.user_enumeration` を有効にするか、pollora/headless を使用してください。"
 
 #: src/Domain/Audit/Checks/UserEnumerationCheck.php:33
 msgid "The REST API does not list users to visitors."
@@ -2301,3 +2298,18 @@ msgstr "プロフィールから設定するよう依頼するか、設定 › �
 
 msgid "Your role must set up two-factor authentication."
 msgstr "あなたの権限グループは二要素認証の設定が必要です。"
+
+msgid "pollora/portcullis is installed: it guards the login and locks out brute force."
+msgstr "pollora/portcullis がインストールされています：ログインを保護し、ブルートフォースを締め出します。"
+
+msgid "pollora/portcullis hides the users from visitors: the REST user routes, the users sitemap, the author of oEmbed and the archives of authors without posts."
+msgstr "pollora/portcullis は訪問者からユーザーを隠します：ユーザーの REST ルート、ユーザーのサイトマップ、oEmbed の作成者、投稿のない作成者のアーカイブ。"
+
+msgid "`hardening.user_enumeration` is ignored: pollora/portcullis takes care of it."
+msgstr "`hardening.user_enumeration` は無視されます：pollora/portcullis が対応します。"
+
+msgid "Use pollora/portcullis (it hides the users by default), turn on Hornet's `hardening.user_enumeration`, or use pollora/headless."
+msgstr "pollora/portcullis を使う（既定でユーザーを隠します）、Hornet の `hardening.user_enumeration` を有効にする、または pollora/headless を使ってください。"
+
+msgid "ignored: pollora/portcullis takes care of it"
+msgstr "無視：pollora/portcullis が対応します"

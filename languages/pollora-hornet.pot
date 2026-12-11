@@ -26,11 +26,11 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: admin/src/App.js:99 src/Infrastructure/WordPress/Admin/SettingsView.php:67 src/Infrastructure/WordPress/Admin/SettingsView.php:69
+#: admin/src/App.js:99 src/Infrastructure/WordPress/Admin/SettingsView.php:68 src/Infrastructure/WordPress/Admin/SettingsView.php:70
 msgid "Notifications"
 msgstr ""
 
-#: admin/src/App.js:100 src/Infrastructure/WordPress/Admin/SettingsView.php:64
+#: admin/src/App.js:100 src/Infrastructure/WordPress/Admin/SettingsView.php:65
 msgid "Journal"
 msgstr ""
 
@@ -281,7 +281,7 @@ msgstr ""
 msgid "Send a test"
 msgstr ""
 
-#: admin/src/Overview.js:20 src/Infrastructure/WordPress/SiteHealthInfo.php:52
+#: admin/src/Overview.js:20 src/Infrastructure/WordPress/SiteHealthInfo.php:53
 msgid "Security score"
 msgstr ""
 
@@ -497,7 +497,7 @@ msgstr ""
 msgid "Logins"
 msgstr ""
 
-#: admin/src/util.js:98 src/Infrastructure/WordPress/Admin/SettingsView.php:53 src/Infrastructure/WordPress/Admin/SettingsView.php:54 src/Infrastructure/WordPress/Admin/SettingsView.php:55 src/Infrastructure/WordPress/Admin/SettingsView.php:56
+#: admin/src/util.js:98 src/Infrastructure/WordPress/Admin/SettingsView.php:54 src/Infrastructure/WordPress/Admin/SettingsView.php:55 src/Infrastructure/WordPress/Admin/SettingsView.php:56 src/Infrastructure/WordPress/Admin/SettingsView.php:57
 msgid "Accounts"
 msgstr ""
 
@@ -545,7 +545,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: admin/src/util.js:119 src/Infrastructure/WordPress/SiteHealthInfo.php:49
+#: admin/src/util.js:119 src/Infrastructure/WordPress/SiteHealthInfo.php:50
 msgid "Version"
 msgstr ""
 
@@ -670,43 +670,43 @@ msgstr ""
 msgid "The check could not run: %s"
 msgstr ""
 
-#: src/Application/DefaultChecks.php:84
+#: src/Application/DefaultChecks.php:85
 msgid "WordPress core files"
 msgstr ""
 
-#: src/Application/DefaultChecks.php:85
+#: src/Application/DefaultChecks.php:86
 msgid "Plugin files"
 msgstr ""
 
-#: src/Application/DefaultChecks.php:86
+#: src/Application/DefaultChecks.php:87
 msgid "Closed or abandoned plugins"
 msgstr ""
 
-#: src/Application/DefaultChecks.php:87
+#: src/Application/DefaultChecks.php:88
 msgid "Theme files"
 msgstr ""
 
-#: src/Application/DefaultChecks.php:88
+#: src/Application/DefaultChecks.php:89
 msgid "Suspicious files"
 msgstr ""
 
-#: src/Application/DefaultChecks.php:89
+#: src/Application/DefaultChecks.php:90
 msgid "Scripts in the database"
 msgstr ""
 
-#: src/Application/DefaultChecks.php:90
+#: src/Application/DefaultChecks.php:91
 msgid "Files given away by the site"
 msgstr ""
 
-#: src/Application/DefaultChecks.php:91
+#: src/Application/DefaultChecks.php:92
 msgid "Security headers"
 msgstr ""
 
-#: src/Application/DefaultChecks.php:93
+#: src/Application/DefaultChecks.php:94
 msgid "Known vulnerabilities"
 msgstr ""
 
-#: src/Application/DefaultChecks.php:94
+#: src/Application/DefaultChecks.php:95
 msgid "Known vulnerabilities in Composer packages"
 msgstr ""
 
@@ -896,7 +896,7 @@ msgstr ""
 msgid "Not part of WordPress"
 msgstr ""
 
-#: src/Application/Scan/CoreIntegrityTask.php:89 src/Infrastructure/WordPress/SiteHealthInfo.php:94 src/Infrastructure/WordPress/SiteHealthInfo.php:108
+#: src/Application/Scan/CoreIntegrityTask.php:89 src/Infrastructure/WordPress/SiteHealthInfo.php:95 src/Infrastructure/WordPress/SiteHealthInfo.php:109
 msgid "Could not be read"
 msgstr ""
 
@@ -1528,47 +1528,51 @@ msgstr ""
 msgid "Login protection"
 msgstr ""
 
-#: src/Domain/Audit/Checks/LoginProtectionCheck.php:35
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:36
 msgid "pollora/portcullis is installed: it guards the login, locks out brute force and stops account enumeration."
 msgstr ""
 
-#: src/Domain/Audit/Checks/LoginProtectionCheck.php:40
-msgid "The login throttle is on but cannot tell visitors apart: every request seems to come from one private address, the proxy or load balancer in front of the site, so it refuses to lock anybody."
-msgstr ""
-
-#: src/Domain/Audit/Checks/LoginProtectionCheck.php:40
-msgid "Locking that address would lock every visitor out at once."
-msgstr ""
-
-#: src/Domain/Audit/Checks/LoginProtectionCheck.php:40
-msgid "List the proxy in `network.trusted_proxies` (and set `network.forwarded_header` if it is not X-Forwarded-For)."
-msgstr ""
-
-#: src/Domain/Audit/Checks/LoginProtectionCheck.php:41
-msgid "The login throttle sees a forwarding header from an address that is not a trusted proxy. If the site is behind a CDN or a proxy, visitors share its address and can lock each other out."
-msgstr ""
-
-#: src/Domain/Audit/Checks/LoginProtectionCheck.php:41
-msgid "Requests are counted under the address that opened the connection, which a header cannot change."
-msgstr ""
-
-#: src/Domain/Audit/Checks/LoginProtectionCheck.php:41
-msgid "List the CDN or proxy in `network.trusted_proxies`."
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:37
+msgid "pollora/portcullis is installed: it guards the login and locks out brute force."
 msgstr ""
 
 #: src/Domain/Audit/Checks/LoginProtectionCheck.php:42
+msgid "The login throttle is on but cannot tell visitors apart: every request seems to come from one private address, the proxy or load balancer in front of the site, so it refuses to lock anybody."
+msgstr ""
+
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:42
+msgid "Locking that address would lock every visitor out at once."
+msgstr ""
+
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:42
+msgid "List the proxy in `network.trusted_proxies` (and set `network.forwarded_header` if it is not X-Forwarded-For)."
+msgstr ""
+
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:43
+msgid "The login throttle sees a forwarding header from an address that is not a trusted proxy. If the site is behind a CDN or a proxy, visitors share its address and can lock each other out."
+msgstr ""
+
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:43
+msgid "Requests are counted under the address that opened the connection, which a header cannot change."
+msgstr ""
+
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:43
+msgid "List the CDN or proxy in `network.trusted_proxies`."
+msgstr ""
+
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:44
 msgid "Hornet's login throttle is on: an address that fails too often is locked out for a while."
 msgstr ""
 
-#: src/Domain/Audit/Checks/LoginProtectionCheck.php:46
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:48
 msgid "No login protection from Pollora was found."
 msgstr ""
 
-#: src/Domain/Audit/Checks/LoginProtectionCheck.php:46
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:48
 msgid "Another plugin or the server may protect the login: Hornet only knows pollora/portcullis and its own throttle."
 msgstr ""
 
-#: src/Domain/Audit/Checks/LoginProtectionCheck.php:46
+#: src/Domain/Audit/Checks/LoginProtectionCheck.php:48
 msgid "composer require pollora/portcullis, or turn on Hornet's `login.throttle`."
 msgstr ""
 
@@ -1836,27 +1840,35 @@ msgstr ""
 msgid "Update from the dashboard, or with Composer (composer update wpackagist-plugin/<slug>), after reading what changed."
 msgstr ""
 
-#: src/Domain/Audit/Checks/UserEnumerationCheck.php:27
+#: src/Domain/Audit/Checks/UserEnumerationCheck.php:36
 msgid "User list in the REST API"
 msgstr ""
 
-#: src/Domain/Audit/Checks/UserEnumerationCheck.php:33
+#: src/Domain/Audit/Checks/UserEnumerationCheck.php:44
+msgid "pollora/portcullis hides the users from visitors: the REST user routes, the users sitemap, the author of oEmbed and the archives of authors without posts."
+msgstr ""
+
+#: src/Domain/Audit/Checks/UserEnumerationCheck.php:45
+msgid "`hardening.user_enumeration` is ignored: pollora/portcullis takes care of it."
+msgstr ""
+
+#: src/Domain/Audit/Checks/UserEnumerationCheck.php:50
 msgid "Whether the REST API lists users to visitors could not be found out from here."
 msgstr ""
 
-#: src/Domain/Audit/Checks/UserEnumerationCheck.php:34
+#: src/Domain/Audit/Checks/UserEnumerationCheck.php:51
 msgid "The REST API lists the users of the site to visitors."
 msgstr ""
 
-#: src/Domain/Audit/Checks/UserEnumerationCheck.php:34
+#: src/Domain/Audit/Checks/UserEnumerationCheck.php:51
 msgid "/wp/v2/users answers an anonymous request"
 msgstr ""
 
-#: src/Domain/Audit/Checks/UserEnumerationCheck.php:34
-msgid "Turn on Hornet's `hardening.user_enumeration`, or use pollora/headless."
+#: src/Domain/Audit/Checks/UserEnumerationCheck.php:51
+msgid "Use pollora/portcullis (it hides the users by default), turn on Hornet's `hardening.user_enumeration`, or use pollora/headless."
 msgstr ""
 
-#: src/Domain/Audit/Checks/UserEnumerationCheck.php:35
+#: src/Domain/Audit/Checks/UserEnumerationCheck.php:52
 msgid "The REST API does not list users to visitors."
 msgstr ""
 
@@ -2128,7 +2140,7 @@ msgstr ""
 msgid "The constant \"%s\" that holds \"%s\" is not set."
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/AdminBackend.php:211
+#: src/Infrastructure/WordPress/Admin/AdminBackend.php:212
 msgid "A scan is already in progress."
 msgstr ""
 
@@ -2152,179 +2164,183 @@ msgstr ""
 msgid "There is no such channel."
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:36 src/Infrastructure/WordPress/Admin/SettingsView.php:37 src/Infrastructure/WordPress/Admin/SettingsView.php:38 src/Infrastructure/WordPress/Admin/SettingsView.php:39 src/Infrastructure/WordPress/Admin/SettingsView.php:40
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:37 src/Infrastructure/WordPress/Admin/SettingsView.php:38 src/Infrastructure/WordPress/Admin/SettingsView.php:39 src/Infrastructure/WordPress/Admin/SettingsView.php:40 src/Infrastructure/WordPress/Admin/SettingsView.php:41
 msgid "Hardening"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:36
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:37
 msgid "Close XML-RPC"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:37
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:38
 msgid "Hide the list of users from visitors"
 msgstr ""
 
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:38
-msgid "Hide the WordPress version"
+msgid "ignored: pollora/portcullis takes care of it"
 msgstr ""
 
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:39
-msgid "Refuse the file editor"
+msgid "Hide the WordPress version"
 msgstr ""
 
 #: src/Infrastructure/WordPress/Admin/SettingsView.php:40
+msgid "Refuse the file editor"
+msgstr ""
+
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:41
 msgid "Close the REST API to visitors"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:43 src/Infrastructure/WordPress/Admin/SettingsView.php:44 src/Infrastructure/WordPress/Admin/SettingsView.php:45 src/Infrastructure/WordPress/Admin/SettingsView.php:46 src/Infrastructure/WordPress/Admin/SettingsView.php:47 src/Infrastructure/WordPress/Admin/SettingsView.php:51
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:44 src/Infrastructure/WordPress/Admin/SettingsView.php:45 src/Infrastructure/WordPress/Admin/SettingsView.php:46 src/Infrastructure/WordPress/Admin/SettingsView.php:47 src/Infrastructure/WordPress/Admin/SettingsView.php:48 src/Infrastructure/WordPress/Admin/SettingsView.php:52
 msgid "Headers"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:47
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:48
 msgid "enforced"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:47
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:48
 msgid "report only"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:51
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:52
 msgid "Collect Content-Security-Policy reports"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:51 src/Infrastructure/WordPress/Admin/SettingsView.php:64
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:52 src/Infrastructure/WordPress/Admin/SettingsView.php:65
 msgid "kept %d day"
 msgid_plural "kept %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:53
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:54
 msgid "Login throttle"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:53
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:54
 msgid "%1$d failures in %2$d seconds"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:54
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:55
 msgid "Refuse a password found in a breach"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:55
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:56
 msgid "Shorter login sessions"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:56
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:57
 msgid "Two-factor required"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:58 src/Infrastructure/WordPress/Admin/SettingsView.php:59 src/Infrastructure/WordPress/Admin/SettingsView.php:60 src/Infrastructure/WordPress/Admin/SettingsView.php:61 src/Infrastructure/WordPress/Admin/SettingsView.php:62
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:59 src/Infrastructure/WordPress/Admin/SettingsView.php:60 src/Infrastructure/WordPress/Admin/SettingsView.php:61 src/Infrastructure/WordPress/Admin/SettingsView.php:62 src/Infrastructure/WordPress/Admin/SettingsView.php:63
 msgid "Scanner"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:58
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:59
 msgid "Scheduled scan"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:59
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:60
 msgid "Ask the site what it gives away"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:60
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:61
 msgid "Try to run PHP in the uploads"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:61
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:62
 msgid "Look up known vulnerabilities"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:61
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:62
 msgid "name and version of each plugin and theme go to www.wpvulnerability.net"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:62
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:63
 msgid "Look up Composer packages"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:62
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:63
 msgid "name and version of each Packagist package of the project go to api.osv.dev"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:64
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:65
 msgid "Security journal"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:65 src/Infrastructure/WordPress/Admin/SettingsView.php:66
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:66 src/Infrastructure/WordPress/Admin/SettingsView.php:67
 msgid "Agents"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:65
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:66
 msgid "Abilities for AI agents (read)"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:66
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:67
 msgid "Abilities for AI agents (start a scan, set aside)"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:66
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:67
 msgid "at most 20 changes an hour per person"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:67 src/Infrastructure/WordPress/UnavailableChannelsModule.php:41
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:68 src/Infrastructure/WordPress/UnavailableChannelsModule.php:41
 msgid "Notification channels"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:69
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:70
 msgid "Periodic summary"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:69 src/Infrastructure/WordPress/Admin/SettingsView.php:101
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:70 src/Infrastructure/WordPress/Admin/SettingsView.php:102
 msgid "%d channel"
 msgid_plural "%d channels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:70 src/Infrastructure/WordPress/Admin/SettingsView.php:71 src/Infrastructure/WordPress/Admin/SettingsView.php:72
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:71 src/Infrastructure/WordPress/Admin/SettingsView.php:72 src/Infrastructure/WordPress/Admin/SettingsView.php:73
 msgid "Audit"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:70
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:71
 msgid "Site Health tests"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:71
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:72
 msgid "Checks turned off"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:72
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:73
 msgid "Findings set aside"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:83
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:84
 msgid "every hour"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:84
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:85
 msgid "twice a day"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:85
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:86
 msgid "once a day"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:103
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:104
 msgid "audit every hour"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:104
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:105
 msgid "audit twice a day"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:105
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:106
 msgid "audit once a day"
 msgstr ""
 
-#: src/Infrastructure/WordPress/Admin/SettingsView.php:106
+#: src/Infrastructure/WordPress/Admin/SettingsView.php:107
 msgid "no scheduled audit"
 msgstr ""
 
@@ -2344,27 +2360,27 @@ msgstr ""
 msgid "The REST API of this site is closed to visitors who are not logged in."
 msgstr ""
 
-#: src/Infrastructure/WordPress/SiteHealthInfo.php:50
+#: src/Infrastructure/WordPress/SiteHealthInfo.php:51
 msgid "Turned on"
 msgstr ""
 
-#: src/Infrastructure/WordPress/SiteHealthInfo.php:51
+#: src/Infrastructure/WordPress/SiteHealthInfo.php:52
 msgid "Last scan"
 msgstr ""
 
-#: src/Infrastructure/WordPress/SiteHealthInfo.php:86
+#: src/Infrastructure/WordPress/SiteHealthInfo.php:87
 msgid "Nothing"
 msgstr ""
 
-#: src/Infrastructure/WordPress/SiteHealthInfo.php:97
+#: src/Infrastructure/WordPress/SiteHealthInfo.php:98
 msgid "Never"
 msgstr ""
 
-#: src/Infrastructure/WordPress/SiteHealthInfo.php:111
+#: src/Infrastructure/WordPress/SiteHealthInfo.php:112
 msgid "%1$d out of 100, grade %2$s"
 msgstr ""
 
-#: src/Infrastructure/WordPress/SiteHealthInfo.php:114
+#: src/Infrastructure/WordPress/SiteHealthInfo.php:115
 msgid "part of the audit could not be verified"
 msgstr ""
 

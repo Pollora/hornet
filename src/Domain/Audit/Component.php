@@ -25,4 +25,7 @@ enum Component: string
 
     /** The second factor of pollora/portcullis, turned on. */
     case PortcullisTwoFactor = 'portcullis-two-factor';
+
+    /** The account enumeration protection of pollora/portcullis, turned on: it hides the users from visitors. */
+    case PortcullisAccounts = 'portcullis-accounts';
 }

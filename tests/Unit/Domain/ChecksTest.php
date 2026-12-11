@@ -210,6 +210,25 @@ describe('accounts and login', function (): void {
             ->and(verdict(new UserEnumerationCheck, new FakeEnvironment(usersListed: null))[0])->toBe(Outcome::Unknown);
     });
 
+    it('leaves the users to pollora/portcullis when it hides them, and says when Hornet\'s setting is moot', function (): void {
+        $portcullis = new FakeEnvironment(active: [Component::PortcullisAccounts], usersListed: true);
+        $quiet = (new UserEnumerationCheck)->run($portcullis);
+        $moot = (new UserEnumerationCheck(true))->run($portcullis);
+
+        expect($quiet->outcome)->toBe(Outcome::Pass)
+            ->and($quiet->summary)->toStartWith('pollora/portcullis hides the users')
+            ->and($quiet->details)->toBe([])
+            ->and($moot->outcome)->toBe(Outcome::Pass)
+            ->and($moot->details)->toBe(['`hardening.user_enumeration` is ignored: pollora/portcullis takes care of it.'])
+            ->and(verdict(new UserEnumerationCheck(true), new FakeEnvironment(active: [Component::Portcullis], usersListed: true)))->toBe([Outcome::Fail, Severity::Medium])
+            ->and((new UserEnumerationCheck)->run(new FakeEnvironment(usersListed: true))->fix)->toStartWith('Use pollora/portcullis');
+    });
+
+    it('says what Portcullis guards at the login, account enumeration only while it hides the users', function (): void {
+        expect((new LoginProtectionCheck)->run(new FakeEnvironment(active: [Component::Portcullis, Component::PortcullisAccounts]))->summary)->toContain('stops account enumeration')
+            ->and((new LoginProtectionCheck)->run(new FakeEnvironment(active: [Component::Portcullis]))->summary)->toBe('pollora/portcullis is installed: it guards the login and locks out brute force.');
+    });
+
     it('recognises pollora/portcullis and does not do its work again', function (): void {
         expect(verdict(new LoginProtectionCheck, new FakeEnvironment(active: [Component::Portcullis]))[0])->toBe(Outcome::Pass);
         expect(verdict(new LoginProtectionCheck, new FakeEnvironment))->toBe([Outcome::Fail, Severity::Low]);

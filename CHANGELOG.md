@@ -6,7 +6,12 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 ### Added
 
+- `hardening.user_enumeration` steps aside when pollora/portcullis (2.5 and later) hides the accounts, which it does by default and in more places. The `user-enumeration` check then passes and says so; when the key is on as well, Site Health, its Info tab and `wp hornet status` say that it is ignored. With `PORTCULLIS_HIDE_ACCOUNTS=false`, `PORTCULLIS_ENABLED=false` or an older Portcullis, Hornet's filters work as before.
 - The journal names a sign-in confirmed with a passkey of Portcullis (2.5 and later), and a passkey added to an account, `passkey` instead of `other`.
+
+### Changed
+
+- The `login-protection` check no longer says that pollora/portcullis stops account enumeration when its protection of the accounts is off.
 
 ## 0.14.1 - 2026-12-10
 

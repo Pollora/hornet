@@ -11,6 +11,7 @@ use Pollora\Hornet\Application\Journal\JournalRecorder;
 use Pollora\Hornet\Application\Notification\ChannelStatus;
 use Pollora\Hornet\Application\Scan\ScanJob;
 use Pollora\Hornet\Domain\Audit\Check;
+use Pollora\Hornet\Domain\Audit\Component;
 use Pollora\Hornet\Domain\Audit\Environment;
 use Pollora\Hornet\Domain\Audit\Finding;
 use Pollora\Hornet\Domain\Audit\SetAside;
@@ -78,7 +79,7 @@ final readonly class AdminBackend
         return [
             ...$view,
             'scan' => [...$view['scan'], ...$this->cron()],
-            'settings' => SettingsView::build($this->settings, WpTranslator::forPackage()),
+            'settings' => SettingsView::build($this->settings, WpTranslator::forPackage(), $this->environment->isActive(Component::PortcullisAccounts)),
             // By name and kind only: where a channel goes is a secret
             'channels' => array_map(static fn (ChannelSpec $channel): array => ['name' => $channel->name, 'type' => $channel->type->value, 'min_severity' => $channel->minSeverity->value], $this->settings->notifications->channels),
             'network' => is_multisite(),

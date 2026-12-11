@@ -28,7 +28,7 @@ final class AuditorFactory
      */
     public static function checks(Settings $settings): array
     {
-        return DefaultChecks::all($settings->vulnerabilities->enabled, HostApplication::laravel(), $settings->vulnerabilities->auditsPackages());
+        return DefaultChecks::all($settings->vulnerabilities->enabled, HostApplication::laravel(), $settings->vulnerabilities->auditsPackages(), $settings->hardening->userEnumeration);
     }
 
     public static function forWordPress(Settings $settings): Auditor

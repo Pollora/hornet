@@ -12,6 +12,7 @@ use Pollora\Hornet\Tests\Fixtures\FakeTheme;
 use Pollora\Hornet\Tests\Fixtures\FakeWpError;
 use Pollora\Hornet\Tests\Fixtures\FakeWpUser;
 use Pollora\Hornet\Tests\Fixtures\SentHeaders;
+use Pollora\Portcullis\AccountEnumeration;
 use Pollora\Portcullis\TwoFactor;
 
 // The part of pollora/framework's doctor that the bridge implements: the package does not require the framework
@@ -73,6 +74,7 @@ pest()->beforeEach(function (): void {
     FakeTheme::$coreDefault = null;
     Two_Factor_Core::$enabled = [];
     TwoFactor::reset();
+    AccountEnumeration::$protected = false;
     unset($GLOBALS['wpdb']);
 
     expect($expectations)->toBeGreaterThanOrEqual(0);

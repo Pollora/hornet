@@ -1042,9 +1042,6 @@ msgstr "REST API가 방문자에게 사이트의 사용자 목록을 보여줍�
 msgid "/wp/v2/users answers an anonymous request"
 msgstr "/wp/v2/users가 익명 요청에 응답합니다"
 
-#: src/Domain/Audit/Checks/UserEnumerationCheck.php:32
-msgid "Turn on Hornet's `hardening.user_enumeration`, or use pollora/headless."
-msgstr "Hornet의 `hardening.user_enumeration`을 켜거나 pollora/headless를 사용하세요."
 
 #: src/Domain/Audit/Checks/UserEnumerationCheck.php:33
 msgid "The REST API does not list users to visitors."
@@ -2301,3 +2298,18 @@ msgstr "프로필에서 설정하도록 요청하거나 설정 › 보안 로그
 
 msgid "Your role must set up two-factor authentication."
 msgstr "회원님의 역할은 2단계 인증을 설정해야 합니다."
+
+msgid "pollora/portcullis is installed: it guards the login and locks out brute force."
+msgstr "pollora/portcullis가 설치되어 있습니다: 로그인을 보호하고 무차별 대입 공격을 차단합니다."
+
+msgid "pollora/portcullis hides the users from visitors: the REST user routes, the users sitemap, the author of oEmbed and the archives of authors without posts."
+msgstr "pollora/portcullis가 방문자에게 사용자를 숨깁니다: 사용자 REST 경로, 사용자 사이트맵, oEmbed 작성자, 글이 없는 작성자의 아카이브."
+
+msgid "`hardening.user_enumeration` is ignored: pollora/portcullis takes care of it."
+msgstr "`hardening.user_enumeration`은 무시됩니다: pollora/portcullis가 처리합니다."
+
+msgid "Use pollora/portcullis (it hides the users by default), turn on Hornet's `hardening.user_enumeration`, or use pollora/headless."
+msgstr "pollora/portcullis를 사용하거나(기본으로 사용자를 숨김), Hornet의 `hardening.user_enumeration`을 켜거나, pollora/headless를 사용하세요."
+
+msgid "ignored: pollora/portcullis takes care of it"
+msgstr "무시됨: pollora/portcullis가 처리합니다"

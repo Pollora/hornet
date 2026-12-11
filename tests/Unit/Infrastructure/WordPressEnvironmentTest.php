@@ -19,6 +19,7 @@ use Pollora\Hornet\Tests\Fixtures\FakeSite;
 use Pollora\Hornet\Tests\Fixtures\FakeTheme;
 use Pollora\Hornet\Tests\Fixtures\FakeWpdb;
 use Pollora\Hornet\Tests\Fixtures\FakeWpUser;
+use Pollora\Portcullis\AccountEnumeration;
 
 beforeEach(function (): void {
     $this->site = FakeSite::install();
@@ -173,6 +174,12 @@ it('counts Hornet\'s own throttle and the Two-Factor plugin as active', function
         ->and($off->isActive(Component::Portcullis))->toBeFalse()
         ->and($off->isActive(Component::Headless))->toBeFalse();
 });
+
+it('asks pollora/portcullis whether it hides the users', function (bool $hidden): void {
+    AccountEnumeration::$protected = $hidden;
+
+    expect((new WordPressEnvironment)->isActive(Component::PortcullisAccounts))->toBe($hidden);
+})->with(['hidden' => [true], 'listed' => [false]]);
 
 it('lists the accounts that have no second factor, among the roles that must have one', function (array $config, array $roles): void {
     $query = null;
