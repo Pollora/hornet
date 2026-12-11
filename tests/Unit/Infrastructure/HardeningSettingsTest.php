@@ -9,16 +9,25 @@ use Pollora\Hornet\Infrastructure\Config\HeaderSettings;
 use Pollora\Hornet\Infrastructure\Config\Settings;
 use Pollora\Hornet\Tests\Fixtures\ArraySecrets;
 
-it('changes nothing until it is asked to', function (): void {
+it('changes nothing until it is asked to, but hides the version', function (): void {
     $settings = Settings::fromArray([], new ArraySecrets);
 
-    expect($settings->hardening->isActive())->toBeFalse()->and($settings->headers->isActive())->toBeFalse();
+    expect($settings->hardening->hideVersion)->toBeTrue()->and($settings->hardening->isActive())->toBeTrue()
+        ->and([$settings->hardening->xmlRpc, $settings->hardening->userEnumeration, $settings->hardening->fileEditor, $settings->hardening->restrictRestApi])->toBe([false, false, false, false])
+        ->and($settings->headers->isActive())->toBeFalse();
+});
+
+it('shows the version when the owner turns hide_version off, and only then', function (): void {
+    expect(HardeningSettings::fromArray(['hide_version' => false])->hideVersion)->toBeFalse()
+        ->and(HardeningSettings::fromArray(['hide_version' => false])->isActive())->toBeFalse()
+        ->and(HardeningSettings::fromArray([])->hideVersion)->toBeTrue()
+        ->and(HardeningSettings::fromArray(['xmlrpc' => true])->hideVersion)->toBeTrue();
 });
 
 it('reads what to close', function (): void {
     $hardening = HardeningSettings::fromArray(['xmlrpc' => true, 'file_editor' => true]);
 
-    expect($hardening->xmlRpc)->toBeTrue()->and($hardening->fileEditor)->toBeTrue()->and($hardening->userEnumeration)->toBeFalse()->and($hardening->hideVersion)->toBeFalse()->and($hardening->isActive())->toBeTrue();
+    expect($hardening->xmlRpc)->toBeTrue()->and($hardening->fileEditor)->toBeTrue()->and($hardening->userEnumeration)->toBeFalse()->and($hardening->hideVersion)->toBeTrue()->and($hardening->isActive())->toBeTrue();
 });
 
 it('refuses a hardening setting it does not know or that is not a flag', function (): void {

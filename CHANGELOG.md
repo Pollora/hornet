@@ -11,6 +11,7 @@ All notable changes are listed here. The project follows [Semantic Versioning](h
 
 ### Changed
 
+- **`hardening.hide_version` is on by default.** Taking the generator tag out of the pages and the feeds breaks nothing, so Hornet now does it unless the configuration says `'hide_version' => false`. A site that says nothing of it, in `HORNET_CONFIG` or in the configuration of the application, loses the tag at the update. A configuration file of Pollora published before this version keeps the line `'hide_version' => false` of its time, so nothing changes there: set it to `true` or remove it to follow the new default. Every other hardening key stays off until it is turned on.
 - The `login-protection` check no longer says that pollora/portcullis stops account enumeration when its protection of the accounts is off.
 
 ### Fixed

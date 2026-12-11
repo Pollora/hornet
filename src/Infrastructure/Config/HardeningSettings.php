@@ -8,7 +8,8 @@ use Pollora\Hornet\Domain\Exceptions\InvalidSettingsException;
 use Pollora\Hornet\Domain\Http\RestAllowList;
 
 /**
- * The `hardening` settings: what Hornet closes on the site. Everything is off until it is asked for.
+ * The `hardening` settings: what Hornet closes on the site. Everything is off until it is asked for, except `hide_version`: taking
+ * the generator tag out breaks nothing, so it is on unless the owner turns it off.
  *
  * `isActive()` speaks of the pieces of HardeningModule only: the closed REST API is a module of its own.
  *
@@ -39,9 +40,12 @@ final readonly class HardeningSettings
         public array $restApiAllow = [],
     ) {}
 
-    public static function none(): self
+    /**
+     * The settings when the configuration says nothing of hardening: only the version is hidden.
+     */
+    public static function defaults(): self
     {
-        return new self(false, false, false, false);
+        return new self(false, false, true, false);
     }
 
     /**
@@ -79,7 +83,7 @@ final readonly class HardeningSettings
         return new self(
             ($value['xmlrpc'] ?? false) === true,
             ($value['user_enumeration'] ?? false) === true,
-            ($value['hide_version'] ?? false) === true,
+            ($value['hide_version'] ?? true) === true,
             ($value['file_editor'] ?? false) === true,
             ($value['restrict_rest_api'] ?? false) === true,
             self::prefixes($value['rest_api_allow'] ?? []),

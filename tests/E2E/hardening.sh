@@ -62,15 +62,20 @@ CRON_PORT=${CRON_PORT:-8084}
 (cd "$WP_DIR" && php -d opcache.enable=0 -d max_execution_time=20 -S "127.0.0.1:$CRON_PORT" -t "$WP_DIR" "$PKG/tests/E2E/router.php" >/tmp/e2e-cron.log 2>&1 &)
 for i in 1 2 3 4 5 6 7 8 9 10; do curl -s -o /dev/null "$BASE/" && curl -s -o /dev/null "http://127.0.0.1:$CRON_PORT/" && break; sleep 1; done
 
-# --- 1. nothing configured: nothing changes ----------------------------------------------------------------
-echo "1. Hornet installed, nothing turned on: the site is as WordPress made it"
+# --- 1. nothing configured: nothing changes but the version, hidden by default ------------------------------
+echo "1. Hornet installed, nothing turned on: the site is as WordPress made it, without the generator tag"
 check "the front sends no nosniff"                 sh -c "! curl -s -o /dev/null -D - '$BASE/' | grep -qi '^x-content-type-options:'"
 check "?author=1 still redirects to the author page" status_is 301 "$BASE/?author=1"
 check "the REST API still lists the users"          body_has '"slug":"admin"' "$BASE/wp-json/wp/v2/users"
 check "the pingback header is still there on a post"  header_present X-Pingback "$BASE/hello-world/"
-check "the generator tag is still there"            body_has 'name="generator"' "$BASE/"
+check "the generator tag is gone by default"        body_lacks 'name="generator"' "$BASE/"
+check "the feed no longer names the version"        body_lacks '?v=' "$BASE/feed/"
 check "the REST index does not announce Hornet"                  body_lacks 'hornet' "$BASE/wp-json/"
 check "XML-RPC still answers a pingback with a pingback error" sh -c "! curl -s -X POST -H 'Content-Type: text/xml' --data '$PINGBACK' '$BASE/xmlrpc.php' | grep -q -- '-32601'"
+
+configure "array('hardening' => array('hide_version' => false))"
+check "hide_version off brings the generator tag back" body_has 'name="generator"' "$BASE/"
+reset
 
 # --- 2. hardening ------------------------------------------------------------------------------------------
 echo "2. hardening on"

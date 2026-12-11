@@ -40,7 +40,7 @@ it('leaves what shows where the site is weak out of the copy', function (): void
 
 it('names what is turned on, never an address, a proxy or the URL of a channel', function (): void {
     $fields = hornetInfo([
-        'hardening' => ['xmlrpc' => true],
+        'hardening' => ['xmlrpc' => true, 'hide_version' => false],
         'network' => ['trusted_proxies' => ['10.1.2.3']],
         'login' => ['throttle' => true, 'allow_ips' => ['203.0.113.50']],
         'headers' => ['csp' => ['policy' => "default-src 'self'", 'report_uri' => 'https://reports.example.com/csp']],

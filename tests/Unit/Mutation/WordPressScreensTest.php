@@ -72,7 +72,7 @@ it('lists every setting that is on, with its group, its name and its detail', fu
 });
 
 it('says nothing more of a setting that is off', function (): void {
-    $rows = mutWpRows(['site_health' => false, 'scanner' => ['probes' => false]]);
+    $rows = mutWpRows(['site_health' => false, 'scanner' => ['probes' => false], 'hardening' => ['hide_version' => false]]);
 
     expect($rows)->toHaveCount(28)
         ->and(array_filter(array_column($rows, 3)))->toBe([])
@@ -160,7 +160,7 @@ function mutWpInformation(array $config, ?Closure $auditor = null): array
 }
 
 it('gives Site Health the section of Hornet, field by field', function (): void {
-    $section = mutWpInformation(['hardening' => ['restrict_rest_api' => true, 'rest_api_allow' => ['wp/v2/posts']], 'scanner' => ['probes' => false], 'site_health' => true]);
+    $section = mutWpInformation(['hardening' => ['restrict_rest_api' => true, 'rest_api_allow' => ['wp/v2/posts'], 'hide_version' => false], 'scanner' => ['probes' => false], 'site_health' => true]);
 
     expect($section['label'])->toBe('Hornet')
         ->and($section['fields']['version'])->toBe(['label' => 'Version', 'value' => (string) InstalledVersions::getPrettyVersion('pollora/hornet'), 'private' => false])
@@ -181,7 +181,7 @@ it('says that nothing is turned on, and that a score is only part of the picture
             throw new RuntimeException('cannot tell');
         }
     };
-    $fields = (new SiteHealthInfo(Settings::fromArray(['site_health' => false, 'scanner' => ['probes' => false]]), $provisional, $environment))->information([])['pollora-hornet']['fields'];
+    $fields = (new SiteHealthInfo(Settings::fromArray(['site_health' => false, 'scanner' => ['probes' => false], 'hardening' => ['hide_version' => false]]), $provisional, $environment))->information([])['pollora-hornet']['fields'];
 
     expect($fields['protections']['value'])->toBe('Nothing')
         ->and($fields['score']['value'])->toEndWith(' (part of the audit could not be verified)')

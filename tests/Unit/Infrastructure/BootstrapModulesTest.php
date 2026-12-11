@@ -44,7 +44,8 @@ function moduleClasses(array $config): array
 
 it('attaches a module for each protection that is asked for', function (array $config, string $module): void {
     expect(moduleClasses($config))->toContain($module)
-        ->and(moduleClasses([]))->not->toContain($module);
+        // The version is hidden by default: without that, nothing is attached
+        ->and(moduleClasses(['hardening' => ['hide_version' => false]]))->not->toContain($module);
 })->with([
     'hardening' => [['hardening' => ['xmlrpc' => true]], HardeningModule::class],
     'the closed REST API' => [['hardening' => ['restrict_rest_api' => true]], RestAccessModule::class],
@@ -62,7 +63,7 @@ it('attaches a module for each protection that is asked for', function (array $c
 
 it('attaches everything at once, in an order that the journal and the scan rely on', function (): void {
     expect(moduleClasses(['journal' => ['enabled' => true], 'abilities' => ['enabled' => true], 'scanner' => ['schedule' => 'daily']]))->toBe([
-        SiteHealthModule::class, LoginDatesModule::class, JournalModule::class, TwoFactorJournalModule::class, JournalPrivacy::class, ScanModule::class, AbilitiesModule::class, AdminRestModule::class,
+        SiteHealthModule::class, LoginDatesModule::class, HardeningModule::class, JournalModule::class, TwoFactorJournalModule::class, JournalPrivacy::class, ScanModule::class, AbilitiesModule::class, AdminRestModule::class,
     ]);
 });
 

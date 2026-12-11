@@ -44,7 +44,8 @@ return [
     // One Tools > Site Health test per check
     'site_health' => true,
 
-    // Close what the site does not need. Everything is off until you turn it on; each line says what it does.
+    // Close what the site does not need. Everything is off until you turn it on, except hide_version, which breaks nothing; each
+    // line says what it does.
     'hardening' => [
         // No XML-RPC method answers (`xmlrpc_enabled` alone leaves pingbacks open), no X-Pingback header, no RSD link.
         // Jetpack and the WordPress mobile app need XML-RPC.
@@ -53,8 +54,8 @@ return [
         // `?author=1` is a 404 for visitors, and the REST user routes, the users sitemap and the oEmbed author are hidden from them.
         'user_enumeration' => false,
 
-        // No generator tag in the head of the page
-        'hide_version' => false,
+        // No generator tag in the head of the page and in the feeds (WooCommerce's included). On unless you set it to false.
+        'hide_version' => true,
 
         // Nobody can edit PHP files from the dashboard (what DISALLOW_FILE_EDIT does, which a plugin cannot define)
         'file_editor' => false,

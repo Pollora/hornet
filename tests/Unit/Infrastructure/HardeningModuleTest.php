@@ -17,8 +17,12 @@ function hardening(array $on): RecordingHooks
     return $hooks;
 }
 
-it('attaches nothing when nothing is turned on', function (): void {
-    expect(hardening([])->registered)->toBe([]);
+it('attaches nothing when everything is turned off', function (): void {
+    expect(hardening(['hide_version' => false])->registered)->toBe([]);
+});
+
+it('hides the version when nothing is said of it', function (): void {
+    expect(array_column(hardening([])->registered, 'hook'))->toBe(['the_generator', 'init']);
 });
 
 it('closes XML-RPC: no method, no login, no pingback header', function (): void {
