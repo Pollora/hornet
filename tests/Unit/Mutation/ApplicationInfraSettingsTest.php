@@ -62,7 +62,8 @@ it('has the documented defaults', function (): void {
         ->and([$settings->accounts->checkBreached, $settings->accounts->breachedThreshold, $settings->accounts->sessionLifetime, $settings->accounts->rememberLifetime, $settings->accounts->requireRoles, $settings->accounts->enforceAfter])->toBe([false, 1, null, null, [], null])
         ->and($settings->accounts->isActive())->toBeFalse()
         ->and($settings->login->throttle)->toBeFalse()
-        ->and($settings->hardening->isActive())->toBeFalse()
+        ->and([$settings->hardening->hideVersion, $settings->hardening->isActive()])->toBe([true, true])
+        ->and([$settings->hardening->xmlRpc, $settings->hardening->userEnumeration, $settings->hardening->fileEditor])->toBe([false, false, false])
         ->and([$settings->hardening->restrictRestApi, $settings->hardening->restApiAllow])->toBe([false, []]);
 });
 
@@ -74,7 +75,8 @@ it('has the same defaults in a section that is there but empty', function (): vo
         ->and([$settings->scanner->schedule, $settings->scanner->probes, $settings->scanner->probeUploads])->toBe(['off', true, false])
         ->and([$settings->vulnerabilities->enabled, $settings->vulnerabilities->composer])->toBe([false, false])
         ->and([$settings->login->throttle, $settings->login->policy->maxAttempts, $settings->login->policy->window, $settings->login->policy->lockout])->toBe([false, 5, 900, 900])
-        ->and($settings->accounts->isActive())->toBeFalse();
+        ->and($settings->accounts->isActive())->toBeFalse()
+        ->and($settings->hardening->hideVersion)->toBeTrue();
 });
 
 it('refuses a section that is not a list of settings, and a key it does not know', function (string $section): void {

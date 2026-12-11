@@ -111,7 +111,7 @@ it('closes the REST API after every other check, and answers the preflight befor
 });
 
 it('attaches each piece of hardening with what its callback needs', function (string $piece, array $table): void {
-    $module = new HardeningModule(HardeningSettings::fromArray([$piece => true]));
+    $module = new HardeningModule(HardeningSettings::fromArray(['hide_version' => false, $piece => true]));
 
     expect(MutationWordPressHooks::of($module)->table)->toBe($table);
 })->with([

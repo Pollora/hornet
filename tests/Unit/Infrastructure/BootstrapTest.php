@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 use Brain\Monkey\Functions;
 use Pollora\Hornet\Domain\Network\ClientIp;
+use Pollora\Hornet\Infrastructure\Config\HardeningSettings;
 use Pollora\Hornet\Infrastructure\Config\Settings;
 use Pollora\Hornet\Infrastructure\WordPress\Admin\AdminPageModule;
 use Pollora\Hornet\Infrastructure\WordPress\Admin\AdminRestModule;
 use Pollora\Hornet\Infrastructure\WordPress\Bootstrap;
 use Pollora\Hornet\Infrastructure\WordPress\ErrorDisplayModule;
+use Pollora\Hornet\Infrastructure\WordPress\HardeningModule;
 use Pollora\Hornet\Infrastructure\WordPress\Journal\DroppedSiteModule;
 use Pollora\Hornet\Infrastructure\WordPress\LoginDatesModule;
 use Pollora\Hornet\Infrastructure\WordPress\LoginThrottleModule;
@@ -38,19 +40,34 @@ function bootSettings(array $config = []): Settings
 }
 
 /**
- * The modules, without the note of the logins, which every site has unless its check is off: tested on its own.
+ * The modules, without the note of the logins and the hardening, which every site has unless its check is off or the version is
+ * shown: both are tested on their own, the hardening in BootstrapModulesTest.
  *
  * @return list<object>
  */
 function bootModules(mixed ...$arguments): array
 {
-    return array_values(array_filter(Bootstrap::modules(...$arguments), static fn ($module): bool => ! $module instanceof LoginDatesModule));
+    return array_values(array_filter(Bootstrap::modules(...$arguments), static fn ($module): bool => ! $module instanceof LoginDatesModule && ! $module instanceof HardeningModule));
 }
 
 it('attaches Site Health by default', function (): void {
     $modules = bootModules(bootSettings([]), new FakeEnvironment);
 
     expect($modules)->toHaveCount(1)->and($modules[0])->toBeInstanceOf(SiteHealthModule::class);
+});
+
+it('hides the version by default, and only that', function (): void {
+    $modules = array_values(array_filter(Bootstrap::modules(Settings::fromArray(['admin' => false]), new FakeEnvironment), static fn ($module): bool => $module instanceof HardeningModule));
+
+    expect($modules)->toHaveCount(1)
+        ->and(HardeningSettings::fromArray([])->hideVersion)->toBeTrue()
+        ->and(Settings::fromArray(['admin' => false])->hardening->hideVersion)->toBeTrue();
+});
+
+it('leaves the version alone when the owner turns hide_version off', function (): void {
+    $modules = Bootstrap::modules(Settings::fromArray(['admin' => false, 'hardening' => ['hide_version' => false]]), new FakeEnvironment);
+
+    expect(array_filter($modules, static fn ($module): bool => $module instanceof HardeningModule))->toBe([]);
 });
 
 it('attaches nothing when Hornet is switched off', function (): void {
@@ -78,7 +95,8 @@ it('registers every module on the hooks it is given', function (): void {
     // The note of the logins is attached on every request: it has its own test below
     Bootstrap::boot(bootSettings(['disabled_checks' => ['dormant-administrators']]), $hooks, new FakeEnvironment);
 
-    expect(array_column($hooks->registered, 'hook'))->toBe(['site_status_tests', 'debug_information']);
+    // Then the version, hidden by default
+    expect(array_column($hooks->registered, 'hook'))->toBe(['site_status_tests', 'debug_information', 'the_generator', 'init']);
 });
 
 it('starts at once when plugins are loaded, and waits otherwise', function (): void {

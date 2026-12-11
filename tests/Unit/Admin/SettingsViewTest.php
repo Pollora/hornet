@@ -24,13 +24,13 @@ function settingsRows(array $config = []): array
 it('says everything is off on a site that was told nothing, except what is on by itself', function (): void {
     $rows = settingsRows();
 
-    expect(array_filter($rows, static fn (array $row): bool => $row['on']))->toHaveKeys(['scanner.probes', 'site_health'])
-        ->and(count(array_filter($rows, static fn (array $row): bool => $row['on'])))->toBe(2);
+    expect(array_filter($rows, static fn (array $row): bool => $row['on']))->toHaveKeys(['scanner.probes', 'site_health', 'hardening.hide_version'])
+        ->and(count(array_filter($rows, static fn (array $row): bool => $row['on'])))->toBe(3);
 });
 
 it('says what is on, with the number that matters', function (): void {
     $rows = settingsRows([
-        'hardening' => ['xmlrpc' => true, 'file_editor' => true],
+        'hardening' => ['xmlrpc' => true, 'file_editor' => true, 'hide_version' => false],
         'headers' => ['content_type_options' => true, 'referrer_policy' => 'same-origin', 'csp' => ['mode' => 'report-only', 'policy' => "default-src 'self'"]],
         'login' => ['throttle' => true, 'max_attempts' => 3, 'window' => 600],
         'two_factor' => ['require_roles' => ['administrator', 'editor']],

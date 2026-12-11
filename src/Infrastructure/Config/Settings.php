@@ -60,7 +60,7 @@ final readonly class Settings
             self::ignored($config['ignore'] ?? []),
             self::boolean($config, 'site_health', true),
             array_key_exists('notifications', $config) ? NotificationSettings::fromArray($config['notifications'], $secrets ?? new EnvironmentSecrets) : NotificationSettings::none(),
-            array_key_exists('hardening', $config) ? HardeningSettings::fromArray($config['hardening']) : HardeningSettings::none(),
+            array_key_exists('hardening', $config) ? HardeningSettings::fromArray($config['hardening']) : HardeningSettings::defaults(),
             array_key_exists('headers', $config) ? HeaderSettings::fromArray($config['headers']) : new SecurityHeaders,
             array_key_exists('network', $config) ? NetworkSettings::fromArray($config['network']) : new TrustedProxies,
             array_key_exists('login', $config) ? LoginSettings::fromArray($config['login']) : LoginSettings::none(),

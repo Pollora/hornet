@@ -140,7 +140,7 @@ Tried on a sub-directory and on a sub-domain network (`tests/E2E/run-multisite.s
 
 ## Hardening
 
-Closes what a site does not need. **Every line is off until you turn it on.**
+Closes what a site does not need. **Every line is off until you turn it on, except `hide_version`**, which breaks nothing and is on unless you set it to `false`.
 
 ```php
 define('HORNET_CONFIG', [
@@ -155,6 +155,7 @@ define('HORNET_CONFIG', [
 ]);
 ```
 
+- `hide_version` takes the generator tag out of the pages and the feeds, WooCommerce's included. It is on by default since 0.15; `'hide_version' => false` brings the tag back. It hides the version from the HTML only: the `?ver=` of the core's scripts and styles still give it away.
 - `xmlrpc` closes all of XML-RPC. `xmlrpc_enabled` alone only refuses the methods that need a login: **pingbacks still answer**, and the audit says so. Jetpack and the WordPress mobile app need XML-RPC.
 - `user_enumeration` blocks `?author=N` before WordPress turns it into `/author/<login>/`, and takes the user routes away from visitors only: a logged-in user keeps them.
 - **`user_enumeration` is the fallback for a site where [pollora/portcullis](https://github.com/Pollora/portcullis) does not hide the accounts.** Portcullis does it by default and in more places (the `comment-author-<slug>` classes, the archives of authors without posts). One difference: without pretty permalinks, Portcullis leaves `?author=N` of an author who has posts to its archive, which stays public (`PORTCULLIS_AUTHOR_ARCHIVES=false` closes it), where Hornet answered every numeric `?author=N` with a 404. When it does, Hornet's filters step aside, even with the key on: Site Health, the Info tab and `wp hornet status` say that the setting is ignored. Hornet asks Portcullis, through its public `AccountEnumeration` class (2.5 or later): with `PORTCULLIS_HIDE_ACCOUNTS=false` or `PORTCULLIS_ENABLED=false`, or an older Portcullis, Hornet takes over again. The question is asked when a filter runs, so the order in which the packages boot does not matter.
