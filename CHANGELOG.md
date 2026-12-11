@@ -2,21 +2,21 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
-## Unreleased
+## 0.15.0 - 2026-12-11
 
 ### Added
 
-- `hardening.user_enumeration` steps aside when pollora/portcullis (2.5 and later) hides the accounts, which it does by default and in more places. The `user-enumeration` check then passes and says so; when the key is on as well, Site Health, its Info tab and `wp hornet status` say that it is ignored. With `PORTCULLIS_HIDE_ACCOUNTS=false`, `PORTCULLIS_ENABLED=false` or an older Portcullis, Hornet's filters work as before.
-- The journal names a sign-in confirmed with a passkey of Portcullis (2.5 and later), and a passkey added to an account, `passkey` instead of `other`.
+- `hardening.user_enumeration` steps aside when pollora/portcullis (2.5 and later) hides the accounts, which it does by default and in more places. The `user-enumeration` check then passes and says so; when the key is on as well, Site Health, its Info tab and `wp hornet status` say that it is ignored. With `PORTCULLIS_HIDE_ACCOUNTS=false`, `PORTCULLIS_ENABLED=false` or an older Portcullis, Hornet's filters work as before (#82).
+- The journal names a sign-in confirmed with a passkey of Portcullis (2.5 and later), and a passkey added to an account, `passkey` instead of `other` (#79).
 
 ### Changed
 
-- **`hardening.hide_version` is on by default.** Taking the generator tag out of the pages and the feeds breaks nothing, so Hornet now does it unless the configuration says `'hide_version' => false`. A site that says nothing of it, in `HORNET_CONFIG` or in the configuration of the application, loses the tag at the update. A configuration file of Pollora published before this version keeps the line `'hide_version' => false` of its time, so nothing changes there: set it to `true` or remove it to follow the new default. Every other hardening key stays off until it is turned on.
-- The `login-protection` check no longer says that pollora/portcullis stops account enumeration when its protection of the accounts is off.
+- **`hardening.hide_version` is on by default.** Taking the generator tag out of the pages and the feeds breaks nothing, so Hornet now does it unless the configuration says `'hide_version' => false`. A site that says nothing of it, in `HORNET_CONFIG` or in the configuration of the application, loses the tag at the update. A configuration file of Pollora published before this version keeps the line `'hide_version' => false` of its time, so nothing changes there: set it to `true` or remove it to follow the new default. Every other hardening key stays off until it is turned on (#84).
+- The `login-protection` check no longer says that pollora/portcullis stops account enumeration when its protection of the accounts is off (#82).
 
 ### Fixed
 
-- The `xmlrpc` check no longer says XML-RPC is closed on a site out of production. WordPress 7.1 and later take `pingback.ping` out of XML-RPC there, and Hornet asked about that one method only, so it read the server as closed while the other methods still answered. Hornet now asks about a method of each family, and reads XML-RPC as closed only when none is left. The same mistake came from a plugin that takes out the pingbacks alone.
+- The `xmlrpc` check no longer says XML-RPC is closed on a site out of production. WordPress 7.1 and later take `pingback.ping` out of XML-RPC there, and Hornet asked about that one method only, so it read the server as closed while the other methods still answered. Hornet now asks about a method of each family, and reads XML-RPC as closed only when none is left. The same mistake came from a plugin that takes out the pingbacks alone (#83).
 
 ## 0.14.1 - 2026-12-10
 
