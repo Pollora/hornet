@@ -51,9 +51,10 @@ final class DefaultChecks
     /**
      * @param  LaravelApplication|null  $application  the Laravel application around WordPress (Pollora): its checks exist only then
      * @param  bool  $packages  whether the owner opted in to the lookup of the Composer packages
+     * @param  bool  $userEnumeration  whether `hardening.user_enumeration` is on, which the check mentions when Portcullis makes it moot
      * @return list<Check>
      */
-    public static function all(bool $vulnerabilities = false, ?LaravelApplication $application = null, bool $packages = false): array
+    public static function all(bool $vulnerabilities = false, ?LaravelApplication $application = null, bool $packages = false, bool $userEnumeration = false): array
     {
         return [
             new SaltsCheck,
@@ -71,7 +72,7 @@ final class DefaultChecks
             InactiveExtensionsCheck::plugins(),
             InactiveExtensionsCheck::themes(),
             new XmlRpcCheck,
-            new UserEnumerationCheck,
+            new UserEnumerationCheck($userEnumeration),
             new AdminAccountCheck,
             new OpenRegistrationCheck,
             new LoginProtectionCheck,

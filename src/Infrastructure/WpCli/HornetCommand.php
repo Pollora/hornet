@@ -136,6 +136,15 @@ final readonly class HornetCommand
             return;
         }
 
+        // A check that passes with a note: a setting that does nothing, because another package does the work
+        foreach ($report->findings as $finding) {
+            if ($finding->outcome === Outcome::Pass) {
+                foreach ($finding->details as $detail) {
+                    $this->output->line(sprintf('  %s: %s', $finding->checkId, $detail));
+                }
+            }
+        }
+
         $counts = $report->counts();
         $line = sprintf('%d checks: %d pass, %d open, %d ignored, %d not verified.', $counts['total'], $counts['pass'], $counts['open'], $counts['ignored'], $counts['unknown']);
 

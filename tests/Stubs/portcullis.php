@@ -4,7 +4,20 @@ declare(strict_types=1);
 
 namespace Pollora\Portcullis;
 
-// A stand-in for what Hornet asks of Portcullis: its public TwoFactor class. Off unless a test says otherwise.
+// A stand-in for what Hornet asks of Portcullis: its public TwoFactor and AccountEnumeration classes. Off unless a test says otherwise.
+if (! class_exists(AccountEnumeration::class, false)) {
+    class AccountEnumeration
+    {
+        /** What Portcullis answers: false when it is switched off (`PORTCULLIS_ENABLED`) or its protection is (`PORTCULLIS_HIDE_ACCOUNTS`). */
+        public static bool $protected = false;
+
+        public static function isProtected(): bool
+        {
+            return self::$protected;
+        }
+    }
+}
+
 if (! class_exists(TwoFactor::class, false)) {
     class TwoFactor
     {

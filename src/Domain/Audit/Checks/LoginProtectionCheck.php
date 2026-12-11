@@ -32,7 +32,9 @@ final readonly class LoginProtectionCheck implements Check
     public function run(Environment $environment): Finding
     {
         if ($environment->isActive(Component::Portcullis)) {
-            return Finding::pass($this->id(), Message::of('pollora/portcullis is installed: it guards the login, locks out brute force and stops account enumeration.'));
+            return Finding::pass($this->id(), $environment->isActive(Component::PortcullisAccounts)
+                ? Message::of('pollora/portcullis is installed: it guards the login, locks out brute force and stops account enumeration.')
+                : Message::of('pollora/portcullis is installed: it guards the login and locks out brute force.'));
         }
 
         if ($environment->isActive(Component::HornetThrottle)) {

@@ -98,3 +98,13 @@ it('reports wrong settings as an error and runs nothing', function (): void {
 
     expect(fn () => $command->status())->toThrow(RuntimeException::class, 'Unknown Hornet setting "enable"');
 });
+
+it('notes under the table a setting that another package makes moot', function (bool $portcullis): void {
+    $output = new RecordingOutput;
+    $environment = new FakeEnvironment(constants: FakeEnvironment::salts(), active: $portcullis ? [Component::PortcullisAccounts] : []);
+    (new HornetCommand(fn (): Report => (new Auditor(DefaultChecks::all(userEnumeration: true)))->run($environment), $output))->status();
+
+    $note = '  user-enumeration: `hardening.user_enumeration` is ignored: pollora/portcullis takes care of it.';
+
+    expect(in_array($note, $output->lines, true))->toBe($portcullis);
+})->with(['Portcullis hides the users' => [true], 'Portcullis absent' => [false]]);

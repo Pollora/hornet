@@ -37,10 +37,10 @@ It runs on a classic WordPress, on Bedrock and on Pollora, with no dependency on
 | `plugin-updates`, `theme-updates` | the updates WordPress already found (no request is made); `unknown` when it has not looked for 7 days. Software WordPress.org does not know is counted, and your own themes (`scanner.own_themes`) are left out |
 | `inactive-plugins`, `inactive-themes` | in production, plugins installed and not active, and themes other than the active one, its parent and one default theme (not judged on a network) |
 | `xml-rpc` | what XML-RPC answers: open, logins refused only (pingbacks still answer), or closed |
-| `user-enumeration` | whether the REST API lists the users to a visitor |
+| `user-enumeration` | whether the REST API lists the users to a visitor; passes when [pollora/portcullis](https://github.com/Pollora/portcullis) hides them (2.5 or later), and says so if `hardening.user_enumeration` is set as well |
 | `admin-account` | a user named `admin` |
 | `open-registration` | anyone can register with a default role that may write, change others' content or take the site over (judged by what the role may do) |
-| `login-protection` | whether [pollora/portcullis](https://github.com/Pollora/portcullis) is there |
+| `login-protection` | whether [pollora/portcullis](https://github.com/Pollora/portcullis) is there, and whether it hides the accounts |
 | `two-factor` | whether a second factor is asked at sign-in, by [pollora/portcullis](https://github.com/Pollora/portcullis) or the Two-Factor plugin |
 | `two-factor-coverage` | the administrators who have not set up a second factor, named by number |
 | `new-administrators` | in production, accounts that became administrators in the last 14 days (registered, or promoted when the [journal](#the-journal) is on: without it an older account that is promoted is not seen). A question, not a fault: it goes by itself |
@@ -62,7 +62,7 @@ Site Health shows these checks too, except the four on plugins and themes, which
 
 A check reads and never writes, and never asks the network. A scan is another thing: see below. What Hornet does not know it says so (`unknown`): a file hidden by `open_basedir` is not a pass.
 
-Hornet does not redo what Pollora already does. If `pollora/portcullis` protects the login, the check says so instead of warning.
+Hornet does not redo what Pollora already does. If `pollora/portcullis` protects the login, the check says so instead of warning; if it hides the accounts, `hardening.user_enumeration` steps aside (see [Hardening](#hardening)).
 
 ## Requirements
 
@@ -157,6 +157,7 @@ define('HORNET_CONFIG', [
 
 - `xmlrpc` closes all of XML-RPC. `xmlrpc_enabled` alone only refuses the methods that need a login: **pingbacks still answer**, and the audit says so. Jetpack and the WordPress mobile app need XML-RPC.
 - `user_enumeration` blocks `?author=N` before WordPress turns it into `/author/<login>/`, and takes the user routes away from visitors only: a logged-in user keeps them.
+- **`user_enumeration` is the fallback for a site where [pollora/portcullis](https://github.com/Pollora/portcullis) does not hide the accounts.** Portcullis does it by default and in more places (the `comment-author-<slug>` classes, the archives of authors without posts). When it does, Hornet's filters step aside, even with the key on: Site Health, the Info tab and `wp hornet status` say that the setting is ignored. Portcullis asks itself, through its public `AccountEnumeration` class (2.5 or later): with `PORTCULLIS_HIDE_ACCOUNTS=false` or `PORTCULLIS_ENABLED=false`, or an older Portcullis, Hornet takes over again. The question is asked when a filter runs, so the order in which the packages boot does not matter.
 - `file_editor` does what `DISALLOW_FILE_EDIT` does, which a plugin cannot define (`wp-config.php` loads first).
 - Each piece is a filter that is safe to add twice, so it does not matter that `pollora/headless` may do the same.
 
@@ -166,7 +167,7 @@ define('HORNET_CONFIG', [
 
 - A logged-in user keeps the whole API, application passwords and the tokens of other plugins that log a user in included. A cookie without its `X-WP-Nonce` counts as not logged in, as for WordPress. A plugin that checks its own key **without logging a user in** (a payment webhook, a licence server) needs its route in `rest_api_allow`.
 - Open by default: `oembed/1.0/embed`, `contact-form-7/v1/contact-forms`, `wc/store` (the WooCommerce cart and checkout blocks) and, when `pollora/headless` is installed, `headless/v1`. **A headless front end also reads `wp/v2`: list the routes it needs.**
-- A prefix is whole segments (`wp/v2/posts` opens the posts and each post, not `wp/v2/postsx`). The batch route (`batch/v1`) cannot be opened: it runs other routes without asking who is calling. `_embed` on an open route still includes what that route links to: with `wp/v2/posts` open, `?_embed` gives the author of each post although the user routes are closed (and the audit says they are not listed). Turn `user_enumeration` on with it: it takes the user routes away from visitors, embeds included.
+- A prefix is whole segments (`wp/v2/posts` opens the posts and each post, not `wp/v2/postsx`). The batch route (`batch/v1`) cannot be opened: it runs other routes without asking who is calling. `_embed` on an open route still includes what that route links to: with `wp/v2/posts` open, `?_embed` gives the author of each post although the user routes are closed (and the audit says they are not listed). Turn `user_enumeration` on with it, or let pollora/portcullis hide the accounts: both take the user routes away from visitors, embeds included.
 - The index `/wp-json/` stays open, since a client reads there where to ask for an application password, but without its routes, and with only the namespaces that have something open.
 - The CORS preflight (`OPTIONS`) is let through and answered empty.
 - Only requests received over HTTP are concerned: `rest_do_request()` in a theme or plugin still works while a page is rendered for a visitor.

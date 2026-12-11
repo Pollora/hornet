@@ -52,7 +52,8 @@ it('reads the facts of the running site', function (): void {
         ->and($environment->usesHttps())->toBe(str_starts_with(home_url(), 'https://'))
         ->and($environment->userExists('admin'))->toBeTrue()
         ->and($environment->userExists('nobody-has-this-login'))->toBeFalse()
-        ->and($environment->isActive(Component::Portcullis))->toBeFalse();
+        ->and($environment->isActive(Component::Portcullis))->toBeFalse()
+        ->and($environment->isActive(Component::PortcullisAccounts))->toBeFalse();
 });
 
 it('finds wp-config.php and reads its permission bits', function (): void {

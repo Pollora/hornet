@@ -162,6 +162,7 @@ final class WordPressEnvironment implements Environment
             Component::HornetThrottle => $this->settings instanceof Settings && $this->settings->login->throttle,
             Component::TwoFactor => class_exists('Two_Factor_Core'),
             Component::PortcullisTwoFactor => (new PortcullisSecondFactor)->enabled(),
+            Component::PortcullisAccounts => (new PortcullisAccounts)->hidden(),
         };
     }
 

@@ -7,6 +7,7 @@ namespace Pollora\Hornet\Infrastructure\WordPress;
 use Closure;
 use Composer\InstalledVersions;
 use Pollora\Hornet\Application\Auditor;
+use Pollora\Hornet\Domain\Audit\Component;
 use Pollora\Hornet\Domain\Audit\Environment;
 use Pollora\Hornet\Domain\Audit\SecurityScore;
 use Pollora\Hornet\Domain\I18n\Message;
@@ -77,7 +78,7 @@ final readonly class SiteHealthInfo
     {
         $on = [];
 
-        foreach (SettingsView::build($this->settings, $this->translator) as $row) {
+        foreach (SettingsView::build($this->settings, $this->translator, $this->environment->isActive(Component::PortcullisAccounts)) as $row) {
             if ($row['on']) {
                 $on[$row['key']] = $row['detail'] === '' ? $row['label'] : $row['label'].' ('.$row['detail'].')';
             }

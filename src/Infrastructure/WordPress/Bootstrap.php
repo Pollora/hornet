@@ -126,7 +126,7 @@ final class Bootstrap
             }
 
             if ($settings->hardening->isActive()) {
-                $modules[] = new HardeningModule($settings->hardening);
+                $modules[] = new HardeningModule($settings->hardening, static fn (): bool => $environment->isActive(Component::PortcullisAccounts));
             }
 
             if ($settings->hardening->restrictRestApi) {
