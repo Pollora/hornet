@@ -108,6 +108,20 @@ it('tells XML-RPC closed from login-disabled from open', function (bool $methods
     'open' => [true, true, XmlRpcState::Open],
 ]);
 
+it('does not call XML-RPC closed when only the pingbacks are taken out', function (bool $enabled, XmlRpcState $expected): void {
+    // What WordPress 7.1 and later do outside production, and what some plugins do anywhere
+    Functions\when('apply_filters')->alias(static fn (string $hook, mixed $value): mixed => match ($hook) {
+        'xmlrpc_methods' => array_diff_key($value, ['pingback.ping' => true]),
+        'xmlrpc_enabled' => $enabled,
+        default => $value,
+    });
+
+    expect((new WordPressEnvironment)->xmlRpcState())->toBe($expected);
+})->with([
+    'logins open' => [true, XmlRpcState::Open],
+    'logins refused' => [false, XmlRpcState::LoginDisabled],
+]);
+
 it('says file editing is blocked only when plugins and themes both are', function (array $blocked, bool $expected): void {
     Functions\when('map_meta_cap')->alias(static fn (string $capability): array => in_array($capability, $blocked, true) ? ['do_not_allow'] : [$capability]);
 
