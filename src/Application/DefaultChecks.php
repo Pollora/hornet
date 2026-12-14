@@ -11,6 +11,7 @@ use Pollora\Hornet\Application\Scan\DatabaseScriptsTask;
 use Pollora\Hornet\Application\Scan\ExposedFilesTask;
 use Pollora\Hornet\Application\Scan\KnownVulnerabilitiesTask;
 use Pollora\Hornet\Application\Scan\PluginIntegrityTask;
+use Pollora\Hornet\Application\Scan\PostQuantumTlsTask;
 use Pollora\Hornet\Application\Scan\SecurityHeadersTask;
 use Pollora\Hornet\Application\Scan\SuspiciousFilesTask;
 use Pollora\Hornet\Domain\Audit\Check;
@@ -90,6 +91,7 @@ final class DefaultChecks
             new ScanResultCheck(DatabaseScriptsTask::ID, Message::mark('Scripts in the database')),
             new ScanResultCheck(ExposedFilesTask::ID, Message::mark('Files given away by the site')),
             new ScanResultCheck(SecurityHeadersTask::ID, Message::mark('Security headers')),
+            new ScanResultCheck(PostQuantumTlsTask::ID, Message::mark('Post-quantum key exchange')),
             // Only when the owner opted in: without it the scan never asks, and the check would be "not scanned" for ever
             ...($vulnerabilities ? [new ScanResultCheck(KnownVulnerabilitiesTask::ID, Message::mark('Known vulnerabilities'))] : []),
             ...($packages ? [new ScanResultCheck(ComposerVulnerabilitiesTask::ID, Message::mark('Known vulnerabilities in Composer packages'))] : []),

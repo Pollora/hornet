@@ -55,7 +55,7 @@ function mutWpGiven(object $object, string $property): mixed
 it('gives each task its share of the time of a cron run, and its own limit by hand', function (string $limit, array $cron): void {
     ini_set('max_execution_time', $limit);
     $budgets = static fn (array $tasks): array => array_map(static fn (ScanTask $task): mixed => property_exists($task, 'budget') ? mutWpGiven($task, 'budget') : 'none', $tasks);
-    $without = ['core-integrity' => 'none', 'security-headers' => 'none'];
+    $without = ['core-integrity' => 'none', 'security-headers' => 'none', 'post-quantum-tls' => 'none'];
 
     expect(array_diff_key($budgets(mutWpTasks(cron: true)), $without))->toBe($cron)
         ->and(array_diff_key($budgets(mutWpTasks()), $without))->toBe([
@@ -129,6 +129,13 @@ it('names a probe by sixteen characters nobody can guess', function (): void {
 it('judges the headers of the home page, as production only on production', function (string $type, bool $production): void {
     Functions\when('wp_get_environment_type')->justReturn($type);
     $task = mutWpTasks()['security-headers'];
+
+    expect(mutWpGiven($task, 'home'))->toBe('https://example.com/')->and(mutWpGiven($task, 'production'))->toBe($production);
+})->with([['production', true], ['staging', false]]);
+
+it('asks about the key exchange of the home address, as production only on production', function (string $type, bool $production): void {
+    Functions\when('wp_get_environment_type')->justReturn($type);
+    $task = mutWpTasks()['post-quantum-tls'];
 
     expect(mutWpGiven($task, 'home'))->toBe('https://example.com/')->and(mutWpGiven($task, 'production'))->toBe($production);
 })->with([['production', true], ['staging', false]]);

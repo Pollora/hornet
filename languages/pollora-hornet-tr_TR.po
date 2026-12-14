@@ -2114,3 +2114,24 @@ msgstr "pollora/portcullis kullanın (kullanıcıları varsayılan olarak gizler
 
 msgid "ignored: pollora/portcullis takes care of it"
 msgstr "yok sayıldı: bununla pollora/portcullis ilgilenir"
+
+msgid "Post-quantum key exchange"
+msgstr "Kuantum sonrası anahtar değişimi"
+
+msgid "The home address is not HTTPS: there is no key exchange to judge."
+msgstr "Ana sayfa adresi HTTPS değil: değerlendirilecek bir anahtar değişimi yok."
+
+msgid "The site accepts the post-quantum key exchange X25519MLKEM768."
+msgstr "Site, X25519MLKEM768 kuantum sonrası anahtar değişimini kabul ediyor."
+
+msgid "No connection to the site could be opened from the server (DNS, a firewall, a proxy): its key exchange was not seen."
+msgstr "Sunucudan siteye bağlantı açılamadı (DNS, güvenlik duvarı, proxy): anahtar değişimi görülemedi."
+
+msgid "The site does not accept the post-quantum key exchange X25519MLKEM768: what is recorded on the network today could be decrypted later."
+msgstr "Site, X25519MLKEM768 kuantum sonrası anahtar değişimini kabul etmiyor: bugün ağda kaydedilenler ileride çözülebilir."
+
+msgid "With a CDN, check its post-quantum setting. Otherwise the web server needs a TLS library that has X25519MLKEM768 (OpenSSL 3.5 or later), with that group turned on."
+msgstr "Bir CDN kullanıyorsanız kuantum sonrası ayarını kontrol edin. Aksi halde web sunucusunun X25519MLKEM768 içeren bir TLS kitaplığına (OpenSSL 3.5 veya üstü) ve bu grubun açık olmasına ihtiyacı vardır."
+
+msgid "The site did not answer as expected (no TLS 1.3, a connection cut short, something in the way): its key exchange was not judged."
+msgstr "Site beklendiği gibi yanıt vermedi (TLS 1.3 yok, kesilen bağlantı, arada bir şey): anahtar değişimi değerlendirilmedi."

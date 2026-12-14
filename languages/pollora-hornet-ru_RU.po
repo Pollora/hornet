@@ -2401,3 +2401,24 @@ msgstr "Используйте pollora/portcullis (по умолчанию он 
 
 msgid "ignored: pollora/portcullis takes care of it"
 msgstr "игнорируется: этим занимается pollora/portcullis"
+
+msgid "Post-quantum key exchange"
+msgstr "Постквантовый обмен ключами"
+
+msgid "The home address is not HTTPS: there is no key exchange to judge."
+msgstr "Адрес главной страницы не использует HTTPS: оценивать обмен ключами не у чего."
+
+msgid "The site accepts the post-quantum key exchange X25519MLKEM768."
+msgstr "Сайт принимает постквантовый обмен ключами X25519MLKEM768."
+
+msgid "No connection to the site could be opened from the server (DNS, a firewall, a proxy): its key exchange was not seen."
+msgstr "С сервера не удалось открыть соединение с сайтом (DNS, брандмауэр, прокси): обмен ключами не проверен."
+
+msgid "The site does not accept the post-quantum key exchange X25519MLKEM768: what is recorded on the network today could be decrypted later."
+msgstr "Сайт не принимает постквантовый обмен ключами X25519MLKEM768: то, что сегодня записано в сети, позже смогут расшифровать."
+
+msgid "With a CDN, check its post-quantum setting. Otherwise the web server needs a TLS library that has X25519MLKEM768 (OpenSSL 3.5 or later), with that group turned on."
+msgstr "Если используется CDN, проверьте его постквантовую настройку. Иначе веб-серверу нужна библиотека TLS с поддержкой X25519MLKEM768 (OpenSSL 3.5 или новее) и включённая группа."
+
+msgid "The site did not answer as expected (no TLS 1.3, a connection cut short, something in the way): its key exchange was not judged."
+msgstr "Сайт ответил не так, как ожидалось (нет TLS 1.3, обрыв соединения, что-то на пути): обмен ключами не оценён."

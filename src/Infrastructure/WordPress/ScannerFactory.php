@@ -12,6 +12,7 @@ use Pollora\Hornet\Application\Scan\DatabaseScriptsTask;
 use Pollora\Hornet\Application\Scan\ExposedFilesTask;
 use Pollora\Hornet\Application\Scan\KnownVulnerabilitiesTask;
 use Pollora\Hornet\Application\Scan\PluginIntegrityTask;
+use Pollora\Hornet\Application\Scan\PostQuantumTlsTask;
 use Pollora\Hornet\Application\Scan\Scanner;
 use Pollora\Hornet\Application\Scan\ScanTask;
 use Pollora\Hornet\Application\Scan\SecurityHeadersTask;
@@ -29,6 +30,7 @@ use Pollora\Hornet\Infrastructure\Pollora\CorePatches;
 use Pollora\Hornet\Infrastructure\Scan\InstalledComposerPackages;
 use Pollora\Hornet\Infrastructure\Scan\NativeFileSystem;
 use Pollora\Hornet\Infrastructure\Scan\OsvAdvisoryDatabase;
+use Pollora\Hornet\Infrastructure\Scan\SocketTlsProbe;
 use Pollora\Hornet\Infrastructure\Scan\UploadsProbeFiles;
 use wpdb;
 
@@ -91,6 +93,7 @@ final class ScannerFactory
             $uploads = wp_get_upload_dir();
             $tasks[] = new ExposedFilesTask($http, untrailingslashit(home_url()), untrailingslashit(content_url()), untrailingslashit($uploads['baseurl']), $settings->scanner->probeUploads ? new UploadsProbeFiles($uploads['basedir']) : null, new SystemClock, $cron ? max(5, intdiv(self::cronSeconds(), 4)) : null, static fn (): string => bin2hex(random_bytes(8)), HostApplication::laravel() instanceof LaravelApplication);
             $tasks[] = new SecurityHeadersTask($http, home_url('/'), wp_get_environment_type() === 'production', $settings->headers);
+            $tasks[] = new PostQuantumTlsTask(new SocketTlsProbe, home_url('/'), wp_get_environment_type() === 'production');
         }
 
         // Opt-in: the name and version of every plugin and theme go to the feed

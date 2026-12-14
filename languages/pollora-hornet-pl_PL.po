@@ -2158,3 +2158,24 @@ msgstr "Użyj pollora/portcullis (domyślnie ukrywa użytkowników), włącz `ha
 
 msgid "ignored: pollora/portcullis takes care of it"
 msgstr "ignorowane: zajmuje się tym pollora/portcullis"
+
+msgid "Post-quantum key exchange"
+msgstr "Postkwantowa wymiana kluczy"
+
+msgid "The home address is not HTTPS: there is no key exchange to judge."
+msgstr "Adres strony głównej nie używa HTTPS: nie ma wymiany kluczy do oceny."
+
+msgid "The site accepts the post-quantum key exchange X25519MLKEM768."
+msgstr "Witryna akceptuje postkwantową wymianę kluczy X25519MLKEM768."
+
+msgid "No connection to the site could be opened from the server (DNS, a firewall, a proxy): its key exchange was not seen."
+msgstr "Nie udało się otworzyć z serwera żadnego połączenia z witryną (DNS, zapora, proxy): jej wymiany kluczy nie sprawdzono."
+
+msgid "The site does not accept the post-quantum key exchange X25519MLKEM768: what is recorded on the network today could be decrypted later."
+msgstr "Witryna nie akceptuje postkwantowej wymiany kluczy X25519MLKEM768: to, co dziś zostanie nagrane w sieci, może zostać później odszyfrowane."
+
+msgid "With a CDN, check its post-quantum setting. Otherwise the web server needs a TLS library that has X25519MLKEM768 (OpenSSL 3.5 or later), with that group turned on."
+msgstr "Jeśli używasz CDN, sprawdź jego ustawienie postkwantowe. W przeciwnym razie serwer WWW potrzebuje biblioteki TLS obsługującej X25519MLKEM768 (OpenSSL 3.5 lub nowszy) z włączoną tą grupą."
+
+msgid "The site did not answer as expected (no TLS 1.3, a connection cut short, something in the way): its key exchange was not judged."
+msgstr "Witryna nie odpowiedziała zgodnie z oczekiwaniami (brak TLS 1.3, przerwane połączenie, coś po drodze): jej wymiany kluczy nie oceniono."
