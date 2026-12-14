@@ -76,7 +76,8 @@ final class ServerAnswer
             $size = self::number($body, $at + 2);
             $at += 4;
 
-            if ($at + $size > $end) {
+            // RFC 8446, 4.2: never two extensions of one type
+            if ($at + $size > $end || isset($extensions[$type])) {
                 return false;
             }
 

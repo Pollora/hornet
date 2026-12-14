@@ -21,6 +21,12 @@ it('reads the extensions in any order, and a record that carries more than the m
         ->and(ServerAnswer::read($longer, TlsGroup::X25519MLKEM768))->toBe(TlsAnswer::Accepted);
 });
 
+it('reads an empty extension that comes last', function (): void {
+    $record = TlsRecords::hello(TlsRecords::RETRY, HYBRID_EXTENSIONS.'ffff0000');
+
+    expect(ServerAnswer::read($record, TlsGroup::X25519MLKEM768))->toBe(TlsAnswer::Accepted);
+});
+
 it('takes the alerts that turn an offer down for a no', function (string $alert): void {
     expect(ServerAnswer::read((string) hex2bin($alert), TlsGroup::X25519MLKEM768))->toBe(TlsAnswer::Refused);
 })->with([
@@ -61,6 +67,7 @@ it('tells nothing from an answer that is not a clear yes or no', function (strin
     'no supported_versions' => [TlsRecords::hello(TlsRecords::RETRY, '0033000211ec')],
     'another version than TLS 1.3' => [TlsRecords::hello(TlsRecords::RETRY, '002b00020303'.'0033000211ec')],
     'no key_share' => [TlsRecords::hello(TlsRecords::RETRY, '002b00020304')],
+    'the same extension twice' => [TlsRecords::hello(TlsRecords::RETRY, '002b00020304'.'0033000200170033000211ec')],
     'a key_share with a key in it' => [TlsRecords::hello(TlsRecords::RETRY, '002b00020304'.'0033000411ec0000')],
 ]);
 

@@ -52,10 +52,6 @@ final readonly class SocketTlsProbe implements TlsProbe
             $hello = ClientHello::record($host, $group);
             stream_set_timeout($socket, (int) $this->timeout, (int) (fmod($this->timeout, 1) * 1_000_000));
 
-            if (fwrite($socket, $hello) !== strlen($hello)) {
-                return TlsAnswer::Unclear;
-            }
-
             // Exactly that many bytes, or null when they did not all arrive in time
             $read = static function (int $length) use ($socket, $deadline): ?string {
                 $bytes = '';
@@ -80,7 +76,7 @@ final readonly class SocketTlsProbe implements TlsProbe
                 return $bytes;
             };
 
-            $header = $read(ServerAnswer::HEADER);
+            $header = fwrite($socket, $hello) === strlen($hello) ? $read(ServerAnswer::HEADER) : null;
             $length = $header === null ? null : ServerAnswer::length($header);
             $body = $length === null ? null : $read($length);
 

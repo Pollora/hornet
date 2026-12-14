@@ -25,7 +25,7 @@ it('reads the answer of a server', function (string $answer, string $mode, TlsAn
     expect(probeAgainst($answer, $mode))->toBe($expected);
 })->with([
     'a retry' => [TlsRecords::retry(), 'close', TlsAnswer::Accepted],
-    'a retry that arrives byte by byte' => [substr(TlsRecords::retry(), 0, 5).substr(TlsRecords::retry(), 5), 'hang', TlsAnswer::Accepted],
+    'a retry, the connection left open' => [TlsRecords::retry(), 'hang', TlsAnswer::Accepted],
     'a refusal' => [(string) hex2bin(TlsRecords::HANDSHAKE_FAILURE), 'close', TlsAnswer::Refused],
     'silence, then the end' => ['', 'close', TlsAnswer::Unclear],
     'a cut answer' => [substr(TlsRecords::retry(), 0, 20), 'close', TlsAnswer::Unclear],
