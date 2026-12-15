@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
+## Unreleased
+
+### Added
+
+- A `post-quantum-tls` check: in production, on an HTTPS home address, the scan asks whether the site accepts the hybrid post-quantum key exchange X25519MLKEM768. A site that does not fails with the severity `info`; no connection or no TLS 1.3 gives `unknown`. It connects to the home address only, and is off with `scanner.probes` (README, "Post-quantum key exchange", for what it does not tell). (#86)
+
 ## 0.15.0 - 2026-12-11
 
 ### Added

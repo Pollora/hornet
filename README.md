@@ -54,6 +54,7 @@ It runs on a classic WordPress, on Bedrock and on Pollora, with no dependency on
 | `database-scripts` | what the last scan found of **disguised JavaScript in the database** (see [Scan the files](#scan-the-files)) |
 | `exposed-files` | what the site gave away when the last scan asked it (a `.env`, a repository, a backup, a log) |
 | `security-headers` | in production, the headers of the home page as the last scan received them, whoever set them: `nosniff`, a protection against framing, HSTS on HTTPS. And the headers Hornet is set to send that do not arrive. Content-Security-Policy and Referrer-Policy are not judged. Off with `scanner.probes` |
+| `post-quantum-tls` | in production, on an HTTPS home address, whether the last scan could use the hybrid post-quantum key exchange [X25519MLKEM768](#post-quantum-key-exchange) with it. When it could not, `info`. Off with `scanner.probes` |
 | `vulnerabilities`, `composer-vulnerabilities` | what the last scan found about [known vulnerabilities](#known-vulnerabilities); only when you turned the lookup on |
 
 Site Health shows these checks too, except the four on plugins and themes, which it tests itself.
@@ -63,6 +64,21 @@ Site Health shows these checks too, except the four on plugins and themes, which
 A check reads and never writes, and never asks the network. A scan is another thing: see below. What Hornet does not know it says so (`unknown`): a file hidden by `open_basedir` is not a pass.
 
 Hornet does not redo what Pollora already does. If `pollora/portcullis` protects the login, the check says so instead of warning; if it hides the accounts, `hardening.user_enumeration` steps aside (see [Hardening](#hardening)).
+
+### Post-quantum key exchange
+
+A connection recorded today can be decrypted later, once quantum computers can break the classic key exchange: passwords, forms and cookies included. The hybrid group X25519MLKEM768 protects against that. The `post-quantum-tls` check says whether the site takes it; Hornet turns nothing on.
+
+The scan opens a connection to the host and port of the home address, and to no other, and sends the first message of TLS 1.3 offering that group alone. When the server turns it down, the same question is asked with X25519: only if that one is answered does the check fail. Otherwise (no connection, no TLS 1.3, an answer it cannot read) the result is `unknown`.
+
+With a CDN, look for its post-quantum setting. Otherwise the web server needs a TLS library that has the group (OpenSSL 3.5 or later), with the group turned on. If it cannot be done for now, set the finding aside.
+
+What the check does not tell:
+
+- It measures what answers to the public name **as seen from the server**: often the CDN, sometimes the origin (a hosts file, an internal DNS). The link from a CDN to the origin is not seen.
+- "Accepts" is not "prefers": a server may know the hybrid group and still choose X25519.
+- The connection is a plain socket: an outgoing proxy is not used, and a firewall that blocks it makes the result `unknown`.
+- It says nothing about certificates or signatures.
 
 ## Requirements
 

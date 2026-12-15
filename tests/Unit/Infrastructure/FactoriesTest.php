@@ -67,7 +67,7 @@ describe('the scanner of the site', function (): void {
     }
 
     it('reads the files, then asks the site what it gives away, unless the probes are off', function (): void {
-        expect(scanner()?->tasks())->toBe([...SCAN_ALWAYS, 'exposed-files', 'security-headers'])
+        expect(scanner()?->tasks())->toBe([...SCAN_ALWAYS, 'exposed-files', 'security-headers', 'post-quantum-tls'])
             ->and(scanner(['scanner' => ['probes' => false]])?->tasks())->toBe(SCAN_ALWAYS);
     });
 
@@ -88,7 +88,7 @@ describe('the scanner of the site', function (): void {
 
     it('does not build a task that is turned off, and builds no scanner when all are', function (): void {
         expect(scanner(['disabled_checks' => ['core-integrity', 'abandoned-plugins']])?->tasks())->not->toContain('core-integrity', 'abandoned-plugins')->toContain('plugin-integrity')
-            ->and(scanner(['disabled_checks' => [...SCAN_ALWAYS, 'exposed-files', 'security-headers']]))->toBeNull();
+            ->and(scanner(['disabled_checks' => [...SCAN_ALWAYS, 'exposed-files', 'security-headers', 'post-quantum-tls']]))->toBeNull();
     });
 
     it('passes on the findings that the file sets aside, and what to say before each task', function (): void {
@@ -123,7 +123,7 @@ describe('the scanner of the site', function (): void {
 
     it('runs and keeps what it found', function (): void {
         $GLOBALS['wpdb'] = $db = new FakeWpdb;
-        $disabled = [...SCAN_ALWAYS, 'exposed-files', 'security-headers'];
+        $disabled = [...SCAN_ALWAYS, 'exposed-files', 'security-headers', 'post-quantum-tls'];
 
         $snapshot = scanner(['disabled_checks' => $disabled])?->run();
 

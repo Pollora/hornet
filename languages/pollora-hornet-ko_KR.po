@@ -2313,3 +2313,24 @@ msgstr "pollora/portcullis를 사용하거나(기본으로 사용자를 숨김),
 
 msgid "ignored: pollora/portcullis takes care of it"
 msgstr "무시됨: pollora/portcullis가 처리합니다"
+
+msgid "Post-quantum key exchange"
+msgstr "양자 내성 키 교환"
+
+msgid "The home address is not HTTPS: there is no key exchange to judge."
+msgstr "홈 주소가 HTTPS가 아니므로 판단할 키 교환이 없습니다."
+
+msgid "The site accepts the post-quantum key exchange X25519MLKEM768."
+msgstr "사이트가 양자 내성 키 교환 X25519MLKEM768을 수락합니다."
+
+msgid "No connection to the site could be opened from the server (DNS, a firewall, a proxy): its key exchange was not seen."
+msgstr "서버에서 사이트로 연결을 열 수 없었습니다(DNS, 방화벽, 프록시). 키 교환을 확인하지 못했습니다."
+
+msgid "The site does not accept the post-quantum key exchange X25519MLKEM768: what is recorded on the network today could be decrypted later."
+msgstr "사이트가 양자 내성 키 교환 X25519MLKEM768을 수락하지 않습니다. 오늘 네트워크에서 기록된 내용이 나중에 해독될 수 있습니다."
+
+msgid "With a CDN, check its post-quantum setting. Otherwise the web server needs a TLS library that has X25519MLKEM768 (OpenSSL 3.5 or later), with that group turned on."
+msgstr "CDN을 사용한다면 CDN의 양자 내성 설정을 확인하세요. 그렇지 않으면 웹 서버에 X25519MLKEM768을 지원하는 TLS 라이브러리(OpenSSL 3.5 이상)가 필요하며 이 그룹을 켜야 합니다."
+
+msgid "The site did not answer as expected (no TLS 1.3, a connection cut short, something in the way): its key exchange was not judged."
+msgstr "사이트가 예상대로 응답하지 않았습니다(TLS 1.3 없음, 연결 끊김, 중간 장치). 키 교환을 판단하지 않았습니다."
