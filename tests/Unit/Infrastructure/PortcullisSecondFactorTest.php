@@ -166,6 +166,7 @@ it('journals what Portcullis reports', function (): void {
     $hooks->fire('pollora/portcullis/second_factor_passed', 99, 'totp');
     $hooks->fire('pollora/portcullis/second_factor_passed', 'nobody', 'totp');
     $hooks->fire('pollora/portcullis/second_factor_failed', 12);
+    $hooks->fire('pollora/portcullis/second_factor_failed', 12, 'passkey');
     $hooks->fire('pollora/portcullis/second_factor_failed', null);
     $hooks->fire('pollora/portcullis/second_factor_enabled', 12, 'acme-key');
     $hooks->fire('pollora/portcullis/second_factor_enabled', 12, 'passkey');
@@ -176,6 +177,7 @@ it('journals what Portcullis reports', function (): void {
         ['login.second_factor_passed', 'user:12', ['method' => 'backup_codes']],
         ['login.second_factor_passed', 'user:12', ['method' => 'passkey']],
         ['login.second_factor_failed', 'user:12', ['reason' => 'portcullis_code']],
+        ['login.second_factor_failed', 'user:12', ['reason' => 'portcullis_passkey']],
         ['user.second_factor_enabled', 'user:12', ['method' => 'other']],
         ['user.second_factor_enabled', 'user:12', ['method' => 'passkey']],
         ['user.second_factor_disabled', 'user:12', ['method' => 'portcullis']],

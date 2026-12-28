@@ -83,7 +83,7 @@ final class TwoFactorJournalModule implements Module
         $hooks->addAction('two_factor_user_revalidated', fn (mixed $user, mixed $provider = null) => $this->passed($user, $provider, true), 10, 2);
         $hooks->addAction('wp_login_failed', $this->failed(...), 10, 2);
         $hooks->addAction('pollora/portcullis/second_factor_passed', $this->passedPortcullis(...), 10, 2);
-        $hooks->addAction('pollora/portcullis/second_factor_failed', $this->failedPortcullis(...), 10, 1);
+        $hooks->addAction('pollora/portcullis/second_factor_failed', $this->failedPortcullis(...), 10, 2);
         $hooks->addAction('pollora/portcullis/second_factor_enabled', fn (mixed $user, mixed $method = null) => $this->switched(EventTypes::SECOND_FACTOR_ENABLED, $user, self::name($method)), 10, 2);
         $hooks->addAction('pollora/portcullis/second_factor_disabled', fn (mixed $user) => $this->switched(EventTypes::SECOND_FACTOR_DISABLED, $user, 'portcullis'), 10, 1);
 
@@ -138,10 +138,13 @@ final class TwoFactorJournalModule implements Module
         }
     }
 
-    public function failedPortcullis(mixed $user): void
+    /**
+     * Portcullis names the method only for a passkey refused on the sign-in without a password, where nobody typed the password.
+     */
+    public function failedPortcullis(mixed $user, mixed $method = null): void
     {
         if (is_numeric($user)) {
-            $this->refused('user:'.(int) $user, 'portcullis_code');
+            $this->refused('user:'.(int) $user, $method === 'passkey' ? 'portcullis_passkey' : 'portcullis_code');
         }
     }
 

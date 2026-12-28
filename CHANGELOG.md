@@ -2,6 +2,12 @@
 
 All notable changes are listed here. The project follows [Semantic Versioning](https://semver.org/). Until 1.0, a minor version may change the public surface (settings, commands, hooks, abilities, REST routes, webhook payload); the changelog says so.
 
+## Unreleased
+
+### Added
+
+- The journal records a passkey refused on the sign-in without a password of Portcullis (2.8 and later) as `login.second_factor_failed` with the reason `portcullis_passkey`. Nobody typed the password in that case: unlike `portcullis_code`, it does not mean the password leaked.
+
 ## 0.16.0 - 2026-12-15
 
 ### Added
