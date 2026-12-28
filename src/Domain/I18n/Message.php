@@ -35,7 +35,7 @@ final readonly class Message
     /**
      * `Message::of('The login "%s" exists.', $login)`. The template is a literal.
      */
-    public static function of(string $template, string|int|float|Message ...$args): self
+    public static function of(string $template, string|int|float|self ...$args): self
     {
         return new self($template, null, null, array_values($args));
     }
@@ -44,7 +44,7 @@ final readonly class Message
      * A sentence that changes with a number: `Message::plural('%d plugin has changed.', '%d plugins have changed.', $n, $n)`.
      * The number is given twice when it is also written: once to choose the form, then among the values.
      */
-    public static function plural(string $one, string $many, int $count, string|int|float|Message ...$args): self
+    public static function plural(string $one, string $many, int $count, string|int|float|self ...$args): self
     {
         return new self($one, $many, $count, array_values($args));
     }
